@@ -18,6 +18,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const { URL } = require('url');
+const CatalogoCDMX = require('./js/colonias-cdmx.js');
 
 const PORT = process.env.PORT || 3000;
 const NODE_ENV = process.env.NODE_ENV || 'production';
@@ -461,8 +462,12 @@ function calcularNivelImperio(gananciaAcumulada, numSucursales) {
     };
 }
 
+function obtenerZonaCDMX(zonaIdONombre, alcaldiaOpcional = '') {
+    return CatalogoCDMX.resolverColoniaCDMX(zonaIdONombre, alcaldiaOpcional);
+}
+
 function simularOperacionSucursal(sucursal, menuActivos, diaNumero, determinista = false) {
-    const zona = ZONAS_CDMX.find((z) => z.id === sucursal.zonaId) || ZONAS_CDMX[0];
+    const zona = obtenerZonaCDMX(sucursal.zonaId || sucursal.colonia, sucursal.alcaldia);
     const productosActivos = (menuActivos || []).filter((p) => p.activo);
 
     if (productosActivos.length === 0) {
@@ -573,7 +578,7 @@ function construirReporteComparativo(partida) {
     const menu = partida.menu || PRODUCTOS_BASE;
 
     const comparativaSucursales = sucursales.map((s) => {
-        const zona = ZONAS_CDMX.find((z) => z.id === s.zonaId) || ZONAS_CDMX[0];
+        const zona = obtenerZonaCDMX(s.zonaId || s.colonia, s.alcaldia);
         const margenPorcentaje =
             s.ventasHoy > 0 ? Math.round((s.gananciaHoy / s.ventasHoy) * 100) : 0;
         const margenAcumulado =
@@ -899,7 +904,7 @@ async function manejarApiRest(req, res, pathname) {
             );
         }
 
-        const zona = ZONAS_CDMX.find((z) => z.id === zonaId) || ZONAS_CDMX[0];
+        const zona = obtenerZonaCDMX(body.coloniaNombre || zonaId, body.alcaldiaNombre);
         const simDia1 = simularOperacionSucursal(
             { zonaId: zona.id, ayudantes: ayudantesIniciales },
             menuConfigurado,
@@ -1178,12 +1183,14 @@ async function manejarApiRest(req, res, pathname) {
         if (metodo === 'POST' && subruta === 'sucursales') {
             const body = await leerBodyJSON(req);
             const nombreSucursal = sanitizarTexto(body.nombre || '', 60);
-            const zonaId = sanitizarTexto(body.zonaId || '', 40);
+            const zonaId = sanitizarTexto(body.zonaId || '', 80);
+            const coloniaNombre = sanitizarTexto(body.coloniaNombre || '', 80);
+            const alcaldiaInput = sanitizarTexto(body.alcaldia || '', 60);
             const direccion = sanitizarTexto(body.direccion || '', 120);
             const descripcion = sanitizarTexto(body.descripcion || '', 180);
             const ayudantes = Math.max(1, Math.min(6, Number(body.ayudantes || 1)));
 
-            const zona = ZONAS_CDMX.find((z) => z.id === zonaId);
+            const zona = obtenerZonaCDMX(coloniaNombre || zonaId, alcaldiaInput);
             if (!zona) {
                 return enviarJSON(
                     res,
@@ -1476,7 +1483,7 @@ const server = http.createServer(async (req, res) => {
     }
 });
 
-if (require.main === module) {
+if (require.main === module || (require.main && require.main.filename.endsWith('index.js'))) {
     PartidaRepository.asegurarDirectorioDatos();
     server.listen(PORT, () => {
         console.log('============================================================');

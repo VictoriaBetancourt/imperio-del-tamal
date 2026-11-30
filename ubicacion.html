@@ -24,15 +24,52 @@
     <main class="page-wrapper">
         <div class="page-header">
             <h2>Pantalla 2 — Selección Estratégica de Ubicación en CDMX</h2>
-            <p>Elige en el mapa de la Ciudad de México la colonia donde colocarás tu primer puesto de tamales y registra el nombre de tu negocio.</p>
+            <p>Elige en el mapa o busca <strong>cualquier colonia de las 16 Alcaldías de la Ciudad de México</strong> donde colocarás tu primer puesto de tamales.</p>
         </div>
 
         <div class="ubicacion-grid">
-            <!-- Columna Izquierda: Representación visual del Mapa de CDMX -->
+            <!-- Columna Izquierda: Representación visual del Mapa de CDMX + Buscador de las 16 Alcaldías -->
             <section class="card" aria-label="Mapa interactivo de colonias de la CDMX">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                    <h3 style="margin: 0; color: var(--verde-tamal);">🗺️ Mapa de Zonas Estratégicas (CDMX)</h3>
-                    <span style="font-size: 0.84rem; color: var(--texto-secundario);">Haz clic en un pin para inspeccionar</span>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+                    <h3 style="margin: 0; color: var(--verde-tamal);">🗺️ Mapa Interactivo de la CDMX (16 Alcaldías)</h3>
+                    <span style="font-size: 0.82rem; background: var(--verde-claro-bg); color: var(--verde-tamal); padding: 4px 10px; border-radius: 999px; font-weight: 700;">
+                        +280 Colonias Oficiales + Buscador Libre
+                    </span>
+                </div>
+
+                <!-- Buscador de Colonias por Alcaldía o Nombre Libre -->
+                <div style="background: var(--fondo-claro); border: 1.5px solid var(--borde-suave); border-radius: 10px; padding: 14px; margin-bottom: 14px;">
+                    <div class="form-2col" style="gap: 12px;">
+                        <div class="form-group" style="margin-bottom: 8px;">
+                            <label for="selectFiltroAlcaldia" style="font-size: 0.84rem;">1. Filtrar por Alcaldía (16 Alcaldías):</label>
+                            <select id="selectFiltroAlcaldia" class="form-control" style="padding: 8px 10px; font-size: 0.9rem;">
+                                <option value="TODAS">Todas las Alcaldías de la CDMX (16)</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 8px;">
+                            <label for="selectCatalogoColonia" style="font-size: 0.84rem;">2. Seleccionar Colonia del Catálogo:</label>
+                            <select id="selectCatalogoColonia" class="form-control" style="padding: 8px 10px; font-size: 0.9rem;"></select>
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="inputBuscarColoniaLibre" style="font-size: 0.84rem;">
+                            🔎 ¿Buscas una colonia específica? Escríbela aquí (con autocompletado de toda la CDMX):
+                        </label>
+                        <div style="display: flex; gap: 8px;">
+                            <input
+                                type="text"
+                                id="inputBuscarColoniaLibre"
+                                class="form-control"
+                                list="datalistTodasColoniasCDMX"
+                                placeholder="Escribe cualquier colonia (ej. Roma Norte, Del Valle, Lindavista, Coapa, Narvarte, Pedregal...)"
+                                style="padding: 9px 12px; font-size: 0.92rem;"
+                            >
+                            <button type="button" class="btn btn-verde btn-sm" id="btnAplicarColoniaLibre">
+                                Seleccionar
+                            </button>
+                        </div>
+                        <datalist id="datalistTodasColoniasCDMX"></datalist>
+                    </div>
                 </div>
 
                 <div class="mapa-cdmx-wrapper">
@@ -41,11 +78,12 @@
                         <rect width="600" height="440" fill="#EFE8D5"/>
                         <path d="M165 40 L375 35 L465 110 L490 230 L455 365 L350 415 L205 405 L130 315 L115 175 Z"
                               fill="#DFECD9" stroke="#1E4D2B" stroke-width="3" stroke-linejoin="round"/>
-                        <!-- Áreas verdes de referencia (Chapultepec / Viveros) -->
+                        <!-- Áreas verdes de referencia (Chapultepec / Viveros / Xochimilco) -->
                         <ellipse cx="215" cy="205" rx="38" ry="22" fill="#B8D8BE" />
                         <ellipse cx="275" cy="348" rx="30" ry="18" fill="#B8D8BE" />
-                        <!-- Avenidas emblemáticas (Insurgentes, Reforma, Circuito Interior, Viaducto) -->
-                        <path d="M310 40 L270 405" stroke="#FFF9F0" stroke-width="6" stroke-dasharray="1" opacity="0.85"/>
+                        <ellipse cx="395" cy="385" rx="35" ry="16" fill="#B8D8BE" />
+                        <!-- Avenidas emblemáticas -->
+                        <path d="M310 40 L270 405" stroke="#FFF9F0" stroke-width="6" opacity="0.85"/>
                         <path d="M145 245 L425 140" stroke="#F4C430" stroke-width="5" opacity="0.85"/>
                         <path d="M135 235 L470 235" stroke="#FFF9F0" stroke-width="4" opacity="0.75"/>
                         <text x="155" y="228" fill="#546E7A" font-size="10" font-weight="700">AV. PASEO DE LA REFORMA</text>
@@ -90,10 +128,18 @@
                             <rect x="-46" y="-36" width="92" height="20" rx="5" fill="#263238"/>
                             <text x="0" y="-22" text-anchor="middle" fill="#FFF9F0" font-size="10" font-weight="700">Coyoacán</text>
                         </g>
+
+                        <!-- PIN DINÁMICO PARA CUALQUIER OTRA COLONIA DE LAS 16 ALCALDÍAS -->
+                        <g class="zona-pin selected" id="pinColoniaDinamica" style="display: none;" transform="translate(300, 220)">
+                            <circle class="pin-circle" cx="0" cy="0" r="17" fill="#E25822" stroke="#FFF9F0" stroke-width="3.5"/>
+                            <text x="0" y="5" text-anchor="middle" fill="#FFF9F0" font-size="13" font-weight="700">★</text>
+                            <rect id="rectPinDinamico" x="-75" y="-38" width="150" height="22" rx="6" fill="#E25822"/>
+                            <text id="textoPinDinamico" x="0" y="-23" text-anchor="middle" fill="#FFF9F0" font-size="10" font-weight="700">Colonia Seleccionada</text>
+                        </g>
                     </svg>
                 </div>
 
-                <!-- Selector rápido de colonias -->
+                <!-- Selector rápido de colonias destacadas -->
                 <div class="zona-chips-bar" id="contenedorChipsZonas"></div>
             </section>
 
@@ -101,7 +147,7 @@
             <section class="card" aria-label="Información de la colonia seleccionada">
                 <div class="zona-info-header">
                     <div>
-                        <span style="font-size: 0.78rem; font-weight: 700; color: var(--naranja-terracota); text-transform: uppercase;">Zona Seleccionada</span>
+                        <span style="font-size: 0.78rem; font-weight: 700; color: var(--naranja-terracota); text-transform: uppercase;">Colonia Seleccionada</span>
                         <h3 id="zonaTitulo">POLANCO / REFORMA</h3>
                     </div>
                     <span class="alcaldia-tag" id="zonaAlcaldia">Miguel Hidalgo</span>
@@ -179,6 +225,7 @@
         </div>
     </main>
 
+    <script src="js/colonias-cdmx.js"></script>
     <script src="js/app.js"></script>
     <script src="js/ubicacion.js"></script>
 </body>

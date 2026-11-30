@@ -221,26 +221,33 @@
                                     <input type="text" id="sucNombre" class="form-control" placeholder="Ej. Imperio del Tamal Centro" required>
                                 </div>
                                 <div class="form-group">
-                                    <label for="sucZonaSelect">Colonia / Zona de CDMX *</label>
-                                    <select id="sucZonaSelect" class="form-control" required></select>
+                                    <label for="sucAlcaldia">Alcaldía (16 Alcaldías de CDMX) *</label>
+                                    <select id="sucAlcaldia" class="form-control" required></select>
                                 </div>
                             </div>
 
                             <div class="form-2col">
                                 <div class="form-group">
-                                    <label for="sucAlcaldia">Alcaldía</label>
-                                    <input type="text" id="sucAlcaldia" class="form-control" placeholder="Seleccionar alcaldía" readonly>
+                                    <label for="sucZonaSelect">Colonia del Catálogo (+280 Colonias CDMX) *</label>
+                                    <select id="sucZonaSelect" class="form-control" required></select>
                                 </div>
+                                <div class="form-group">
+                                    <label for="sucColoniaLibre">🔎 O escribe/busca cualquier colonia de CDMX:</label>
+                                    <input
+                                        type="text"
+                                        id="sucColoniaLibre"
+                                        class="form-control"
+                                        list="datalistColoniasSucursal"
+                                        placeholder="Ej. Roma Norte, Del Valle, Lindavista, Coapa..."
+                                    >
+                                    <datalist id="datalistColoniasSucursal"></datalist>
+                                </div>
+                            </div>
+
+                            <div class="form-2col">
                                 <div class="form-group">
                                     <label for="sucCodigoPostal">Código postal</label>
                                     <input type="text" id="sucCodigoPostal" class="form-control" placeholder="Ej. 06000">
-                                </div>
-                            </div>
-
-                            <div class="form-2col">
-                                <div class="form-group">
-                                    <label for="sucDireccion">Dirección *</label>
-                                    <input type="text" id="sucDireccion" class="form-control" placeholder="Calle, número exterior e interior" required>
                                 </div>
                                 <div class="form-group">
                                     <label for="sucAyudantes">Ayudantes iniciales</label>
@@ -250,6 +257,11 @@
                                         <option value="3">3 Ayudantes ($1,050 sueldo/día)</option>
                                     </select>
                                 </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="sucDireccion">Dirección *</label>
+                                <input type="text" id="sucDireccion" class="form-control" placeholder="Calle, número exterior e interior" required>
                             </div>
 
                             <div class="form-group">
@@ -646,6 +658,7 @@
 
     <div class="toast-container" id="toastContainer"></div>
 
+    <script src="js/colonias-cdmx.js"></script>
     <script src="js/app.js"></script>
     <script src="js/dashboard.js"></script>
 </body>

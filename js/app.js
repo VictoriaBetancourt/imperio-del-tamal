@@ -22,7 +22,10 @@ const ImperioApp = (() => {
             .slice(0, maxLen);
     }
 
-    const ZONAS_CDMX = [
+    const ZONAS_CDMX =
+        typeof window !== 'undefined' && window.CatalogoCDMX
+            ? window.CatalogoCDMX.TODAS_LAS_COLONIAS_CDMX
+            : [
         {
             id: 'polanco',
             nombre: 'Polanco / Reforma',
@@ -437,7 +440,10 @@ const ImperioApp = (() => {
         return '★'.repeat(llenas) + '☆'.repeat(max - llenas);
     }
 
-    function obtenerZonaPorId(zonaId) {
+    function obtenerZonaPorId(zonaId, alcaldiaOpcional = '') {
+        if (typeof window !== 'undefined' && window.CatalogoCDMX) {
+            return window.CatalogoCDMX.resolverColoniaCDMX(zonaId, alcaldiaOpcional);
+        }
         return ZONAS_CDMX.find((z) => z.id === zonaId) || ZONAS_CDMX[0];
     }
 

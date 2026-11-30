@@ -615,18 +615,73 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ========================================================================
-    // 5. APERTURA DE NUEVAS SUCURSALES (FORMULARIO PÁG. 15)
+    // 5. APERTURA DE NUEVAS SUCURSALES (SOPORTA LAS 16 ALCALDÍAS Y TODAS LAS COLONIAS DE CDMX)
     // ========================================================================
     function inicializarSelectorZonasSucursal() {
         if (!sucZonaSelect) return;
-        sucZonaSelect.innerHTML = ImperioApp.ZONAS_CDMX.map(
-            (z) => `<option value="${z.id}">${z.nombre} (Alcaldía ${z.alcaldia})</option>`
-        ).join('');
+        const sucColoniaLibre = document.getElementById('sucColoniaLibre');
+        const datalistColoniasSucursal = document.getElementById('datalistColoniasSucursal');
 
-        const actualizarCamposZona = () => {
-            const zona = ImperioApp.obtenerZonaPorId(sucZonaSelect.value);
+        const todasColonias = window.CatalogoCDMX
+            ? window.CatalogoCDMX.TODAS_LAS_COLONIAS_CDMX
+            : ImperioApp.ZONAS_CDMX;
+        const listaAlcaldias = window.CatalogoCDMX
+            ? window.CatalogoCDMX.LISTA_ALCALDIAS
+            : ['Cuauhtémoc', 'Miguel Hidalgo', 'Benito Juárez', 'Coyoacán'];
+
+        if (sucAlcaldia) {
+            sucAlcaldia.innerHTML =
+                `<option value="TODAS">Todas las Alcaldías de la CDMX (16 Alcaldías - ${todasColonias.length} colonias)</option>` +
+                listaAlcaldias
+                    .map((alc) => {
+                        const count = todasColonias.filter((c) => c.alcaldia === alc).length;
+                        return `<option value="${alc}">${alc} (${count} colonias)</option>`;
+                    })
+                    .join('');
+        }
+
+        if (datalistColoniasSucursal) {
+            datalistColoniasSucursal.innerHTML = todasColonias
+                .map((c) => `<option value="${c.nombre} (${c.alcaldia})">C.P. ${c.codigoPostal}</option>`)
+                .join('');
+        }
+
+        const poblarColoniasPorAlcaldia = (alcFiltro, idSeleccionado = '') => {
+            const lista =
+                !alcFiltro || alcFiltro === 'TODAS'
+                    ? todasColonias
+                    : todasColonias.filter((c) => c.alcaldia === alcFiltro);
+
+            const agrupadas = {};
+            lista.forEach((c) => {
+                if (!agrupadas[c.alcaldia]) agrupadas[c.alcaldia] = [];
+                agrupadas[c.alcaldia].push(c);
+            });
+
+            sucZonaSelect.innerHTML = Object.entries(agrupadas)
+                .map(
+                    ([alc, cols]) => `
+                    <optgroup label="📍 Alcaldía ${alc}">
+                        ${cols
+                            .map(
+                                (c) =>
+                                    `<option value="${c.id}" ${c.id === idSeleccionado ? 'selected' : ''}>${c.nombre} (C.P. ${c.codigoPostal})</option>`
+                            )
+                            .join('')}
+                    </optgroup>
+                `
+                )
+                .join('');
+        };
+
+        const actualizarCamposZona = (zonaResueltaOpcional = null) => {
+            const zona =
+                zonaResueltaOpcional ||
+                ImperioApp.obtenerZonaPorId(
+                    sucZonaSelect.value,
+                    sucAlcaldia?.value !== 'TODAS' ? sucAlcaldia?.value : ''
+                );
             const ayudantes = Number(sucAyudantes?.value || 1);
-            if (sucAlcaldia) sucAlcaldia.value = zona.alcaldia;
             if (sucCodigoPostal) sucCodigoPostal.value = zona.codigoPostal;
 
             const proy = ImperioApp.calcularSimulacionCliente(
@@ -637,26 +692,58 @@ document.addEventListener('DOMContentLoaded', () => {
             if (previewNuevaSucursal) {
                 previewNuevaSucursal.innerHTML = `
                     <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
-                        <span><strong>Costo de Apertura:</strong> ${ImperioApp.formatoMoneda(zona.costoApertura)}</span>
+                        <span><strong>Colonia:</strong> ${zona.nombre} (${zona.alcaldia})</span>
+                        <span><strong>Costo Apertura:</strong> ${ImperioApp.formatoMoneda(zona.costoApertura)}</span>
                         <span><strong>Renta Diaria:</strong> ${ImperioApp.formatoMoneda(zona.rentaDiaria)}/día</span>
-                        <span><strong>Demanda Zona:</strong> <span style="color:var(--amarillo-maiz);">${ImperioApp.formatoEstrellas(zona.demanda)}</span></span>
-                        <span><strong>Ganancia Estimada:</strong> <strong style="color:var(--verde-tamal);">${ImperioApp.formatoMoneda(proy.gananciaHoy)}/día</strong></span>
+                        <span><strong>Demanda:</strong> <span style="color:var(--amarillo-maiz);">${ImperioApp.formatoEstrellas(zona.demanda)}</span></span>
+                        <span><strong>Ganancia Est.:</strong> <strong style="color:var(--verde-tamal);">${ImperioApp.formatoMoneda(proy.gananciaHoy)}/día</strong></span>
                     </div>
                 `;
             }
         };
 
-        sucZonaSelect.addEventListener('change', actualizarCamposZona);
-        sucAyudantes?.addEventListener('change', actualizarCamposZona);
+        poblarColoniasPorAlcaldia('TODAS');
+
+        sucAlcaldia?.addEventListener('change', () => {
+            poblarColoniasPorAlcaldia(sucAlcaldia.value);
+            actualizarCamposZona();
+        });
+
+        sucZonaSelect.addEventListener('change', () => {
+            if (sucColoniaLibre) sucColoniaLibre.value = '';
+            actualizarCamposZona();
+        });
+
+        sucColoniaLibre?.addEventListener('input', () => {
+            const txt = sucColoniaLibre.value.trim();
+            if (txt.length >= 2) {
+                const hintAlc =
+                    sucAlcaldia && sucAlcaldia.value !== 'TODAS' ? sucAlcaldia.value : 'Cuauhtémoc';
+                const z = ImperioApp.obtenerZonaPorId(txt, hintAlc);
+                poblarColoniasPorAlcaldia('TODAS', z.id);
+                actualizarCamposZona(z);
+            }
+        });
+
+        sucAyudantes?.addEventListener('change', () => actualizarCamposZona());
         actualizarCamposZona();
     }
 
     formNuevaSucursal?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const nombre = document.getElementById('sucNombre')?.value.trim() || '';
-        const zonaId = sucZonaSelect?.value || 'centro';
-        const alcaldia = sucAlcaldia?.value || '';
-        const codigoPostal = sucCodigoPostal?.value || '';
+        const sucColoniaLibre = document.getElementById('sucColoniaLibre');
+        const textoColoniaLibre = sucColoniaLibre?.value.trim() || '';
+        const hintAlc =
+            sucAlcaldia && sucAlcaldia.value !== 'TODAS' ? sucAlcaldia.value : '';
+
+        const zonaElegida = textoColoniaLibre
+            ? ImperioApp.obtenerZonaPorId(textoColoniaLibre, hintAlc)
+            : ImperioApp.obtenerZonaPorId(sucZonaSelect?.value || 'centro', hintAlc);
+
+        const zonaId = zonaElegida.id;
+        const alcaldia = zonaElegida.alcaldia;
+        const codigoPostal = sucCodigoPostal?.value || zonaElegida.codigoPostal;
         const direccion = document.getElementById('sucDireccion')?.value.trim() || '';
         const descripcion = document.getElementById('sucDescripcion')?.value.trim() || '';
         const ayudantes = Number(sucAyudantes?.value || 1);
@@ -676,7 +763,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 `/api/partidas/${encodeURIComponent(partidaActual.id)}/sucursales`,
                 {
                     method: 'POST',
-                    body: { nombre, zonaId, alcaldia, codigoPostal, direccion, descripcion, ayudantes }
+                    body: {
+                        nombre,
+                        zonaId,
+                        coloniaNombre: zonaElegida.nombre,
+                        alcaldia,
+                        codigoPostal,
+                        direccion,
+                        descripcion,
+                        ayudantes
+                    }
                 }
             );
             partidaActual = res.partida;
