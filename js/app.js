@@ -440,6 +440,122 @@ const ImperioApp = (() => {
         return '★'.repeat(llenas) + '☆'.repeat(max - llenas);
     }
 
+    // Catálogo de Postulantes / Candidatos en la Bolsa de Trabajo de la CDMX
+    const POSTULANTES_CDMX = [
+        {
+            id: 'cand-lupita',
+            nombre: 'Doña Lupita Hernández',
+            rol: 'Maestra Tamalera Tradicional',
+            experiencia: '12 años preparando masa y hoja de maíz en la Merced',
+            coloniaOrigen: 'Merced Balbuena (Venustiano Carranza)',
+            especialidad: '+70 uds/día • Sazón tradicional que sube popularidad',
+            capacidadExtra: 70,
+            sueldoDiario: 350,
+            costoContratacion: 600,
+            avatar: '👩‍🍳',
+            estrellas: 5
+        },
+        {
+            id: 'cand-carlos',
+            nombre: 'Carlos "El Rápido" Ramírez',
+            rol: 'Despachador de Hora Pico',
+            experiencia: '5 años atendiendo filas matutinas en Reforma y Metro',
+            coloniaOrigen: 'Buenavista (Cuauhtémoc)',
+            especialidad: '+75 uds/día • Atención ultra rápida en horario de oficinas',
+            capacidadExtra: 75,
+            sueldoDiario: 350,
+            costoContratacion: 600,
+            avatar: '🧑‍🍳',
+            estrellas: 5
+        },
+        {
+            id: 'cand-xochitl',
+            nombre: 'Mariana Xóchitl Gómez',
+            rol: 'Especialista en Atoles y Café de Olla',
+            experiencia: '6 años en chocolaterías y atolerías de Coyoacán',
+            coloniaOrigen: 'Villa Coyoacán (Coyoacán)',
+            especialidad: '+65 uds/día • Incrementa venta cruzada de bebidas calientes',
+            capacidadExtra: 65,
+            sueldoDiario: 350,
+            costoContratacion: 600,
+            avatar: '👩‍🍳',
+            estrellas: 5
+        },
+        {
+            id: 'cand-roberto',
+            nombre: 'Don Roberto Sánchez',
+            rol: 'Maestro en Tamal Oaxaqueño y Mole',
+            experiencia: '15 años elaborando tamales en hoja de plátano',
+            coloniaOrigen: 'Centro de Iztapalapa (Iztapalapa)',
+            especialidad: '+70 uds/día • Experto en tamal oaxaqueño y mole artesanal',
+            capacidadExtra: 70,
+            sueldoDiario: 350,
+            costoContratacion: 600,
+            avatar: '👨‍🍳',
+            estrellas: 5
+        },
+        {
+            id: 'cand-sofia',
+            nombre: 'Sofía Morales Vega',
+            rol: 'Atención al Cliente y Caja',
+            experiencia: '4 años en negocios gastronómicos de la Col. Del Valle',
+            coloniaOrigen: 'Narvarte Poniente (Benito Juárez)',
+            especialidad: '+65 uds/día • Excelente trato y control de pedidos grandes',
+            capacidadExtra: 65,
+            sueldoDiario: 350,
+            costoContratacion: 600,
+            avatar: '💁‍♀️',
+            estrellas: 4
+        },
+        {
+            id: 'cand-jorge',
+            nombre: 'Jorge Luis Méndez',
+            rol: 'Ayudante General de Vaporera y Triciclo',
+            experiencia: '3 años en logística y montaje de puestos matutinos',
+            coloniaOrigen: 'Lindavista (Gustavo A. Madero)',
+            especialidad: '+65 uds/día • Puntualidad desde las 5:30 AM',
+            capacidadExtra: 65,
+            sueldoDiario: 350,
+            costoContratacion: 600,
+            avatar: '👨‍🍳',
+            estrellas: 4
+        },
+        {
+            id: 'cand-elena',
+            nombre: 'Elena Vázquez Torres',
+            rol: 'Repostera de Tamales Dulces y Especiales',
+            experiencia: '7 años creando recetas de tamal de chocolate y rajas con queso',
+            coloniaOrigen: 'Clavería (Azcapotzalco)',
+            especialidad: '+65 uds/día • Impulsa ventas vespertinas y familiares',
+            capacidadExtra: 65,
+            sueldoDiario: 350,
+            costoContratacion: 600,
+            avatar: '👩‍🍳',
+            estrellas: 5
+        }
+    ];
+
+    function obtenerPersonalDeSucursal(sucursal) {
+        if (Array.isArray(sucursal.personal) && sucursal.personal.length > 0) {
+            return sucursal.personal;
+        }
+        const num = Math.max(0, Number(sucursal.ayudantes) || 0);
+        const generados = [];
+        for (let i = 0; i < num; i++) {
+            const base = POSTULANTES_CDMX[i % POSTULANTES_CDMX.length];
+            generados.push({
+                id: `${base.id}-${i}`,
+                nombre: base.nombre,
+                rol: base.rol,
+                especialidad: base.especialidad,
+                sueldoDiario: base.sueldoDiario,
+                avatar: base.avatar
+            });
+        }
+        sucursal.personal = generados;
+        return generados;
+    }
+
     function obtenerZonaPorId(zonaId, alcaldiaOpcional = '') {
         if (typeof window !== 'undefined' && window.CatalogoCDMX) {
             return window.CatalogoCDMX.resolverColoniaCDMX(zonaId, alcaldiaOpcional);
@@ -762,14 +878,29 @@ const ImperioApp = (() => {
                 if (partida.dineroDisponible < 600) {
                     throw new Error('Necesitas $600 para contratar un ayudante.');
                 }
-                suc.ayudantes += 1;
+                const personalActual = obtenerPersonalDeSucursal(suc);
+                const nuevoEmpleado = {
+                    id: body?.candidatoId || `emp-${Date.now()}`,
+                    nombre: sanitizarHTML(body?.nombreCandidato || 'Nuevo Ayudante', 60),
+                    rol: sanitizarHTML(body?.rolCandidato || 'Ayudante General de Vaporera', 60),
+                    especialidad: sanitizarHTML(body?.especialidad || '+65 uds/día', 90),
+                    sueldoDiario: 350,
+                    avatar: body?.avatar || '👨‍🍳'
+                };
+                personalActual.push(nuevoEmpleado);
+                suc.personal = personalActual;
+                suc.ayudantes = personalActual.length;
                 partida.dineroDisponible -= 600;
                 const sim = calcularSimulacionCliente(suc.zonaId, partida.menu, suc.ayudantes);
                 suc.ventasHoy = sim.ventasHoy;
                 suc.costosHoy = sim.costosHoy;
                 suc.gananciaHoy = sim.gananciaHoy;
                 guardarPartidasLocales(partidas);
-                return { ok: true, mensaje: `¡Ayudante contratado en ${suc.nombre}!`, partida };
+                return {
+                    ok: true,
+                    mensaje: `¡${nuevoEmpleado.nombre} (${nuevoEmpleado.rol}) fue contratado(a) para ${suc.nombre}!`,
+                    partida
+                };
             }
         }
         throw new Error('Ruta local no soportada');
@@ -911,6 +1042,8 @@ const ImperioApp = (() => {
     return {
         ZONAS_CDMX,
         PRODUCTOS_BASE,
+        POSTULANTES_CDMX,
+        obtenerPersonalDeSucursal,
         sanitizarHTML,
         formatoMoneda,
         formatoEstrellas,

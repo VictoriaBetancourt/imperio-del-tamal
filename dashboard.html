@@ -656,6 +656,69 @@
         </div>
     </div>
 
+    <!-- Modal de Bolsa de Trabajo y Postulaciones de Ayudantes (CDMX) -->
+    <div class="modal-overlay" id="modalPostulaciones" role="dialog" aria-modal="true">
+        <div class="modal-box" style="max-width: 760px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px;">
+                <div>
+                    <h3 style="margin: 0; color: var(--verde-tamal);">👨‍🍳 Bolsa de Trabajo y Postulaciones (CDMX)</h3>
+                    <p style="margin: 3px 0 0; font-size: 0.86rem; color: var(--texto-secundario);">
+                        Revisa los candidatos postulados, su experiencia y contrata personal para tus sucursales ($600 contratación • $350 sueldo/día).
+                    </p>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnCerrarModalPostulaciones">✕ Cerrar</button>
+            </div>
+
+            <!-- Selector de sucursal destino y plantilla actual -->
+            <div style="background: var(--fondo-claro); border: 1.5px solid var(--borde-suave); border-radius: 10px; padding: 14px; margin-bottom: 16px;">
+                <div class="form-group" style="margin-bottom: 10px;">
+                    <label for="selectSucursalContratacion" style="font-size: 0.9rem;">
+                        🏪 1. Selecciona la sucursal donde trabajará el ayudante:
+                    </label>
+                    <select id="selectSucursalContratacion" class="form-control"></select>
+                </div>
+                <div>
+                    <strong style="font-size: 0.85rem; color: var(--verde-tamal); display: block; margin-bottom: 6px;">
+                        👥 Personal contratado actualmente en esta sucursal:
+                    </strong>
+                    <div id="listaPersonalActualSucursal" style="display: flex; flex-wrap: wrap; gap: 8px;"></div>
+                </div>
+            </div>
+
+            <!-- Lista de Candidatos / Postulaciones Recibidas -->
+            <h4 style="margin: 0 0 10px; color: var(--verde-tamal); font-size: 1rem;">
+                📋 2. Postulaciones Recibidas (Candidatos Disponibles en CDMX)
+            </h4>
+            <div id="contenedorTarjetasPostulantes" style="display: grid; gap: 10px; max-height: 310px; overflow-y: auto; padding-right: 4px; margin-bottom: 16px;"></div>
+
+            <!-- Opción para registrar y contratar un postulante personalizado en clase -->
+            <div style="background: var(--verde-claro-bg); border: 1px solid var(--verde-tamal); border-radius: 10px; padding: 12px;">
+                <strong style="font-size: 0.86rem; color: var(--verde-tamal); display: block; margin-bottom: 8px;">
+                    ✍️ ¿Entrevistar y contratar a un postulante específico? Regístralo aquí:
+                </strong>
+                <form id="formPostulantePersonalizado" style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <input
+                        type="text"
+                        id="inputNombrePostulante"
+                        class="form-control"
+                        placeholder="Nombre completo del postulante"
+                        style="flex: 1.2; min-width: 180px; padding: 8px 10px; font-size: 0.88rem;"
+                        required
+                    >
+                    <select id="selectRolPostulante" class="form-control" style="flex: 1; min-width: 170px; padding: 8px 10px; font-size: 0.88rem;">
+                        <option value="Maestro(a) Tamalero(a)">Maestro(a) Tamalero(a) (+70 uds/día)</option>
+                        <option value="Despachador(a) de Hora Pico">Despachador(a) de Hora Pico (+75 uds/día)</option>
+                        <option value="Especialista en Atoles y Bebidas">Especialista en Atoles y Bebidas (+65 uds/día)</option>
+                        <option value="Cajero(a) y Atención al Cliente">Cajero(a) y Atención al Cliente (+65 uds/día)</option>
+                    </select>
+                    <button type="submit" class="btn btn-primary btn-sm">
+                        ✅ Contratar ($600)
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <div class="toast-container" id="toastContainer"></div>
 
     <script src="js/colonias-cdmx.js"></script>

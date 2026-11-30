@@ -1347,7 +1347,25 @@ async function manejarApiRest(req, res, pathname) {
                 );
             }
 
-            sucursal.ayudantes = (sucursal.ayudantes || 0) + 1;
+            const nombreCandidato = sanitizarTexto(body.nombreCandidato || 'Ayudante Tradicional', 60);
+            const rolCandidato = sanitizarTexto(body.rolCandidato || 'Maestro(a) Tamalero(a)', 60);
+            const especialidad = sanitizarTexto(body.especialidad || '+65 uds/día', 90);
+            const avatar = sanitizarTexto(body.avatar || '👨‍🍳', 10);
+
+            if (!Array.isArray(sucursal.personal)) {
+                sucursal.personal = [];
+            }
+
+            sucursal.personal.push({
+                id: sanitizarTexto(body.candidatoId || `emp-${Date.now()}`, 40),
+                nombre: nombreCandidato,
+                rol: rolCandidato,
+                especialidad,
+                sueldoDiario: PARAMETROS_NEGOCIO.sueldoDiarioAyudante,
+                avatar
+            });
+
+            sucursal.ayudantes = Math.max((sucursal.ayudantes || 0) + 1, sucursal.personal.length);
             partida.dineroDisponible -= costoContratacion;
 
             const sim = simularOperacionSucursal(sucursal, partida.menu, partida.diaActual || 1, true);
@@ -1375,7 +1393,7 @@ async function manejarApiRest(req, res, pathname) {
                 200,
                 {
                     ok: true,
-                    mensaje: `¡Ayudante contratado en ${sucursal.nombre}! Ahora tiene ${sucursal.ayudantes} ayudante(s) y mayor capacidad de venta.`,
+                    mensaje: `¡${nombreCandidato} (${rolCandidato}) fue contratado(a) en ${sucursal.nombre}! Ahora tiene ${sucursal.ayudantes} ayudante(s).`,
                     partida
                 },
                 rateInfo

@@ -338,13 +338,28 @@ document.addEventListener('DOMContentLoaded', () => {
             .join('');
     }
 
-    // Tarjetas de la Vista "Sucursales" (Pág. 16 del reporte)
+    // Tarjetas de la Vista "Sucursales" (Pág. 16 del reporte + Plantilla de Personal Contratado)
     function renderizarTarjetasSucursales() {
         if (!gridTarjetasSucursales) return;
         const sucursales = partidaActual.sucursales || [];
         gridTarjetasSucursales.innerHTML = sucursales
-            .map(
-                (s) => `
+            .map((s) => {
+                const personal = ImperioApp.obtenerPersonalDeSucursal(s);
+                const listaEmpleadosHTML =
+                    personal.length === 0
+                        ? '<span style="font-size:0.8rem; color:var(--texto-secundario);">Sin ayudantes asignados todavía.</span>'
+                        : personal
+                              .map(
+                                  (emp) => `
+                            <div style="display:flex; justify-content:space-between; align-items:center; background:var(--blanco); border:1px solid var(--borde-suave); border-radius:6px; padding:5px 8px; font-size:0.8rem; margin-top:4px;">
+                                <span>${emp.avatar || '👨‍🍳'} <strong>${ImperioApp.sanitizarHTML(emp.nombre)}</strong> (${ImperioApp.sanitizarHTML(emp.rol)})</span>
+                                <span style="color:var(--verde-tamal); font-weight:700;">$${emp.sueldoDiario || 350}/día</span>
+                            </div>
+                        `
+                              )
+                              .join('');
+
+                return `
             <article class="sucursal-card">
                 <div>
                     <div style="display: flex; justify-content: space-between; align-items: flex-start;">
@@ -369,13 +384,15 @@ document.addEventListener('DOMContentLoaded', () => {
                             <span>📈 Ganancia neta hoy:</span>
                             <strong style="color: var(--verde-tamal);">${ImperioApp.formatoMoneda(s.gananciaHoy)}</strong>
                         </div>
-                        <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
                             <span>🏆 Ventas acumuladas:</span>
                             <strong>${ImperioApp.formatoMoneda(s.ventasAcumuladas || s.ventasHoy)}</strong>
                         </div>
-                        <div style="display: flex; justify-content: space-between;">
-                            <span>👨‍🍳 Equipo actual:</span>
-                            <strong>${s.ayudantes} ayudante(s)</strong>
+                        <div style="border-top: 1px dashed var(--borde-suave); padding-top: 8px;">
+                            <span style="display:block; font-weight:700; color:var(--verde-tamal); font-size:0.83rem; margin-bottom:4px;">
+                                👨‍🍳 Plantilla contratada (${s.ayudantes} ayudante${s.ayudantes === 1 ? '' : 's'}):
+                            </span>
+                            ${listaEmpleadosHTML}
                         </div>
                     </div>
                 </div>
@@ -385,17 +402,17 @@ document.addEventListener('DOMContentLoaded', () => {
                         ${ImperioApp.formatoEstrellas(s.popularidadEstrellas || 4)}
                     </span>
                     <button type="button" class="btn btn-verde btn-sm" data-contratar-suc="${s.id}">
-                        + Contratar ayudante ($600)
+                        📋 Ver postulaciones y contratar ($600)
                     </button>
                 </div>
             </article>
-        `
-            )
+        `;
+            })
             .join('');
 
         gridTarjetasSucursales.querySelectorAll('[data-contratar-suc]').forEach((btn) => {
             btn.addEventListener('click', () => {
-                contratarAyudanteEnSucursal(btn.getAttribute('data-contratar-suc'));
+                abrirModalPostulaciones(btn.getAttribute('data-contratar-suc'));
             });
         });
     }
@@ -579,22 +596,123 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    async function contratarAyudanteEnSucursal(sucursalId) {
+    async function contratarAyudanteEnSucursal(sucursalId, candidato = null) {
         const targetId = sucursalId || (partidaActual.sucursales[0] && partidaActual.sucursales[0].id);
+        const cand = candidato || ImperioApp.POSTULANTES_CDMX[0];
         try {
             const res = await ImperioApp.apiFetch(
                 `/api/partidas/${encodeURIComponent(partidaActual.id)}/ayudantes`,
                 {
                     method: 'POST',
-                    body: { sucursalId: targetId }
+                    body: {
+                        sucursalId: targetId,
+                        candidatoId: cand.id,
+                        nombreCandidato: cand.nombre,
+                        rolCandidato: cand.rol,
+                        especialidad: cand.especialidad,
+                        avatar: cand.avatar
+                    }
                 }
             );
             partidaActual = res.partida;
             renderizarTodo();
+            renderizarContenidoModalPostulaciones(targetId);
             ImperioApp.mostrarToast(res.mensaje);
         } catch (err) {
             ImperioApp.mostrarToast(err.message || 'No se pudo contratar ayudante.', 'error');
         }
+    }
+
+    function abrirModalPostulaciones(sucursalPreseleccionadaId = '') {
+        const modal = document.getElementById('modalPostulaciones');
+        if (!modal || !partidaActual) return;
+        const sucId =
+            sucursalPreseleccionadaId ||
+            (partidaActual.sucursales[0] && partidaActual.sucursales[0].id) ||
+            '';
+        renderizarContenidoModalPostulaciones(sucId);
+        modal.classList.add('abierto');
+    }
+
+    function renderizarContenidoModalPostulaciones(sucursalActivaId) {
+        const selectSuc = document.getElementById('selectSucursalContratacion');
+        const listaPersonal = document.getElementById('listaPersonalActualSucursal');
+        const contenedorCandidatos = document.getElementById('contenedorTarjetasPostulantes');
+        if (!selectSuc || !listaPersonal || !contenedorCandidatos || !partidaActual) return;
+
+        const sucursales = partidaActual.sucursales || [];
+        selectSuc.innerHTML = sucursales
+            .map(
+                (s) =>
+                    `<option value="${s.id}" ${s.id === sucursalActivaId ? 'selected' : ''}>${s.nombre} — ${s.colonia} (${s.ayudantes}/6 ayudantes)</option>`
+            )
+            .join('');
+
+        const sucursal = sucursales.find((s) => s.id === selectSuc.value) || sucursales[0];
+        const personalActual = sucursal ? ImperioApp.obtenerPersonalDeSucursal(sucursal) : [];
+
+        if (personalActual.length === 0) {
+            listaPersonal.innerHTML =
+                '<span style="font-size:0.84rem; color:var(--texto-secundario);">Aún no hay ayudantes contratados en esta sucursal.</span>';
+        } else {
+            listaPersonal.innerHTML = personalActual
+                .map(
+                    (emp) => `
+                <span style="background:var(--blanco); border:1.5px solid var(--verde-tamal); color:var(--verde-tamal); padding:5px 10px; border-radius:999px; font-size:0.82rem; font-weight:600;">
+                    ${emp.avatar || '👨‍🍳'} ${ImperioApp.sanitizarHTML(emp.nombre)} • <small>${ImperioApp.sanitizarHTML(emp.rol)}</small>
+                </span>
+            `
+                )
+                .join('');
+        }
+
+        const nombresContratados = new Set(personalActual.map((p) => p.nombre.toLowerCase()));
+        const postulantes = ImperioApp.POSTULANTES_CDMX || [];
+
+        contenedorCandidatos.innerHTML = postulantes
+            .map((cand) => {
+                const yaEnSucursal = nombresContratados.has(cand.nombre.toLowerCase());
+                return `
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; background:var(--fondo-claro); border:1.5px solid var(--borde-suave); border-radius:10px; padding:12px 14px; flex-wrap:wrap;">
+                    <div style="display:flex; gap:12px; align-items:center; flex:1; min-width:240px;">
+                        <div style="font-size:2rem; background:var(--amarillo-suave); width:48px; height:48px; border-radius:10px; display:flex; align-items:center; justify-content:center;">
+                            ${cand.avatar}
+                        </div>
+                        <div>
+                            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                                <strong style="color:var(--verde-tamal); font-size:0.98rem;">${cand.nombre}</strong>
+                                <span class="alcaldia-tag">${cand.rol}</span>
+                                <span style="color:var(--amarillo-maiz); font-size:0.88rem;">${ImperioApp.formatoEstrellas(cand.estrellas || 5)}</span>
+                            </div>
+                            <div style="font-size:0.82rem; color:var(--texto-secundario); margin-top:2px;">
+                                📍 ${cand.coloniaOrigen} • ${cand.experiencia}
+                            </div>
+                            <div style="font-size:0.82rem; color:var(--texto-oscuro); font-weight:600; margin-top:2px;">
+                                ⚡ ${cand.especialidad} • Sueldo: $${cand.sueldoDiario}/día
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        ${
+                            yaEnSucursal
+                                ? '<span class="badge-activa">✓ Ya contratado aquí</span>'
+                                : `<button type="button" class="btn btn-primary btn-sm" data-contratar-cand="${cand.id}">✅ Contratar ($600)</button>`
+                        }
+                    </div>
+                </div>
+            `;
+            })
+            .join('');
+
+        contenedorCandidatos.querySelectorAll('[data-contratar-cand]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const candId = btn.getAttribute('data-contratar-cand');
+                const candObj = postulantes.find((c) => c.id === candId);
+                if (candObj && sucursal) {
+                    contratarAyudanteEnSucursal(sucursal.id, candObj);
+                }
+            });
+        });
     }
 
     async function guardarPartidaEnServidor() {
@@ -977,8 +1095,33 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('btnTopSimularDia')?.addEventListener('click', simularSiguienteDia);
     document.getElementById('btnAccionSimularDia')?.addEventListener('click', simularSiguienteDia);
     document.getElementById('btnAccionContratarAyudante')?.addEventListener('click', () =>
-        contratarAyudanteEnSucursal()
+        abrirModalPostulaciones()
     );
+    document.getElementById('btnCerrarModalPostulaciones')?.addEventListener('click', () => {
+        document.getElementById('modalPostulaciones')?.classList.remove('abierto');
+    });
+    document.getElementById('selectSucursalContratacion')?.addEventListener('change', (e) => {
+        renderizarContenidoModalPostulaciones(e.target.value);
+    });
+    document.getElementById('formPostulantePersonalizado')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inpNombre = document.getElementById('inputNombrePostulante');
+        const selRol = document.getElementById('selectRolPostulante');
+        const selSuc = document.getElementById('selectSucursalContratacion');
+        const nombre = inpNombre?.value.trim() || '';
+        if (nombre.length < 3) {
+            ImperioApp.mostrarToast('Ingresa el nombre del postulante (mínimo 3 letras).', 'error');
+            return;
+        }
+        contratarAyudanteEnSucursal(selSuc?.value, {
+            id: `cand-custom-${Date.now()}`,
+            nombre,
+            rol: selRol?.value || 'Maestro(a) Tamalero(a)',
+            especialidad: '+70 uds/día • Contratación directa en sucursal',
+            avatar: '👨‍🍳'
+        });
+        if (inpNombre) inpNombre.value = '';
+    });
     document.getElementById('btnAccionAbrirSucursal')?.addEventListener('click', () =>
         cambiarVista('crear-sucursal')
     );
