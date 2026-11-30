@@ -1,23 +1,27 @@
 {
   "name": "imperio-del-tamal",
-  "version": "2.0.0",
-  "description": "Simulador de negocio multisucursal de tamales en la CDMX - Programación Web (Parcial 2: Cliente y Servidor)",
+  "version": "3.0.0",
+  "description": "Simulador de negocio multisucursal de tamales en la CDMX - Programación Web (Despliegue en Microsoft Azure)",
   "main": "server.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "node --watch server.js",
+    "build": "node -c server.js && node -c js/app.js && node -c js/dashboard.js",
+    "test": "node -c server.js"
   },
   "keywords": [
     "tamales",
     "simulador",
     "cdmx",
     "multisucursal",
+    "microsoft-azure",
     "programacion-web",
     "equipo-09"
   ],
   "author": "Equipo 09 - TESE (Montes Betancourt, Zamora Navarro, Tejeda Juárez, Fernández Martínez, García Esquivel)",
   "license": "MIT",
-  "dependencies": {
-    "express": "^4.21.0"
-  }
+  "dependencies": {}
 }

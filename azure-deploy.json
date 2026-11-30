@@ -62,7 +62,7 @@
         "httpsOnly": true,
         "clientAffinityEnabled": false,
         "siteConfig": {
-          "linuxFxVersion": "NODE|20-lts",
+          "linuxFxVersion": "NODE|24-lts",
           "appCommandLine": "node server.js",
           "alwaysOn": false,
           "ftpsState": "Disabled",

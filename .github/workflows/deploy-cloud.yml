@@ -9,25 +9,19 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: "azure-cloud-deploy"
-  cancel-in-progress: false
 
 jobs:
   build-and-security-audit:
-    name: 1. Auditoría de Código, Seguridad OWASP y Empaquetado para Microsoft Azure
+    name: Auditoria de Codigo, Seguridad OWASP y Plantilla Microsoft Azure
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout del código fuente
+      - name: Checkout del codigo fuente
         uses: actions/checkout@v4
 
-      - name: Configurar Node.js 20 LTS (Runtime de Azure App Service)
+      - name: Configurar Node.js 24 LTS (Runtime de Azure App Service)
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
 
       - name: Validar sintaxis de Cliente (Tema 3) y Servidor (Tema 4)
         run: |
@@ -42,36 +36,9 @@ jobs:
           node -e '
             const fs = require("fs");
             const arm = JSON.parse(fs.readFileSync("./azure-deploy.json", "utf8"));
-            if (!arm.resources || arm.resources.length < 2) throw new Error("Plantilla ARM de Azure inválida");
+            if (!arm.resources || arm.resources.length < 2) throw new Error("Plantilla ARM de Azure invalida");
             const { ZONAS_CDMX, PRODUCTOS_BASE, sanitizarTexto } = require("./server.js");
             const limpio = sanitizarTexto("<script>alert(1)</script>Tamales =1+1");
             if (limpio.includes("<") || limpio.includes(">")) throw new Error("Fallo en filtro Anti-XSS");
             console.log("Plantilla Microsoft Azure ARM y Seguridad OWASP verificadas:", limpio);
           '
-
-      - name: Desplegar en Microsoft Azure App Service (cuando AZURE_WEBAPP_PUBLISH_PROFILE está configurado)
-        if: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE != '' }}
-        uses: azure/webapps-deploy@v2
-        with:
-          app-name: 'imperio-del-tamal-cdmx'
-          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
-          package: '.'
-
-      - name: Subir artefacto al espejo CDN público
-        if: github.ref == 'refs/heads/main'
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: '.'
-
-  deploy-cdn-mirror:
-    name: 2. Publicar Espejo de Alta Disponibilidad
-    needs: build-and-security-audit
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Publicar aplicación web
-        id: deployment
-        uses: actions/deploy-pages@v4
