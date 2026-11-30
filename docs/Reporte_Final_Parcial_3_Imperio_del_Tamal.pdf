@@ -119,7 +119,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
 endobj
 9 0 obj
-<< /Length 6566 >>
+<< /Length 7240 >>
 stream
 0.80 w 0.150 0.150 0.150 RG 28.0 28.0 556.0 736.0 re S
 BT /F2 12.5 Tf 0.120 0.350 0.490 rg 56.0 715.0 Td (PARTE 2: PATRONES DE DISE\321O Y EST\301NDARES DE INGENIER\315A WEB) Tj ET
@@ -178,19 +178,22 @@ BT /F1 9.2 Tf 0.050 0.050 0.050 rg 317.0 419.0 Td (Utiliza una expresi\363n de f
 BT /F1 9.2 Tf 0.050 0.050 0.050 rg 317.0 406.5 Td (inmediatamente \(IIFE\) para mantener una \372nica) Tj ET
 BT /F1 9.2 Tf 0.050 0.050 0.050 rg 317.0 394.0 Td (instancia segura del estado del negocio y evitar) Tj ET
 BT /F1 9.2 Tf 0.050 0.050 0.050 rg 317.0 381.5 Td (variables globales expuestas.) Tj ET
-BT /F2 11.5 Tf 0.118 0.302 0.169 rg 56.0 353.0 Td (2.1 Est\341ndares Web Cumplidos) Tj ET
-BT /F2 10.2 Tf 0.000 0.000 0.000 rg 70.0 335.5 Td (\225 Est\341ndar RESTful y C\363digos de Estado HTTP:) Tj ET
-BT /F1 10.2 Tf 0.000 0.000 0.000 rg 313.7 335.5 Td (Uso sem\341ntico de verbos GET, POST, PUT y) Tj ET
-BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 320.8 Td (DELETE con respuestas estandarizadas JSON \(200 OK, 201 Created, 400 Bad Request, 403) Tj ET
-BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 306.1 Td (Forbidden, 404 Not Found, 429 Too Many Requests\).) Tj ET
-BT /F2 10.2 Tf 0.000 0.000 0.000 rg 70.0 286.4 Td (\225 Interoperabilidad de Datos Multi-formato:) Tj ET
-BT /F1 10.2 Tf 0.000 0.000 0.000 rg 295.4 286.4 Td (Cumplimiento simult\341neo de los est\341ndares RFC 8259) Tj ET
-BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 271.7 Td (\(JSON\), W3C XML 1.0 \(catalogo.xml y exportaci\363n XML\) y RFC 4180 \(archivos CSV compatibles con) Tj ET
-BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 257.0 Td (Excel\).) Tj ET
-BT /F2 10.2 Tf 0.000 0.000 0.000 rg 70.0 237.3 Td (\225 HTML5 Sem\341ntico y Dise\361o Responsivo:) Tj ET
-BT /F1 10.2 Tf 0.000 0.000 0.000 rg 280.5 237.3 Td (Uso de etiquetas sem\341nticas \(<header>, <aside>, <main>,) Tj ET
-BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 222.6 Td (<section>, <article>\), atributos ARIA para accesibilidad y adaptabilidad m\363vil mediante CSS Grid y) Tj ET
-BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 207.9 Td (Flexbox.) Tj ET
+BT /F2 11.5 Tf 0.118 0.302 0.169 rg 56.0 353.0 Td (2.1 Est\341ndares Web, Framework Phaser 3 y Modelo Financiero CASHFLOW) Tj ET
+BT /F2 10.2 Tf 0.000 0.000 0.000 rg 70.0 335.5 Td (\225 Animaciones con Framework Phaser 3 \(js/eventos-phaser-cashflow.js\):) Tj ET
+BT /F1 10.2 Tf 0.000 0.000 0.000 rg 452.5 335.5 Td (Se integr\363 un lienzo) Tj ET
+BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 320.8 Td (interactivo impulsado por Phaser 3 que anima en tiempo real el puesto/triciclo, el local formal, el) Tj ET
+BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 306.1 Td (vapor de la vaporera, el flujo de clientes y los factores externos \(patrulla con torreta,) Tj ET
+BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 291.4 Td (lluvia/inundaci\363n, alertas sanitarias y pedidos masivos\).) Tj ET
+BT /F2 10.2 Tf 0.000 0.000 0.000 rg 70.0 271.7 Td (\225 Factores Buenos y Malos del Mercado:) Tj ET
+BT /F1 10.2 Tf 0.000 0.000 0.000 rg 274.0 271.7 Td (Simulaci\363n de contingencias reales como Brote de Gripe) Tj ET
+BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 257.0 Td (Aviar \(afecta tamales de pollo\), Huelga en la Leche \(encarece atoles\), Patrulla por permiso vencido) Tj ET
+BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 242.3 Td (en triciclo, Inundaci\363n del primer local formal, pedidos corporativos de 200 tamales por D\355a de la) Tj ET
+BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 227.6 Td (Candelaria y encargos para fiestas de cumplea\361os.) Tj ET
+BT /F2 10.2 Tf 0.000 0.000 0.000 rg 70.0 207.9 Td (\225 Indicador de Decisi\363n inspirado en CASHFLOW:) Tj ET
+BT /F1 10.2 Tf 0.000 0.000 0.000 rg 315.3 207.9 Td (Sem\341foro financiero basado en el juego CASHFLOW) Tj ET
+BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 193.2 Td (que eval\372a Liquidez, Flujo de Efectivo Neto y D\355as de Reserva para indicar objetivamente cu\341ndo) Tj ET
+BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 178.5 Td (Abandonar/Reestructurar \(Reserva < 3 d\355as o Liquidez < $1,800\), cu\341ndo Mantenerse \(Carrera de la) Tj ET
+BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 163.8 Td (Rata\) y cu\341ndo Crecer/Expandirse \(V\355a R\341pida: Liquidez >= $9,000 y Reserva >= 8 d\355as\).) Tj ET
 endstream
 endobj
 10 0 obj
@@ -360,13 +363,13 @@ xref
 0000002558 00000 n 
 0000009277 00000 n 
 0000009413 00000 n 
-0000016031 00000 n 
-0000016168 00000 n 
-0000023454 00000 n 
-0000023592 00000 n 
-0000029097 00000 n 
+0000016705 00000 n 
+0000016842 00000 n 
+0000024128 00000 n 
+0000024266 00000 n 
+0000029771 00000 n 
 trailer
 << /Size 15 /Root 1 0 R >>
 startxref
-29235
+29909
 %%EOF

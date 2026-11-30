@@ -190,6 +190,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         inicializarSelectorZonasSucursal();
         renderizarTodo();
+        if (window.MotorEventosCashflow) {
+            window.MotorEventosCashflow.iniciarMotorVisualPhaser('phaserEscenaContainer', partidaActual);
+        }
     }
 
     // ========================================================================
@@ -241,6 +244,77 @@ document.addEventListener('DOMContentLoaded', () => {
         renderizarTarjetasSucursales();
         renderizarMenuDashboard();
         renderizarHistorialVentas();
+        renderizarIndicadorCashflowYEventos();
+    }
+
+    // Renderiza el Semáforo Financiero estilo CASHFLOW y el último factor animado en Phaser
+    function renderizarIndicadorCashflowYEventos() {
+        if (!window.MotorEventosCashflow || !partidaActual) return;
+
+        const evalCf = window.MotorEventosCashflow.evaluarIndicadorCashflow(partidaActual);
+        const cajaSemaforo = document.getElementById('cajaSemaforoCashflow');
+        const tituloSemaforo = document.getElementById('tituloSemaforoCashflow');
+        const subtituloInd = document.getElementById('subtituloIndicadorCashflow');
+        const textoRec = document.getElementById('textoRecomendacionCashflow');
+
+        if (cajaSemaforo) {
+            cajaSemaforo.style.background = evalCf.colorFondo;
+            cajaSemaforo.style.borderColor = evalCf.colorSemaforo;
+        }
+        if (tituloSemaforo) {
+            tituloSemaforo.textContent = evalCf.tituloDecision;
+            tituloSemaforo.style.color = evalCf.colorSemaforo;
+        }
+        if (subtituloInd) {
+            subtituloInd.textContent = `Indicador: ${evalCf.indicadorClave}`;
+        }
+        if (textoRec) {
+            textoRec.textContent = evalCf.recomendacionCashflow;
+        }
+
+        const cfFlujoDiario = document.getElementById('cfFlujoDiario');
+        const cfGastosFijos = document.getElementById('cfGastosFijos');
+        const cfDiasReserva = document.getElementById('cfDiasReserva');
+        const cfIndiceCobertura = document.getElementById('cfIndiceCobertura');
+
+        if (cfFlujoDiario) {
+            const fl = evalCf.metricas.flujoEfectivoDiario;
+            cfFlujoDiario.textContent = `${fl >= 0 ? '+' : ''}${ImperioApp.formatoMoneda(fl)} / día`;
+            cfFlujoDiario.style.color = fl >= 0 ? 'var(--verde-tamal)' : '#C62828';
+        }
+        if (cfGastosFijos) {
+            cfGastosFijos.textContent = `${ImperioApp.formatoMoneda(evalCf.metricas.gastosFijosDiarios)} / día`;
+        }
+        if (cfDiasReserva) {
+            cfDiasReserva.textContent = `${evalCf.metricas.diasSupervivencia} días cubiertos`;
+            cfDiasReserva.style.color = evalCf.metricas.diasSupervivencia < 3 ? '#C62828' : 'var(--texto-oscuro)';
+        }
+        if (cfIndiceCobertura) {
+            cfIndiceCobertura.textContent = `${evalCf.metricas.indiceLibertadFinanciera}%`;
+        }
+
+        const alertaBox = document.getElementById('alertaFactorReciente');
+        if (alertaBox && partidaActual.ultimoFactor) {
+            const uf = partidaActual.ultimoFactor;
+            const esBueno = uf.impactoDinero >= 0;
+            const signo = esBueno ? '+' : '-';
+            alertaBox.style.borderLeftColor = esBueno ? 'var(--verde-tamal)' : '#C62828';
+            alertaBox.style.background = esBueno ? '#E8F5E9' : '#FFEBEE';
+            alertaBox.innerHTML = `
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:4px;">
+                    <strong style="color:${esBueno ? 'var(--verde-tamal)' : '#C62828'}; font-size:0.94rem;">
+                        ${uf.icono} ${uf.titulo} (Día ${uf.dia || partidaActual.diaActual})
+                    </strong>
+                    <span style="font-weight:700; background:var(--blanco); padding:3px 9px; border-radius:999px; color:${esBueno ? 'var(--verde-tamal)' : '#C62828'};">
+                        Impacto Neto: ${signo}$${Math.abs(uf.impactoDinero).toLocaleString('es-MX')}
+                    </span>
+                </div>
+                <div style="margin-bottom:4px;">${uf.descripcion}</div>
+                <div style="font-size:0.8rem; color:var(--texto-secundario);">
+                    <strong>💡 Lección CASHFLOW:</strong> ${uf.leccionCashflow || ''}
+                </div>
+            `;
+        }
     }
 
     // Gráfica SVG de Rendimiento de los Últimos 7 Días (Pág. 12 del reporte)
@@ -539,19 +613,31 @@ document.addEventListener('DOMContentLoaded', () => {
     filtroVentasSucursal?.addEventListener('change', renderizarHistorialVentas);
 
     // ========================================================================
-    // 4. ACCIONES DEL JUGADOR CONECTADAS AL SERVIDOR (SIMULAR, AYUDANTES, SUCURSALES)
+    // 4. ACCIONES DEL JUGADOR CONECTADAS AL SERVIDOR (SIMULAR + FACTORES PHASER)
     // ========================================================================
-    async function simularSiguienteDia() {
+    async function simularSiguienteDia(factorEspecificoId = null) {
+        const bodyPayload = factorEspecificoId
+            ? { factorId: String(factorEspecificoId) }
+            : { forzarFactorAleatorio: false };
+
         try {
             const res = await ImperioApp.apiFetch(
                 `/api/partidas/${encodeURIComponent(partidaActual.id)}/simular`,
-                { method: 'POST' }
+                { method: 'POST', body: bodyPayload }
             );
             partidaActual = res.partida;
+            if (res.factorOcurrido && window.MotorEventosCashflow) {
+                window.MotorEventosCashflow.dispararAnimacionFactor(res.factorOcurrido, partidaActual);
+            } else if (partidaActual.ultimoFactor && factorEspecificoId && window.MotorEventosCashflow) {
+                window.MotorEventosCashflow.dispararAnimacionFactor(partidaActual.ultimoFactor, partidaActual);
+            }
             renderizarTodo();
-            ImperioApp.mostrarToast(res.mensaje || `Día ${partidaActual.diaActual} simulado con éxito.`);
+            ImperioApp.mostrarToast(
+                res.mensaje || `Día ${partidaActual.diaActual} simulado con éxito.`,
+                res.factorOcurrido && res.factorOcurrido.impactoDinero < 0 ? 'error' : 'exito'
+            );
         } catch (err) {
-            // Respaldo cliente si no está corriendo el servidor
+            // Respaldo cliente si está en modo estático (GitHub Pages)
             const nuevoDia = (partidaActual.diaActual || 1) + 1;
             let ventasTot = 0;
             let costosTot = 0;
@@ -571,6 +657,24 @@ document.addEventListener('DOMContentLoaded', () => {
                 gananciaTot += sim.gananciaHoy;
                 udsTot += sim.unidadesHoy;
             });
+
+            let factor = null;
+            if (window.MotorEventosCashflow) {
+                if (factorEspecificoId && window.MotorEventosCashflow.CATALOGO_FACTORES[factorEspecificoId]) {
+                    factor = window.MotorEventosCashflow.CATALOGO_FACTORES[factorEspecificoId];
+                } else if (nuevoDia % 2 === 0) {
+                    factor = window.MotorEventosCashflow.elegirFactorAleatorio();
+                }
+            }
+
+            if (factor) {
+                ventasTot = Math.max(0, ventasTot + (factor.impactoVentas || 0));
+                costosTot = Math.max(0, costosTot + (factor.impactoCostos || 0));
+                gananciaTot = ventasTot - costosTot;
+                udsTot = Math.max(0, udsTot + (factor.impactoUnidades || 0));
+                partidaActual.ultimoFactor = { ...factor, dia: nuevoDia };
+                window.MotorEventosCashflow.dispararAnimacionFactor(factor, partidaActual);
+            }
 
             partidaActual.diaActual = nuevoDia;
             partidaActual.dineroDisponible += gananciaTot;
@@ -592,7 +696,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 partidaActual.historial7Dias = partidaActual.historial7Dias.slice(-7);
             }
             renderizarTodo();
-            ImperioApp.mostrarToast(`Día ${nuevoDia} simulado: Ganancia ${ImperioApp.formatoMoneda(gananciaTot)}`);
+            const txtExtra = factor ? ` | ${factor.icono} ${factor.titulo}` : '';
+            ImperioApp.mostrarToast(
+                `Día ${nuevoDia} simulado: Ganancia ${ImperioApp.formatoMoneda(gananciaTot)}${txtExtra}`,
+                factor && factor.impactoDinero < 0 ? 'error' : 'exito'
+            );
         }
     }
 
@@ -1092,8 +1200,39 @@ document.addEventListener('DOMContentLoaded', () => {
     // ========================================================================
     // 8. CONEXIÓN DE BOTONES DE ACCIÓN Y MODALES
     // ========================================================================
-    document.getElementById('btnTopSimularDia')?.addEventListener('click', simularSiguienteDia);
-    document.getElementById('btnAccionSimularDia')?.addEventListener('click', simularSiguienteDia);
+    document.getElementById('btnTopSimularDia')?.addEventListener('click', () => simularSiguienteDia(null));
+    document.getElementById('btnAccionSimularDia')?.addEventListener('click', () => simularSiguienteDia(null));
+
+    // Botones para disparar factores buenos y malos con animación en Phaser 3
+    document.querySelectorAll('[data-disparar-factor]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const fId = btn.getAttribute('data-disparar-factor');
+            simularSiguienteDia(fId);
+        });
+    });
+
+    // Botones del Indicador Estratégico CASHFLOW (Expandirse vs. Abandonar/Reestructurar)
+    document.getElementById('btnCashflowExpandir')?.addEventListener('click', () => {
+        if (window.MotorEventosCashflow && partidaActual) {
+            const ev = window.MotorEventosCashflow.evaluarIndicadorCashflow(partidaActual);
+            if (ev.estadoSemaforo === 'ROJO') {
+                ImperioApp.mostrarToast(
+                    '🔴 Indicador CASHFLOW en ROJO: No se recomienda expandir con liquidez crítica. Simula días o ajusta precios primero.',
+                    'error'
+                );
+            }
+        }
+        cambiarVista('crear-sucursal');
+    });
+
+    document.getElementById('btnCashflowAbandonar')?.addEventListener('click', () => {
+        const confirmar = window.confirm(
+            '🏳️ DECISIÓN EMPRESARIAL CASHFLOW:\n\n¿Deseas declarar quiebra / abandonar esta partida para iniciar un nuevo plan de negocio desde cero en otra colonia de la CDMX?'
+        );
+        if (confirmar) {
+            window.location.href = 'ubicacion.html';
+        }
+    });
     document.getElementById('btnAccionContratarAyudante')?.addEventListener('click', () =>
         abrirModalPostulaciones()
     );

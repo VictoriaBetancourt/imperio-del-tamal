@@ -19,6 +19,7 @@ const fs = require('fs');
 const path = require('path');
 const { URL } = require('url');
 const CatalogoCDMX = require('./js/colonias-cdmx.js');
+const MotorEventosCashflow = require('./js/eventos-phaser-cashflow.js');
 
 const PORT = process.env.PORT || 3000;
 const NODE_ENV = process.env.NODE_ENV || 'production';
@@ -84,7 +85,7 @@ function obtenerCabecerasSeguridad(extraHeaders = {}) {
         'Referrer-Policy': 'strict-origin-when-cross-origin',
         'Permissions-Policy': 'geolocation=(), microphone=(), camera=()',
         'Content-Security-Policy':
-            "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'unsafe-inline'; connect-src 'self';",
+            "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net; connect-src 'self';",
         'Access-Control-Allow-Origin': '*',
         'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
         'Access-Control-Allow-Headers': 'Content-Type',
@@ -1083,8 +1084,20 @@ async function manejarApiRest(req, res, pathname) {
         }
 
         if (metodo === 'POST' && subruta === 'simular') {
+            const body = await leerBodyJSON(req).catch(() => ({}));
             const nuevoDia = (partida.diaActual || 1) + 1;
             const fechaStr = formatearFechaHoy(nuevoDia);
+
+            // Determinar si ocurre un Factor Bueno o Malo (específico o aleatorio)
+            let factorDelDia = null;
+            if (body && body.factorId && MotorEventosCashflow.CATALOGO_FACTORES[body.factorId]) {
+                factorDelDia = MotorEventosCashflow.CATALOGO_FACTORES[body.factorId];
+            } else if (body && body.forzarFactorAleatorio) {
+                factorDelDia = MotorEventosCashflow.elegirFactorAleatorio();
+            } else if (nuevoDia % 2 === 0) {
+                // Cada 2 días ocurre un factor externo realista del mercado en CDMX
+                factorDelDia = MotorEventosCashflow.elegirFactorAleatorio();
+            }
 
             let ventasDiaTotal = 0;
             let costosDiaTotal = 0;
@@ -1131,6 +1144,36 @@ async function manejarApiRest(req, res, pathname) {
                 };
             });
 
+            // Aplicar impacto del factor bueno o malo (Gripe Aviar, Huelga Leche, Candelaria, Cumpleaños, Patrulla, Inundación)
+            if (factorDelDia) {
+                ventasDiaTotal = Math.max(0, ventasDiaTotal + (factorDelDia.impactoVentas || 0));
+                costosDiaTotal = Math.max(0, costosDiaTotal + (factorDelDia.impactoCostos || 0));
+                gananciaDiaTotal = ventasDiaTotal - costosDiaTotal;
+                unidadesDiaTotal = Math.max(0, unidadesDiaTotal + (factorDelDia.impactoUnidades || 0));
+
+                nuevasVentas.unshift({
+                    id: `v-factor-${nuevoDia}-${Date.now()}`,
+                    fecha: fechaStr,
+                    dia: nuevoDia,
+                    sucursalId: partida.sucursales[0]?.id || 'suc-1',
+                    sucursal: partida.sucursales[0]?.colonia || 'CDMX',
+                    producto: `${factorDelDia.icono} ${factorDelDia.titulo}`,
+                    cantidad: Math.abs(factorDelDia.impactoUnidades || 1),
+                    precioUnitario: Math.abs(factorDelDia.impactoDinero || 0),
+                    total: factorDelDia.impactoDinero || 0
+                });
+
+                partida.ultimoFactor = {
+                    ...factorDelDia,
+                    dia: nuevoDia,
+                    fecha: fechaStr
+                };
+                partida.bitacoraFactores = [
+                    partida.ultimoFactor,
+                    ...(partida.bitacoraFactores || [])
+                ].slice(0, 15);
+            }
+
             partida.diaActual = nuevoDia;
             partida.dineroDisponible = Math.round((partida.dineroDisponible || 0) + gananciaDiaTotal);
             partida.gananciaAcumulada = Math.round(
@@ -1139,7 +1182,11 @@ async function manejarApiRest(req, res, pathname) {
 
             const promEstrellas =
                 partida.sucursales.length > 0 ? sumaEstrellas / partida.sucursales.length : 4;
-            partida.popularidad = Math.min(99, Math.max(50, Math.round(promEstrellas * 18 + (nuevoDia % 5))));
+            const bonusPop = factorDelDia ? factorDelDia.impactoPopularidad || 0 : 0;
+            partida.popularidad = Math.min(
+                99,
+                Math.max(40, Math.round(promEstrellas * 18 + (nuevoDia % 5) + bonusPop))
+            );
 
             partida.resumenHoy = {
                 ventasHoy: ventasDiaTotal,
@@ -1163,17 +1210,20 @@ async function manejarApiRest(req, res, pathname) {
 
             partida.registroVentas = [...nuevasVentas, ...(partida.registroVentas || [])].slice(0, 120);
             partida.nivel = calcularNivelImperio(partida.gananciaAcumulada, partida.sucursales.length);
+            partida.indicadorCashflow = MotorEventosCashflow.evaluarIndicadorCashflow(partida);
             partida.ultimaActualizacion = new Date().toISOString();
 
             partidas[index] = partida;
             PartidaRepository.saveAll(partidas);
 
+            const msgExtra = factorDelDia ? ` | ${factorDelDia.icono} ${factorDelDia.titulo}` : '';
             return enviarJSON(
                 res,
                 200,
                 {
                     ok: true,
-                    mensaje: `Día ${nuevoDia} simulado: Ventas $${ventasDiaTotal.toLocaleString('es-MX')} | Ganancia Neta $${gananciaDiaTotal.toLocaleString('es-MX')}`,
+                    factorOcurrido: factorDelDia,
+                    mensaje: `Día ${nuevoDia} simulado: Ventas $${ventasDiaTotal.toLocaleString('es-MX')} | Ganancia Neta $${gananciaDiaTotal.toLocaleString('es-MX')}${msgExtra}`,
                     partida
                 },
                 rateInfo

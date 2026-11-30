@@ -122,6 +122,117 @@
                         </div>
                     </div>
 
+                    <!-- =========================================================
+                         NUEVO: ESCENA ANIMADA CON PHASER 3 + FACTORES BUENOS Y MALOS + INDICADOR CASHFLOW
+                         ========================================================= -->
+                    <div class="dashboard-middle-grid" style="margin-bottom: 24px;">
+                        <!-- Columna Izquierda: Escena Animada Phaser 3 y Disparador de Factores -->
+                        <div class="card">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+                                <h3 style="margin: 0; color: var(--verde-tamal); font-size: 1.08rem;">
+                                    🎮 Simulación Animada (Framework Phaser 3) — Factores Buenos y Malos
+                                </h3>
+                                <span class="alcaldia-tag">Eventos Dinámicos CDMX</span>
+                            </div>
+
+                            <!-- Lienzo donde Phaser 3 renderiza el puesto, vaporera, clientes, patrulla, lluvia o fiesta -->
+                            <div id="phaserEscenaContainer" style="width: 100%; min-height: 210px; background: #FFF9F0; border: 2px solid var(--borde-suave); border-radius: 10px; overflow: hidden; margin-bottom: 12px;"></div>
+
+                            <!-- Botones para disparar en vivo los factores de negocio (para demostración con la profesora) -->
+                            <div style="margin-bottom: 10px;">
+                                <span style="display: block; font-size: 0.8rem; font-weight: 700; color: var(--texto-secundario); margin-bottom: 6px;">
+                                    ⚡ Disparar Factor / Evento Animado (Casos Reales de Negocio):
+                                </span>
+                                <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                                    <button type="button" class="btn btn-sm" style="background:#E8F5E9; color:#1B5E20; border:1px solid #2E7D32; padding:6px 10px; font-size:0.78rem;" data-disparar-factor="candelaria">
+                                        🕯️ Día Candelaria (+200 tamales)
+                                    </button>
+                                    <button type="button" class="btn btn-sm" style="background:#E8F5E9; color:#1B5E20; border:1px solid #2E7D32; padding:6px 10px; font-size:0.78rem;" data-disparar-factor="cumpleanos">
+                                        🎂 Pedido Cumpleaños
+                                    </button>
+                                    <button type="button" class="btn btn-sm" style="background:#E3F2FD; color:#0D47A1; border:1px solid #1565C0; padding:6px 10px; font-size:0.78rem;" data-disparar-factor="influencer">
+                                        📱 Reseña Viral
+                                    </button>
+                                    <button type="button" class="btn btn-sm" style="background:#FFEBEE; color:#B71C1C; border:1px solid #C62828; padding:6px 10px; font-size:0.78rem;" data-disparar-factor="gripe_aviar">
+                                        🦠 Gripe Aviar (Pollo)
+                                    </button>
+                                    <button type="button" class="btn btn-sm" style="background:#FFF3E0; color:#E65100; border:1px solid #EF6C00; padding:6px 10px; font-size:0.78rem;" data-disparar-factor="huelga_leche">
+                                        🥛 Huelga en la Leche
+                                    </button>
+                                    <button type="button" class="btn btn-sm" style="background:#FFEBEE; color:#B71C1C; border:1px solid #C62828; padding:6px 10px; font-size:0.78rem;" data-disparar-factor="patrulla">
+                                        🚓 Patrulla (Sin Permiso)
+                                    </button>
+                                    <button type="button" class="btn btn-sm" style="background:#E1F5FE; color:#01579B; border:1px solid #0277BD; padding:6px 10px; font-size:0.78rem;" data-disparar-factor="inundacion">
+                                        🌊 Inundación del Local
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Tarjeta del último factor ocurrido y su impacto financiero -->
+                            <div id="alertaFactorReciente" style="background: var(--fondo-claro); border-left: 5px solid var(--verde-tamal); border-radius: 8px; padding: 10px 12px; font-size: 0.85rem;">
+                                <strong>📢 Estado del Mercado CDMX:</strong> Operación normal. Simula un día o haz clic en cualquiera de los factores de arriba para ver su animación en Phaser y cómo afecta tus ventas, costos y flujo de efectivo.
+                            </div>
+                        </div>
+
+                        <!-- Columna Derecha: Indicador Financiero estilo Juego CASHFLOW -->
+                        <div class="card" id="cardIndicadorCashflow">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 6px;">
+                                <h3 style="margin: 0; color: var(--verde-tamal); font-size: 1.08rem;">
+                                    🧭 Indicador Estratégico CASHFLOW
+                                </h3>
+                                <span style="font-size: 0.76rem; background: var(--amarillo-suave); color: var(--texto-oscuro); padding: 3px 8px; border-radius: 6px; font-weight: 700;">
+                                    ¿Abandonar o Expandirse?
+                                </span>
+                            </div>
+
+                            <!-- Semáforo de decisión empresarial -->
+                            <div id="cajaSemaforoCashflow" style="background: #E8F5E9; border: 2px solid #1E4D2B; border-radius: 10px; padding: 12px 14px; margin-bottom: 12px;">
+                                <div id="tituloSemaforoCashflow" style="font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.96rem; color: #1E4D2B; margin-bottom: 4px;">
+                                    🟢 VÍA RÁPIDA (FAST TRACK) — MOMENTO ÓPTIMO PARA CRECER Y EXPANDIRSE
+                                </div>
+                                <div id="subtituloIndicadorCashflow" style="font-size: 0.82rem; font-weight: 700; color: var(--texto-oscuro); margin-bottom: 6px;"></div>
+                                <p id="textoRecomendacionCashflow" style="margin: 0; font-size: 0.84rem; color: var(--texto-oscuro); line-height: 1.4;"></p>
+                            </div>
+
+                            <!-- Métricas del Estado Financiero CASHFLOW -->
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; font-size: 0.84rem;">
+                                <div style="background: var(--fondo-claro); padding: 8px 10px; border-radius: 8px; border: 1px solid var(--borde-suave);">
+                                    <span style="color: var(--texto-secundario); display: block; font-size: 0.76rem;">Flujo de Efectivo (Cashflow)</span>
+                                    <strong id="cfFlujoDiario" style="font-size: 1rem; color: var(--verde-tamal);">+$2,950 / día</strong>
+                                </div>
+                                <div style="background: var(--fondo-claro); padding: 8px 10px; border-radius: 8px; border: 1px solid var(--borde-suave);">
+                                    <span style="color: var(--texto-secundario); display: block; font-size: 0.76rem;">Gastos Fijos (Renta + Sueldos)</span>
+                                    <strong id="cfGastosFijos" style="font-size: 1rem; color: var(--naranja-terracota);">$1,450 / día</strong>
+                                </div>
+                                <div style="background: var(--fondo-claro); padding: 8px 10px; border-radius: 8px; border: 1px solid var(--borde-suave);">
+                                    <span style="color: var(--texto-secundario); display: block; font-size: 0.76rem;">Reserva de Supervivencia</span>
+                                    <strong id="cfDiasReserva" style="font-size: 1rem;">9 días sin ventas</strong>
+                                </div>
+                                <div style="background: var(--fondo-claro); padding: 8px 10px; border-radius: 8px; border: 1px solid var(--borde-suave);">
+                                    <span style="color: var(--texto-secundario); display: block; font-size: 0.76rem;">Cobertura de Libertad Financiera</span>
+                                    <strong id="cfIndiceCobertura" style="font-size: 1rem; color: var(--verde-tamal);">203%</strong>
+                                </div>
+                            </div>
+
+                            <!-- Regla explícita de decisión para la rúbrica de la profesora -->
+                            <div style="background: var(--fondo-claro); border-radius: 8px; padding: 9px 11px; font-size: 0.78rem; color: var(--texto-secundario); margin-bottom: 12px;">
+                                <strong>📏 Regla del Indicador:</strong>
+                                <div>• <strong>🔴 Abandonar/Reestructurar:</strong> Liquidez &lt; $1,800 o Reserva &lt; 3 días.</div>
+                                <div>• <strong>🟡 Mantenerse (Carrera de la Rata):</strong> Liquidez entre $1,800 y $8,999.</div>
+                                <div>• <strong>🟢 Crecer y Expandirse:</strong> Liquidez ≥ $9,000, Cashflow ≥ +$1,200/día y Reserva ≥ 8 días.</div>
+                            </div>
+
+                            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                                <button type="button" class="btn btn-primary btn-sm" id="btnCashflowExpandir" style="flex: 1;">
+                                    🚀 Crecer / Abrir Sucursal
+                                </button>
+                                <button type="button" class="btn btn-secondary btn-sm" id="btnCashflowAbandonar">
+                                    🏳️ Declarar Quiebra / Reiniciar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- Gráfica de últimos 7 días y Tabla de Rendimiento por Sucursal (Pág. 12) -->
                     <div class="dashboard-middle-grid">
                         <div class="card">
@@ -721,7 +832,10 @@
 
     <div class="toast-container" id="toastContainer"></div>
 
+    <!-- Framework Phaser 3 para animaciones interactivas de factores del negocio -->
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
     <script src="js/colonias-cdmx.js"></script>
+    <script src="js/eventos-phaser-cashflow.js"></script>
     <script src="js/app.js"></script>
     <script src="js/dashboard.js"></script>
 </body>

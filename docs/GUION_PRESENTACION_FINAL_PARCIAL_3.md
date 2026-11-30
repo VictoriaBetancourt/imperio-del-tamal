@@ -69,7 +69,9 @@ Dentro de `dashboard.html`, en la pestaña **"☁️ Nube y Seguridad"**, señal
 > 1. *El **Patrón Module y Singleton (`ImperioApp` en `js/app.js`)**, que encapsula el estado del negocio en una clausura segura y evita exponer variables globales en el navegador.*
 > 2. *Y el **Patrón Strategy con Circuit Breaker**, que calcula la elasticidad de la demanda según cada colonia de la CDMX y garantiza alta disponibilidad si la instancia gratuita F1 de Azure entra en reposo.*
 >
-> *En cuanto a la **seguridad en el cliente**, programamos sanitización preventiva contra ataques de **Cross-Site Scripting (DOM-XSS)**. Como demostramos aquí en la **Prueba Interactiva de Sanitización**, si alguien intenta ingresar un payload malicioso como `<script>alert('hack')</script>` en el nombre de una sucursal, nuestro filtro elimina las etiquetas ejecutables antes de procesarlas en el DOM o enviarlas al servidor.*
+> *En cuanto a la **seguridad en el cliente y las animaciones con Phaser 3**, integramos el framework **Phaser 3 (`js/eventos-phaser-cashflow.js`)** en el Dashboard para animar en vivo nuestro puesto de tamales, el local formal, los clientes caminando y los **factores externos buenos y malos** que afectan al empresario: desde un pedido corporativo de **200 tamales por el Día de la Candelaria** o un **encargo de cumpleaños**, hasta crisis como un brote de **Gripe Aviar** que afecta los tamales de pollo, un alza por **Huelga en la Leche** que encarece los atoles, un operativo de **Patrulla por permiso vencido** en el triciclo o una **Inundación en el primer local formal**.*
+
+*Además, programamos sanitización preventiva contra ataques de **Cross-Site Scripting (DOM-XSS)** en todas las entradas del usuario.*
 >
 > *Ahora mi compañero **Diego** explicará los patrones y controles de seguridad del servidor en Azure."*
 
@@ -90,6 +92,8 @@ En la misma vista **"☁️ Nube y Seguridad"** de `dashboard.html`, señala la 
 > - *Además, implementamos un **Rate Limiter por dirección IP** de **180 peticiones por minuto** que devuelve el código estándar `HTTP 429 Too Many Requests` para prevenir ataques de denegación de servicio (DoS), junto con protección contra **Path Traversal** y límite de payload JSON de 512 KB.*
 >
 > *Al pulsar **'Ejecutar Azure Health Check'**, consultamos nuestro endpoint **`GET /api/health`**, que es la ruta estándar que **Microsoft Azure App Service** monitorea para comprobar que el servicio está `HEALTHY`, con certificado TLS 1.2 activo y las partidas sincronizadas.*
+
+*También programamos en el Dashboard el **Indicador Estratégico basado en el juego CASHFLOW de Robert Kiyosaki**: un semáforo financiero que calcula el Flujo de Efectivo Neto, los Gastos Fijos y los Días de Reserva de Supervivencia para indicarle objetivamente al empresario en qué momento debe **Abandonar o Declarar Quiebra** (cuando su liquidez cae debajo de `$1,800` o menos de 3 días de reserva), cuándo mantenerse en la **Carrera de la Rata** consolidando efectivo, y cuándo entrar a la **Vía Rápida (Fast Track)** para crecer y abrir una nueva sucursal (`Liquidez >= $9,000` y `+8 días de reserva`).*
 >
 > *Para cerrar, mi compañera **Mitzi** explicará las plantillas de infraestructura de Microsoft Azure y la persistencia segura."*
 

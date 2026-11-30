@@ -364,10 +364,10 @@ pdf.table(
     [135, 120, 245]
 );
 
-pdf.subHeadingGreen('2.1 Estándares Web Cumplidos');
-pdf.bullet('Estándar RESTful y Códigos de Estado HTTP:', 'Uso semántico de verbos GET, POST, PUT y DELETE con respuestas estandarizadas JSON (200 OK, 201 Created, 400 Bad Request, 403 Forbidden, 404 Not Found, 429 Too Many Requests).');
-pdf.bullet('Interoperabilidad de Datos Multi-formato:', 'Cumplimiento simultáneo de los estándares RFC 8259 (JSON), W3C XML 1.0 (catalogo.xml y exportación XML) y RFC 4180 (archivos CSV compatibles con Excel).');
-pdf.bullet('HTML5 Semántico y Diseño Responsivo:', 'Uso de etiquetas semánticas (<header>, <aside>, <main>, <section>, <article>), atributos ARIA para accesibilidad y adaptabilidad móvil mediante CSS Grid y Flexbox.');
+pdf.subHeadingGreen('2.1 Estándares Web, Framework Phaser 3 y Modelo Financiero CASHFLOW');
+pdf.bullet('Animaciones con Framework Phaser 3 (js/eventos-phaser-cashflow.js):', 'Se integró un lienzo interactivo impulsado por Phaser 3 que anima en tiempo real el puesto/triciclo, el local formal, el vapor de la vaporera, el flujo de clientes y los factores externos (patrulla con torreta, lluvia/inundación, alertas sanitarias y pedidos masivos).');
+pdf.bullet('Factores Buenos y Malos del Mercado:', 'Simulación de contingencias reales como Brote de Gripe Aviar (afecta tamales de pollo), Huelga en la Leche (encarece atoles), Patrulla por permiso vencido en triciclo, Inundación del primer local formal, pedidos corporativos de 200 tamales por Día de la Candelaria y encargos para fiestas de cumpleaños.');
+pdf.bullet('Indicador de Decisión inspirado en CASHFLOW:', 'Semáforo financiero basado en el juego CASHFLOW que evalúa Liquidez, Flujo de Efectivo Neto y Días de Reserva para indicar objetivamente cuándo Abandonar/Reestructurar (Reserva < 3 días o Liquidez < $1,800), cuándo Mantenerse (Carrera de la Rata) y cuándo Crecer/Expandirse (Vía Rápida: Liquidez >= $9,000 y Reserva >= 8 días).');
 
 // ============================================================================
 // PÁGINA 4: CONSIDERACIONES Y CONTROLES DE SEGURIDAD (OWASP + AZURE)
