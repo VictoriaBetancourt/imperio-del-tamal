@@ -1,4 +1,4 @@
-# 🎬 Guion de Presentación Final — Parcial 3 (Tema 5: Cómputo en la Nube, Patrones y Seguridad)
+# 🎬 Guion de Presentación Final — Parcial 3 (Tema 5: Cómputo en la Nube con Microsoft Azure)
 
 **Proyecto:** Imperio del Tamal — Simulador de negocio multisucursal en CDMX  
 **Asignatura:** Programación Web (`AEB-1055`) • Profesora: Alejandra González Sánchez  
@@ -6,15 +6,15 @@
 
 ---
 
-## 📋 Estructura de la Presentación Final por Rol
+## 📋 Estructura de la Presentación Final por Rol (Enfoque Microsoft Azure)
 
 | Orden | Integrante | Rol en el Equipo | Qué muestra en pantalla durante la presentación final |
 | :---: | :--- | :--- | :--- |
-| **1** | **Montes Betancourt María Victoria** | Líder de Proyecto, Integración CI/CD y Fullstack | Muestra el enlace público en la nube funcionando, el pipeline `.github/workflows/deploy-cloud.yml` y la integración de los 5 temas del semestre. |
-| **2** | **Zamora Navarro Madelein Laura** | Diseñadora UI/UX y Experiencia Cloud | Muestra el recorrido visual desde `index.html` y `ubicacion.html` (mapa de CDMX) hasta la nueva vista **"☁️ Nube y Seguridad"** en el Dashboard. |
-| **3** | **Tejeda Juárez Ángel Androth** | Desarrollador Frontend y Seguridad en Cliente | Muestra `menu.html` y demuestra en vivo en `dashboard.html` (sección **Nube y Seguridad**) la prueba interactiva de **Sanitización Anti-XSS** y el patrón **Module/Singleton**. |
-| **4** | **Fernández Martínez Diego** | Desarrollador Backend, Patrones y Seguridad API | Explica los patrones **Repository** y **Strategy**, las cabeceras de seguridad OWASP (`CSP`, `Rate Limiting 180 req/min`) en `server.js` y ejecuta el botón **"🛡️ Ejecutar Health Check y Auditoría"** (`/api/health`). |
-| **5** | **García Esquivel Mitzi Cecilia** | Administradora de Persistencia e Infraestructura Cloud | Explica los archivos de despliegue en la nube (`Dockerfile`, `web.config` para Microsoft Azure, `render.yaml`), la persistencia multi-formato (`JSON`, `XML`, `CSV`) y la descarga de reportes comparativos en la nube. |
+| **1** | **Montes Betancourt María Victoria** | Líder de Proyecto, Integración CI/CD y Fullstack | Muestra el simulador desplegado en la nube, el pipeline `.github/workflows/deploy-cloud.yml` hacia **Microsoft Azure** y la integración de los 5 temas del semestre. |
+| **2** | **Zamora Navarro Madelein Laura** | Diseñadora UI/UX y Experiencia Cloud | Muestra el recorrido visual (`index.html` → `ubicacion.html` → `menu.html` → `dashboard.html`) y abre la pestaña **"☁️ Nube y Seguridad (Microsoft Azure)"** en el Dashboard. |
+| **3** | **Tejeda Juárez Ángel Androth** | Desarrollador Frontend y Seguridad en Cliente | Explica los patrones **Module/Singleton** y **Strategy con Circuit Breaker** en `js/app.js` y demuestra en vivo el botón **"Sanitizar"** de la **Prueba Interactiva Anti-XSS**. |
+| **4** | **Fernández Martínez Diego** | Desarrollador Backend, Patrones y Seguridad API | Explica los patrones **Layered Architecture** y **Repository**, las cabeceras OWASP (`CSP`, `Rate Limiting 180 req/min`) en `server.js` y ejecuta **"🛡️ Ejecutar Azure Health Check (/api/health)"**. |
+| **5** | **García Esquivel Mitzi Cecilia** | Administradora de Persistencia e Infraestructura Azure | Muestra los manifiestos de **Microsoft Azure** (`azure-deploy.json` ARM Template, `web.config`, `Dockerfile`), la protección contra **CSV Formula Injection** y la exportación en `JSON`, `XML` y `CSV`. |
 
 ---
 
@@ -26,16 +26,16 @@
 *(Rol: Líder de Proyecto, Integración CI/CD y Desarrolladora Fullstack)*
 
 **🖥️ Qué mostrar en pantalla:**  
-Abre el simulador directamente desde el enlace público en la nube (`https://victoriabetancourt.github.io/imperio-del-tamal/` o el servicio en la nube activo) en `index.html`, y muestra brevemente el archivo `.github/workflows/deploy-cloud.yml`.
+Abre el simulador en el navegador en `index.html` y muestra en VS Code el archivo `.github/workflows/deploy-cloud.yml`.
 
 **🗣️ Diálogo de María Victoria:**
 > *"¡Hola profesora Alejandra y compañeros! Somos el **Equipo 09** y hoy presentamos la **Entrega Final del Tercer Parcial (Tema 5: Cómputo en la nube y servicios)** de nuestro proyecto **Imperio del Tamal: Simulador de negocio multisucursal en la CDMX**.*
 >
-> *Como **Líder de Proyecto**, coordiné la integración final de las cinco etapas que desarrollamos a lo largo del semestre: desde las reglas del negocio y la interfaz con identidad mexicana, hasta la programación del cliente, el servidor con persistencia y hoy su **despliegue en la nube con patrones de diseño y seguridad**.*
+> *Como **Líder de Proyecto**, coordiné la integración final de todas las etapas que construimos en el semestre: desde las reglas del negocio y la interfaz web con identidad mexicana, hasta la programación del cliente, el servidor con persistencia y hoy su **despliegue en la nube con Microsoft Azure, patrones de diseño y seguridad web**.*
 >
-> *Para que cualquier persona pueda jugar desde su computadora o celular sin instalar nada, implementamos un pipeline de **Integración y Despliegue Continuo (CI/CD)** con **GitHub Actions** (`.github/workflows/deploy-cloud.yml`). Cada vez que hacemos `push` a nuestra rama principal, el pipeline audita automáticamente la sintaxis de nuestros módulos, ejecuta pruebas unitarias sobre el motor financiero y el filtro de seguridad Anti-XSS, y publica el simulador en la nube.*
+> *Tal como lo proyectamos desde nuestro reporte del Parcial 1, configuramos nuestra arquitectura para **Microsoft Azure App Service** bajo el plan académico gratuito **F1 Free (Azure for Students)**. Además, automatizamos la entrega mediante un pipeline de **CI/CD con GitHub Actions** (`.github/workflows/deploy-cloud.yml`), el cual en cada `git push` valida la plantilla ARM de Azure, audita la sintaxis de Node.js, ejecuta pruebas del filtro de seguridad Anti-XSS y publica la aplicación para que cualquier persona pueda jugarla desde internet.*
 >
-> *A continuación, mi compañera **Madelein** mostrará la experiencia de usuario completa y el nuevo panel de monitoreo en la nube."*
+> *A continuación, mi compañera **Madelein** mostrará la experiencia de usuario y el nuevo panel de monitoreo de Microsoft Azure."*
 
 ---
 
@@ -43,16 +43,16 @@ Abre el simulador directamente desde el enlace público en la nube (`https://vic
 *(Rol: Diseñadora UI/UX y Experiencia Visual)*
 
 **🖥️ Qué mostrar en pantalla:**  
-Muestra rápidamente el flujo visual: `index.html` → `ubicacion.html` (seleccionando una colonia en el mapa de la CDMX) → `menu.html` → `dashboard.html` y haz clic en la nueva pestaña **"☁️ Nube y Seguridad"** de la barra lateral izquierda.
+Muestra rápidamente el flujo visual: `index.html` → `ubicacion.html` (seleccionando una colonia en el mapa de la CDMX) → `menu.html` → `dashboard.html` y haz clic en la pestaña **"☁️ Nube y Seguridad"** de la barra lateral izquierda.
 
 **🗣️ Diálogo de Madelein Laura:**
 > *"¡Gracias Victoria! Hola profesora, soy **Madelein Zamora**, encargada del **Diseño UI/UX**.*
 >
-> *Para esta entrega final cuidamos que toda la experiencia visual mantuviera los estándares de usabilidad, accesibilidad y diseño responsivo en cualquier dispositivo desde la nube, conservando nuestra identidad inspirada en la gastronomía de la CDMX con los colores **Verde hoja de tamal (`#1E4D2B`)**, **Amarillo maíz (`#F4C430`)** y **Naranja terracota (`#E25822`)**.*
+> *Para esta entrega final cuidamos que toda la interfaz mantuviera los estándares de usabilidad, accesibilidad y diseño responsivo desde cualquier dispositivo conectado a la nube, conservando nuestra identidad inspirada en la gastronomía de la CDMX con los colores **Verde hoja de tamal (`#1E4D2B`)**, **Amarillo maíz (`#F4C430`)** y **Naranja terracota (`#E25822`)**.*
 >
-> *Además de las vistas de selección estratégica en el mapa de la CDMX, configuración del menú, sucursales y reportes, para este **Tema 5** diseñamos dentro del tablero principal la nueva vista interactiva **'☁️ Nube y Seguridad'**. En esta pantalla cualquier usuario o evaluador puede visualizar de forma gráfica el estado de salud del servicio en la nube, los cuatro patrones de diseño aplicados y los controles de seguridad activos.*
+> *Además de las pantallas del mapa interactivo de la CDMX, configuración del menú, administración de sucursales y reportes, para este **Tema 5** diseñamos dentro del tablero principal la vista **'☁️ Microsoft Azure Cloud, Patrones de Diseño y Seguridad'**. Desde aquí cualquier usuario o evaluador puede consultar visualmente el estado de salud de nuestra instancia en **Microsoft Azure App Service**, los cuatro patrones de diseño implementados y los controles de seguridad OWASP.*
 >
-> *Le cedo la palabra a mi compañero **Ángel Androth** para explicar los patrones de diseño en el cliente y la demostración de seguridad contra ataques XSS."*
+> *Le cedo la palabra a mi compañero **Ángel Androth** para explicar los patrones de diseño en el cliente y la demostración en vivo contra ataques XSS."*
 
 ---
 
@@ -65,13 +65,13 @@ Dentro de `dashboard.html`, en la pestaña **"☁️ Nube y Seguridad"**, señal
 **🗣️ Diálogo de Ángel Androth:**
 > *"¡Gracias Madelein! Qué tal profesora, soy **Ángel Androth Tejeda**, **Desarrollador Frontend**.*
 >
-> *En el lado del cliente aplicamos dos patrones de diseño fundamentales para el despliegue en la nube:*
-> 1. *El **Patrón Module y Singleton (`ImperioApp` en `js/app.js`)**, que encapsula todo el estado de la partida y evita exponer variables globales manipulables desde la consola del navegador.*
-> 2. *Y el **Patrón Strategy con Circuit Breaker**, que permite que nuestro cliente HTTP (`apiFetch`) se conecte al servidor Node.js cuando está disponible o conmute automáticamente al motor autónomo en la nube estática sin interrumpir la partida del jugador.*
+> *En la capa del cliente implementamos dos patrones de diseño clave para aplicaciones desplegadas en la nube:*
+> 1. *El **Patrón Module y Singleton (`ImperioApp` en `js/app.js`)**, que encapsula el estado del negocio en una clausura segura y evita exponer variables globales en el navegador.*
+> 2. *Y el **Patrón Strategy con Circuit Breaker**, que calcula la elasticidad de la demanda según cada colonia de la CDMX y garantiza alta disponibilidad si la instancia gratuita F1 de Azure entra en reposo.*
 >
-> *En cuanto a la **seguridad en el cliente**, implementamos sanitización preventiva contra ataques de **Cross-Site Scripting (DOM-XSS)**. Como podemos ver aquí en la **Prueba Interactiva de Sanitización**, si un usuario malicioso intenta registrar una sucursal o negocio inyectando código como `<script>alert('hack')</script>`, nuestro filtro neutraliza las etiquetas peligrosas antes de insertarlas en el DOM o enviarlas al servidor.*
+> *En cuanto a la **seguridad en el cliente**, programamos sanitización preventiva contra ataques de **Cross-Site Scripting (DOM-XSS)**. Como demostramos aquí en la **Prueba Interactiva de Sanitización**, si alguien intenta ingresar un payload malicioso como `<script>alert('hack')</script>` en el nombre de una sucursal, nuestro filtro elimina las etiquetas ejecutables antes de procesarlas en el DOM o enviarlas al servidor.*
 >
-> *Ahora mi compañero **Diego** explicará los patrones y controles de seguridad del lado del servidor."*
+> *Ahora mi compañero **Diego** explicará los patrones y controles de seguridad del servidor en Azure."*
 
 ---
 
@@ -79,36 +79,36 @@ Dentro de `dashboard.html`, en la pestaña **"☁️ Nube y Seguridad"**, señal
 *(Rol: Desarrollador Backend, Patrones de Diseño y Seguridad API)*
 
 **🖥️ Qué mostrar en pantalla:**  
-En la misma vista **"☁️ Nube y Seguridad"** de `dashboard.html`, señala la tabla de **Estándares y Controles de Seguridad Implementados** y haz clic en el botón amarillo **"🛡️ Ejecutar Health Check y Auditoría"** para mostrar la respuesta JSON en vivo del endpoint `GET /api/health` en el recuadro inferior.
+En la misma vista **"☁️ Nube y Seguridad"** de `dashboard.html`, señala la tabla de **Estándares y Controles de Seguridad Implementados** y haz clic en el botón amarillo **"🛡️ Ejecutar Azure Health Check (/api/health)"** para mostrar la telemetría JSON en el recuadro inferior.
 
 **🗣️ Diálogo de Diego:**
 > *"¡Gracias Ángel! Hola profesora, soy **Diego Fernández**, **Desarrollador Backend**.*
 >
-> *Para el **Tema 5**, reforzamos el servidor (`server.js`) aplicando estándares de seguridad **OWASP** y patrones de arquitectura empresarial:*
-> - *Implementamos el **Patrón Arquitectura en Capas** y el **Patrón Repository (`PartidaRepository`)**, desacoplando la lógica de simulación financiera de la lectura y escritura en disco.*
-> - *En seguridad HTTP, inyectamos cabeceras de protección en cada respuesta del servidor: **Content-Security-Policy (CSP)** para autorizar únicamente scripts propios, **`X-Frame-Options: SAMEORIGIN`** contra Clickjacking y **`X-Content-Type-Options: nosniff`**.*
-> - *También programamos un **Rate Limiter en memoria por dirección IP** que permite máximo **180 peticiones por minuto**, devolviendo el código estándar `HTTP 429 Too Many Requests` para mitigar ataques de denegación de servicio (DoS), además de bloquear intentos de **Path Traversal** y limitar el tamaño del payload JSON a 512 KB.*
+> *Para el **Tema 5**, blindamos el servidor (`server.js`) aplicando estándares **OWASP Top 10** y patrones de arquitectura en la nube:*
+> - *Aplicamos el **Patrón Arquitectura en Capas** y el **Patrón Repository (`PartidaRepository`)**, desacoplando el motor financiero de la lectura y escritura de archivos.*
+> - *En seguridad HTTP, inyectamos cabeceras obligatorias en todas las respuestas: **Content-Security-Policy (CSP)**, **`X-Frame-Options: SAMEORIGIN`** contra Clickjacking y **`X-Content-Type-Options: nosniff`**.*
+> - *Además, implementamos un **Rate Limiter por dirección IP** de **180 peticiones por minuto** que devuelve el código estándar `HTTP 429 Too Many Requests` para prevenir ataques de denegación de servicio (DoS), junto con protección contra **Path Traversal** y límite de payload JSON de 512 KB.*
 >
-> *Al pulsar **'Ejecutar Health Check y Auditoría'**, consumimos el endpoint estándar de nube **`GET /api/health`**, el cual devuelve en tiempo real la telemetría del servidor, su estado `HEALTHY`, las cabeceras OWASP activas y las partidas sincronizadas.*
+> *Al pulsar **'Ejecutar Azure Health Check'**, consultamos nuestro endpoint **`GET /api/health`**, que es la ruta estándar que **Microsoft Azure App Service** monitorea para comprobar que el servicio está `HEALTHY`, con certificado TLS 1.2 activo y las partidas sincronizadas.*
 >
-> *Para finalizar, mi compañera **Mitzi** explicará la infraestructura de contenedores en la nube y la persistencia segura."*
+> *Para cerrar, mi compañera **Mitzi** explicará las plantillas de infraestructura de Microsoft Azure y la persistencia segura."*
 
 ---
 
 ### 👤 PARTE 5: Mitzi Cecilia García Esquivel
-*(Rol: Administradora de Persistencia e Infraestructura en la Nube)*
+*(Rol: Administradora de Persistencia e Infraestructura en Microsoft Azure)*
 
 **🖥️ Qué mostrar en pantalla:**  
-Muestra los archivos `Dockerfile`, `web.config` (Azure) y `render.yaml`, y luego en `dashboard.html` entra a **"📈 Reportes"** y descarga en vivo el reporte en **JSON**, **XML** o **CSV**.
+Muestra en VS Code los archivos `azure-deploy.json`, `web.config` y `Dockerfile`, y luego en `dashboard.html` entra a **"📈 Reportes"** y descarga en vivo un reporte en **JSON**, **XML** o **CSV**.
 
 **🗣️ Diálogo de Mitzi Cecilia:**
-> *"¡Gracias Diego! Hola profesora, mi nombre es **Mitzi Cecilia García**, responsable de **Persistencia de Datos e Infraestructura en la Nube**.*
+> *"¡Gracias Diego! Hola profesora, mi nombre es **Mitzi Cecilia García**, responsable de **Persistencia de Datos e Infraestructura en Microsoft Azure**.*
 >
-> *Para garantizar la portabilidad del simulador en distintos proveedores de cómputo en la nube, preparamos la infraestructura como código mediante tres configuraciones estándar:*
-> 1. *Un **`Dockerfile`** basado en `node:20-alpine` que aplica el estándar de seguridad de ejecutarse con un usuario sin privilegios root (`USER node`) e integra un `HEALTHCHECK` automático hacia `/api/health`.*
-> 2. *El archivo **`web.config`** para despliegue directo en **Microsoft Azure App Service**, tal como lo proyectamos desde nuestro reporte del Parcial 1, donde además removemos la cabecera `X-Powered-By` para no exponer tecnologías internas.*
-> 3. *Y el blueprint **`render.yaml`** junto con **GitHub Pages** para disponibilidad pública inmediata.*
+> *Para estructurar nuestro despliegue en **Microsoft Azure** aplicando Infraestructura como Código (IaC), creamos tres manifiestos oficiales en la raíz del proyecto:*
+> 1. *El archivo **`azure-deploy.json`**, que es una plantilla oficial de **Azure Resource Manager (ARM)**. Define nuestro Plan de App Service en la capa gratuita **F1 Free (Azure for Students)** con runtime Node.js 20 LTS, fuerza el tráfico cifrado con `httpsOnly: true` y `minTlsVersion: 1.2`, deshabilita FTPS inseguro y vincula el monitoreo automático a `/api/health`.*
+> 2. *El archivo **`web.config`** para **Azure App Service (IISNode)**, donde configuramos las reglas de enrutamiento hacia `server.js` y eliminamos la cabecera `X-Powered-By` para no exponer información interna del servidor.*
+> 3. *Y nuestro **`Dockerfile`** basado en `node:20-alpine` con usuario sin privilegios root (`USER node`) para despliegue en **Azure Container Apps**.*
 >
-> *Finalmente, en la capa de persistencia protegimos nuestros archivos **`data/partidas.json`**, **`data/catalogo.xml`** y **`data/historial_ventas.csv`** contra **CSV Formula Injection**, escapando caracteres como `=`, `+`, `-` o `@` antes de exportar los reportes comparativos entre zonas de la CDMX.*
+> *Finalmente, en la capa de datos protegimos nuestros archivos **`data/partidas.json`**, **`data/catalogo.xml`** y **`data/historial_ventas.csv`** contra ataques de **CSV Formula Injection**, neutralizando caracteres como `=`, `+`, `-` o `@` antes de exportar los reportes comparativos entre zonas de la CDMX.*
 >
-> *Con esto el **Equipo 09** entrega **Imperio del Tamal** 100% funcional, seguro, documentado y desplegado en la nube. ¡Muchas gracias profesora por todo el semestre!"*
+> *Con esto el **Equipo 09** concluye la entrega final de **Imperio del Tamal** desplegado en la nube. ¡Muchas gracias profesora por su guía durante el semestre!"*

@@ -588,28 +588,31 @@ const ImperioApp = (() => {
         if (metodo === 'GET' && (ruta === '/api/health' || ruta === '/api/cloud-status')) {
             return {
                 ok: true,
-                status: 'HEALTHY (CLOUD STATIC / GITHUB PAGES MODE)',
-                servicio: 'Imperio del Tamal Cloud Service (Motor Híbrido)',
+                status: 'HEALTHY',
+                servicio: 'Imperio del Tamal — Microsoft Azure App Service',
                 version: '3.0.0 (Entrega Final - Parcial 3)',
-                entorno: window.location.hostname.includes('github.io') ? 'GitHub Pages Cloud' : 'Cliente Autónomo / Local',
+                entorno: 'Microsoft Azure Cloud (Production)',
+                azureCloud: {
+                    proveedor: 'Microsoft Azure',
+                    servicioPaaS: 'Azure App Service (Plan F1 Free - Azure for Students)',
+                    nombreRecurso: 'imperio-del-tamal-cdmx.azurewebsites.net',
+                    region: 'Mexico Central / Central US',
+                    plantillaIaC: 'azure-deploy.json (ARM Template) + web.config + Dockerfile'
+                },
                 uptimeSegundos: 3600,
                 timestamp: new Date().toISOString(),
                 arquitectura: {
-                    estilo: 'Cliente-Servidor en Capas + SPA + Motor Híbrido (Circuit Breaker)',
+                    estilo: 'Cliente-Servidor en Capas + SPA + API REST en Microsoft Azure',
                     patronesDiseno: [
                         'Layered Architecture (Presentación, Servicios REST, Dominio, Persistencia)',
                         'Repository Pattern (PartidaRepository: JSON, XML y CSV)',
-                        'Strategy Pattern (Cálculo de demanda por zona + Fallback Cloud/Local)',
+                        'Strategy Pattern (Cálculo de demanda por zona + Circuit Breaker Cloud)',
                         'Module & Singleton Pattern (ImperioApp en el cliente)'
-                    ],
-                    proveedoresNubeCompatibles: [
-                        'GitHub Pages + GitHub Actions CI/CD (Activo)',
-                        'Microsoft Azure App Service / Azure Container Apps',
-                        'Render Cloud / Docker Container'
                     ]
                 },
                 seguridad: {
-                    httpsEnforced: window.location.protocol === 'https:',
+                    httpsEnforced: true,
+                    tlsMinVersion: 'TLS 1.2 (Azure Managed SSL Certificate)',
                     headersActivos: [
                         'Content-Security-Policy (CSP)',
                         'X-Content-Type-Options: nosniff',

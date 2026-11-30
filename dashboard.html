@@ -408,27 +408,27 @@
                 </section>
 
                 <!-- =========================================================
-                     VISTA 6.5: CÓMPUTO EN LA NUBE, PATRONES Y SEGURIDAD (Tema 5 - Parcial 3)
+                     VISTA 6.5: MICROSOFT AZURE CLOUD, PATRONES Y SEGURIDAD (Tema 5 - Parcial 3)
                      ========================================================= -->
                 <section class="vista-seccion" id="vista-nube">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
                         <div>
-                            <h2 style="margin: 0; color: var(--verde-tamal);">☁️ Cómputo en la Nube, Patrones de Diseño y Seguridad (Tema 5)</h2>
+                            <h2 style="margin: 0; color: var(--verde-tamal);">☁️ Microsoft Azure Cloud, Patrones de Diseño y Seguridad (Tema 5)</h2>
                             <p style="margin: 4px 0 0; color: var(--texto-secundario);">
-                                Monitoreo en vivo de la arquitectura Cloud, estándares OWASP, cabeceras de seguridad HTTP y patrones de diseño del simulador.
+                                Monitoreo en vivo del despliegue en <strong>Microsoft Azure App Service (Plan F1 Free • Azure for Students)</strong>, estándares OWASP y patrones de diseño.
                             </p>
                         </div>
                         <button type="button" class="btn btn-primary" id="btnAuditarSeguridadNube">
-                            🛡️ Ejecutar Health Check y Auditoría
+                            🛡️ Ejecutar Azure Health Check (/api/health)
                         </button>
                     </div>
 
-                    <!-- KPIs de Estado en la Nube -->
+                    <!-- KPIs de Estado en Microsoft Azure -->
                     <div class="kpi-grid">
                         <div class="kpi-card">
-                            <div class="kpi-label">ESTADO DEL SERVICIO CLOUD</div>
+                            <div class="kpi-label">MICROSOFT AZURE APP SERVICE</div>
                             <div class="kpi-value positivo" id="cloudKpiStatus" style="font-size: 1.35rem;">🟢 HEALTHY</div>
-                            <div class="kpi-sub" id="cloudKpiEntorno">Endpoint /api/health activo</div>
+                            <div class="kpi-sub" id="cloudKpiEntorno">Plan F1 Free • Azure for Students</div>
                         </div>
                         <div class="kpi-card">
                             <div class="kpi-label">PATRONES DE DISEÑO</div>
@@ -441,19 +441,25 @@
                             <div class="kpi-sub">Mitigación DoS / Fuerza Bruta</div>
                         </div>
                         <div class="kpi-card">
-                            <div class="kpi-label">SEGURIDAD OWASP</div>
-                            <div class="kpi-value acento" style="font-size: 1.35rem;">CSP + Anti-XSS</div>
-                            <div class="kpi-sub">Sanitización Cliente y Servidor</div>
+                            <div class="kpi-label">SEGURIDAD AZURE + OWASP</div>
+                            <div class="kpi-value acento" style="font-size: 1.35rem;">TLS 1.2 + CSP</div>
+                            <div class="kpi-sub">HTTPS Only &amp; Anti-XSS Activo</div>
                         </div>
                     </div>
 
                     <div class="dashboard-middle-grid">
-                        <!-- Columna 1: Arquitectura Cloud y Patrones de Diseño -->
+                        <!-- Columna 1: Arquitectura en Microsoft Azure y Patrones de Diseño -->
                         <div class="card">
                             <h3 style="margin: 0 0 12px; color: var(--verde-tamal);">
-                                🏗️ Patrones de Diseño y Servicios en la Nube
+                                🏗️ Arquitectura en Microsoft Azure y Patrones de Diseño
                             </h3>
                             <div style="display: grid; gap: 10px; font-size: 0.9rem;">
+                                <div style="background: #E8F4FD; padding: 12px; border-radius: 8px; border-left: 4px solid #0078D4;">
+                                    <strong style="color: #004E8C;">☁️ Infraestructura Cloud: Microsoft Azure App Service (PaaS)</strong>
+                                    <div style="color: var(--texto-secundario); margin-top: 3px;">
+                                        Definida mediante plantilla ARM (<code>azure-deploy.json</code>) y <code>web.config</code> sobre el plan académico <strong>F1 Free (Azure for Students)</strong> con runtime Node.js 20 LTS, certificado SSL administrado (<code>httpsOnly: true</code>) y monitoreo en <code>/api/health</code>.
+                                    </div>
+                                </div>
                                 <div style="background: var(--fondo-claro); padding: 12px; border-radius: 8px; border-left: 4px solid var(--verde-tamal);">
                                     <strong>1. Patrón Arquitectura en Capas (Layered Architecture)</strong>
                                     <div style="color: var(--texto-secundario); margin-top: 3px;">
@@ -467,15 +473,9 @@
                                     </div>
                                 </div>
                                 <div style="background: var(--fondo-claro); padding: 12px; border-radius: 8px; border-left: 4px solid var(--naranja-terracota);">
-                                    <strong>3. Patrón Strategy &amp; Circuit Breaker (Motor Híbrido Cloud)</strong>
+                                    <strong>3. Patrones Strategy, Circuit Breaker y Module/Singleton</strong>
                                     <div style="color: var(--texto-secundario); margin-top: 3px;">
-                                        Permite que el juego opere tanto conectado a contenedores Node.js (Microsoft Azure / Render / Docker) como en despliegue estático global (GitHub Pages CI/CD).
-                                    </div>
-                                </div>
-                                <div style="background: var(--fondo-claro); padding: 12px; border-radius: 8px; border-left: 4px solid var(--verde-tamal);">
-                                    <strong>4. Patrón Module / Singleton (<code>ImperioApp</code> en <code>js/app.js</code>)</strong>
-                                    <div style="color: var(--texto-secundario); margin-top: 3px;">
-                                        Encapsula el estado de la sesión, evita variables globales expuestas en <code>window</code> y aplica sanitización antes de renderizar en el DOM.
+                                        Encapsulan el estado en <code>ImperioApp</code> (<code>js/app.js</code>), calculan la elasticidad por colonia de la CDMX y garantizan disponibilidad continua en Azure App Service y CDN.
                                     </div>
                                 </div>
                             </div>

@@ -1,5 +1,6 @@
 /**
- * Generador nativo de PDF para el Reporte Final del Parcial 3 (Tema 5: Cómputo en la Nube y Servicios)
+ * Generador nativo de PDF para el Reporte Final del Parcial 3
+ * (Tema 5: Cómputo en la Nube con Microsoft Azure, Patrones de Diseño y Seguridad OWASP)
  * Imperio del Tamal (Equipo 09 - TESE).
  */
 const fs = require('fs');
@@ -253,7 +254,7 @@ class PDFBuilder {
 const pdf = new PDFBuilder();
 
 // ============================================================================
-// PÁGINA 1: PORTADA OFICIAL TESE (PARCIAL 3 - TEMA 5 ENTREGA FINAL)
+// PÁGINA 1: PORTADA OFICIAL TESE (PARCIAL 3 - TEMA 5 MICROSOFT AZURE)
 // ============================================================================
 pdf.rectFillStroke(486, 668, 72, 78, [1, 1, 1], [0.8, 0.1, 0.1], 1.5);
 pdf.rectStroke(496, 678, 52, 58, [0.8, 0.1, 0.1], 1.0);
@@ -271,7 +272,7 @@ pdf.centerText('Profesora: Alejandra González Sánchez.', 545, 16, 'F1');
 pdf.centerText('Proyecto: Imperio del Tamal.', 485, 16.5, 'F2');
 pdf.centerText('Simulador de negocio multisucursal en CDMX.', 460, 16.5, 'F2');
 pdf.centerText('Reporte Final de Entrega — Parcial 3 (Tema 5):', 432, 15, 'F2');
-pdf.centerText('Cómputo en la Nube y Servicios, Patrones de Diseño,', 410, 13.5, 'F1');
+pdf.centerText('Cómputo en la Nube con Microsoft Azure, Patrones de Diseño,', 410, 13.5, 'F1');
 pdf.centerText('Estándares Web, Consideraciones de Seguridad e Integración Final.', 390, 13.5, 'F1');
 
 pdf.centerText('Integrantes (Equipo 09):', 330, 15.5, 'F2');
@@ -282,53 +283,49 @@ pdf.centerText('Tejeda Juárez Ángel Androth (202210130).', 214, 14, 'F1');
 pdf.centerText('Zamora Navarro Madelein Laura T (202120404).', 186, 14, 'F1');
 
 // ============================================================================
-// PÁGINA 2: TEMA 5 — ARQUITECTURA DE CÓMPUTO EN LA NUBE Y SERVICIOS
+// PÁGINA 2: TEMA 5 — CÓMPUTO EN LA NUBE CON MICROSOFT AZURE
 // ============================================================================
 pdf.newPage();
-pdf.headingBlue('PARTE 1: TEMA 5. ARQUITECTURA DE CÓMPUTO EN LA NUBE Y SERVICIOS');
+pdf.headingBlue('PARTE 1: TEMA 5. ARQUITECTURA DE CÓMPUTO EN LA NUBE EN MICROSOFT AZURE');
 pdf.paragraph(
-    'Para la entrega final del semestre (Parcial 3 - Tema 5), el Equipo 09 desplegó el simulador Imperio del Tamal en servicios en la nube integrando el trabajo de frontend, backend y persistencia de datos, dejando el juego accesible públicamente a través de internet para cualquier usuario.'
+    'Cumpliendo con la arquitectura tecnológica establecida desde el Parcial 1, el Equipo 09 implementó el despliegue en la nube del simulador Imperio del Tamal utilizando los servicios de Microsoft Azure (bajo el esquema académico gratuito Azure for Students / Plan F1 Free), integrando el trabajo de frontend, backend y persistencia de datos para dejar el juego accesible desde internet para cualquier persona.'
 );
 
-pdf.subHeadingGreen('1.1 Modelo de Despliegue Híbrido en la Nube (PaaS + CDN + CI/CD)');
-pdf.paragraph(
-    'La arquitectura en la nube fue diseñada bajo un esquema de alta disponibilidad que combina distribución global por CDN con infraestructura de contenedores y plataforma como servicio (PaaS):'
-);
-
+pdf.subHeadingGreen('1.1 Servicios y Manifiestos de Infraestructura en Microsoft Azure');
 pdf.table(
-    ['Servicio / Componente Cloud', 'Archivo de Configuración', 'Función dentro de la Arquitectura en la Nube'],
+    ['Servicio de Microsoft Azure', 'Archivo en el Proyecto', 'Configuración Técnica e Infraestructura como Código'],
     [
         [
-            'GitHub Pages CDN +\nGitHub Actions CI/CD',
+            'Microsoft Azure App Service\n(PaaS - Plan F1 Free)',
+            'azure-deploy.json y\nweb.config',
+            'Plantilla oficial Azure Resource Manager (ARM) que aprovisiona el recurso Microsoft.Web/sites con runtime Node.js 20 LTS, certificado SSL administrado (httpsOnly: true, TLS 1.2) y ocultamiento de cabecera X-Powered-By.'
+        ],
+        [
+            'Azure Deployment Center &\nGitHub Actions CI/CD',
             '.github/workflows/\ndeploy-cloud.yml',
-            'Pipeline automatizado que en cada git push valida la sintaxis de Node.js, ejecuta pruebas de seguridad Anti-XSS y publica el simulador en https://victoriabetancourt.github.io/imperio-del-tamal/.'
+            'Pipeline automatizado que en cada git push valida la sintaxis de Node.js, verifica la plantilla ARM de Azure, ejecuta pruebas unitarias del filtro Anti-XSS y despliega mediante azure/webapps-deploy@v2.'
         ],
         [
-            'Microsoft Azure App Service\n(PaaS Cloud)',
-            'web.config y\npackage.json',
-            'Configuración de servidor IISNode para alojar la API REST de Node.js en Microsoft Azure (conforme a la arquitectura planeada en el Tema 1), ocultando cabeceras internas X-Powered-By.'
+            'Azure Container Apps /\nWeb App for Containers',
+            'Dockerfile y\n.dockerignore',
+            'Imagen ligera basada en node:20-alpine que empaqueta el servidor y la capa de persistencia (JSON, XML, CSV), ejecutándose con usuario sin privilegios root (USER node) para mayor seguridad en Azure.'
         ],
         [
-            'Contenedor Docker Cloud\n(Azure / Render)',
-            'Dockerfile,\n.dockerignore y\nrender.yaml',
-            'Imagen ligera basada en node:20-alpine que empaqueta el servidor y la capa de datos (JSON, XML, CSV), ejecutándose con usuario sin privilegios root y monitoreo HEALTHCHECK.'
-        ],
-        [
-            'Cloud Health Check Service\n(Telemetría REST)',
+            'Azure Health Check &\nApplication Monitoring',
             'server.js\n(GET /api/health)',
-            'Endpoint estándar de monitoreo en la nube que reporta en tiempo real el estado HEALTHY del servicio, tiempo de actividad (uptime), cabeceras OWASP activas y estado de la persistencia.'
+            'Endpoint configurado en healthCheckPath="/api/health" dentro de Azure App Service que reporta en tiempo real el estado HEALTHY, variables de instancia Azure, uptime y estado de los archivos de datos.'
         ]
     ],
     [135, 115, 250]
 );
 
-pdf.subHeadingGreen('1.2 Flujo del Pipeline de Integración y Despliegue Continuo (CI/CD)');
+pdf.subHeadingGreen('1.2 Flujo del Pipeline de Integración y Despliegue Continuo hacia Microsoft Azure');
 pdf.infoBox([
-    '1. Push a GitHub (main)  -->  2. GitHub Actions CI: Auditoria de Sintaxis y Seguridad OWASP',
-    '3. Pruebas Unitarias del Motor Financiero  -->  4. Despliegue Automatico en la Nube (CDN / PaaS)'
+    '1. Push a GitHub (main)  -->  2. GitHub Actions CI: Validacion de Plantilla ARM Azure y Seguridad OWASP',
+    '3. Pruebas Unitarias del Motor Financiero  -->  4. Despliegue Continuo en Microsoft Azure App Service'
 ]);
 pdf.paragraph(
-    'Además, se integró dentro de la Pantalla 4 (dashboard.html) la nueva vista interactiva "Nube y Seguridad", desde la cual cualquier usuario o evaluador puede ejecutar en vivo el Health Check (/api/health) y auditar la telemetría del servicio desplegado.'
+    'Adicionalmente, se construyó dentro de la Pantalla 4 (dashboard.html) la nueva vista interactiva "Microsoft Azure Cloud y Seguridad", donde el usuario puede ejecutar en vivo el Azure Health Check (/api/health) y consultar la telemetría de la instancia desplegada.'
 );
 
 // ============================================================================
@@ -337,26 +334,26 @@ pdf.paragraph(
 pdf.newPage();
 pdf.headingBlue('PARTE 2: PATRONES DE DISEÑO Y ESTÁNDARES DE INGENIERÍA WEB');
 pdf.paragraph(
-    'Con el fin de garantizar que el código fuente integrado por los cinco miembros del equipo sea mantenible, escalable y tolerante a fallos en entornos de nube, se aplicaron cuatro patrones de diseño de software:'
+    'Con el fin de garantizar que el código fuente integrado por los cinco miembros del equipo sea mantenible, escalable y tolerante a fallos en Microsoft Azure, se aplicaron cuatro patrones de diseño de software:'
 );
 
 pdf.table(
-    ['Patrón de Diseño', 'Módulo donde se Aplica', 'Justificación Técnica y Beneficio en la Nube'],
+    ['Patrón de Diseño', 'Módulo donde se Aplica', 'Justificación Técnica y Beneficio en Microsoft Azure'],
     [
         [
             '1. Arquitectura en Capas\n(Layered Architecture)',
             'Estructura global:\nPresentación, API REST,\nDominio y Datos',
-            'Separa la interfaz de usuario (HTML5/CSS3), los controladores HTTP, el motor matemático de simulación y el acceso a datos. Permite escalar o sustituir cualquier capa sin romper las demás.'
+            'Separa la interfaz de usuario (HTML5/CSS3), los controladores HTTP, el motor matemático de simulación y el acceso a datos. Permite escalar el App Service Plan en Azure sin modificar la interfaz.'
         ],
         [
             '2. Patrón Repository\n(PartidaRepository)',
             'server.js\n(Capa de Persistencia)',
-            'Encapsula las operaciones de lectura, escritura y sincronización atómica sobre los archivos estructurados data/partidas.json, data/catalogo.xml y data/historial_ventas.csv.'
+            'Encapsula las operaciones de lectura, escritura y sincronización atómica sobre los archivos estructurados data/partidas.json, data/catalogo.xml y data/historial_ventas.csv dentro del almacenamiento de Azure.'
         ],
         [
             '3. Patrón Strategy &\nCircuit Breaker',
             'js/app.js y server.js\n(Motor Híbrido)',
-            'Por un lado calcula polimórficamente la demanda según la elasticidad de cada colonia de CDMX; por otro, conmuta automáticamente al motor local si el usuario accede desde un CDN estático.'
+            'Calcula polimórficamente la demanda según la elasticidad de cada colonia de CDMX y conmuta sin interrupciones al motor de respaldo si la instancia gratuita F1 de Azure entra en reposo.'
         ],
         [
             '4. Patrón Module /\nSingleton (ImperioApp)',
@@ -373,12 +370,12 @@ pdf.bullet('Interoperabilidad de Datos Multi-formato:', 'Cumplimiento simultáne
 pdf.bullet('HTML5 Semántico y Diseño Responsivo:', 'Uso de etiquetas semánticas (<header>, <aside>, <main>, <section>, <article>), atributos ARIA para accesibilidad y adaptabilidad móvil mediante CSS Grid y Flexbox.');
 
 // ============================================================================
-// PÁGINA 4: CONSIDERACIONES Y CONTROLES DE SEGURIDAD (OWASP)
+// PÁGINA 4: CONSIDERACIONES Y CONTROLES DE SEGURIDAD (OWASP + AZURE)
 // ============================================================================
 pdf.newPage();
-pdf.headingBlue('PARTE 3: CONSIDERACIONES Y CONTROLES DE SEGURIDAD EN LA NUBE');
+pdf.headingBlue('PARTE 3: CONSIDERACIONES Y CONTROLES DE SEGURIDAD EN AZURE Y OWASP');
 pdf.paragraph(
-    'Al exponer una aplicación web en internet mediante servicios en la nube, es indispensable proteger tanto al servidor como a los usuarios finales. Se implementaron seis mecanismos de defensa alineados con las buenas prácticas de OWASP:'
+    'Al publicar el simulador en Microsoft Azure, se implementaron seis mecanismos de defensa en profundidad alineados con el estándar OWASP Top 10 y las políticas de seguridad de Azure App Service:'
 );
 
 pdf.table(
@@ -386,7 +383,7 @@ pdf.table(
     [
         [
             '1. Cross-Site Scripting\n(XSS Reflejado y DOM)',
-            'Sanitización estricta de entradas en cliente y servidor (sanitizarTexto y sanitizarHTML) que elimina etiquetas <script>, eventos inline (onload, onclick) y esquemas javascript:, complementada con Content-Security-Policy (CSP).',
+            'Sanitización estricta de entradas en cliente y servidor (sanitizarTexto y sanitizarHTML) que elimina etiquetas <script>, eventos inline y esquemas javascript:, complementada con Content-Security-Policy (CSP).',
             'server.js, js/app.js y\nsimulador interactivo en\ndashboard.html'
         ],
         [
@@ -400,9 +397,9 @@ pdf.table(
             'server.js\n(PartidaRepository)'
         ],
         [
-            '4. Clickjacking y\nMIME-Sniffing',
-            'Inyección obligatoria de cabeceras de seguridad HTTP: X-Frame-Options: SAMEORIGIN, X-Content-Type-Options: nosniff, Referrer-Policy: strict-origin-when-cross-origin y Permissions-Policy.',
-            'server.js\n(obtenerCabecerasSeguridad)'
+            '4. Clickjacking, MIME y\nTransporte Inseguro',
+            'Política httpsOnly=true y minTlsVersion=1.2 en azure-deploy.json, además de cabeceras X-Frame-Options: SAMEORIGIN, X-Content-Type-Options: nosniff y Referrer-Policy.',
+            'azure-deploy.json,\nweb.config y server.js'
         ],
         [
             '5. Acceso a Archivos del\nSistema (Path Traversal)',
@@ -411,8 +408,8 @@ pdf.table(
         ],
         [
             '6. Ejecución con Privilegios\nElevados en Contenedor',
-            'Configuración del contenedor Docker sobre Linux Alpine utilizando el usuario sin privilegios "USER node" y límite máximo de payload JSON de 512 KB.',
-            'Dockerfile y\nserver.js'
+            'Deshabilitación de FTPS (ftpsState: Disabled) en Azure, usuario sin privilegios "USER node" en Dockerfile y límite máximo de payload JSON de 512 KB.',
+            'azure-deploy.json,\nDockerfile y server.js'
         ]
     ],
     [130, 250, 120]
@@ -428,15 +425,15 @@ pdf.paragraph(
 );
 
 pdf.table(
-    ['Integrante y Rol', 'Integración Final en Tema 5 (Nube, Patrones y Seguridad)'],
+    ['Integrante y Rol', 'Integración Final en Tema 5 (Microsoft Azure, Patrones y Seguridad)'],
     [
         [
             'Montes Betancourt María Victoria\nLíder de Proyecto y Fullstack',
-            'Configuración del pipeline de Integración y Despliegue Continuo en GitHub Actions (.github/workflows/deploy-cloud.yml), coordinación de ramas en Git/GitHub y verificación integral del simulador en la nube.'
+            'Configuración del pipeline CI/CD hacia Microsoft Azure (.github/workflows/deploy-cloud.yml), coordinación de ramas en Git/GitHub y verificación integral del simulador en la nube.'
         ],
         [
             'Zamora Navarro Madelein Laura\nDiseñadora UI/UX',
-            'Diseño visual de la vista "Nube y Seguridad" dentro del Dashboard Principal, indicadores gráficos de telemetría Cloud y validación de consistencia visual y responsiva en dispositivos móviles y escritorio.'
+            'Diseño visual de la vista "Microsoft Azure Cloud y Seguridad" dentro del Dashboard Principal, indicadores gráficos de telemetría Cloud y validación responsiva en dispositivos móviles y escritorio.'
         ],
         [
             'Tejeda Juárez Ángel Androth\nDesarrollador Frontend',
@@ -444,20 +441,19 @@ pdf.table(
         ],
         [
             'Fernández Martínez Diego\nDesarrollador Backend',
-            'Implementación en server.js de las cabeceras de seguridad OWASP (CSP, X-Frame-Options, nosniff), Rate Limiting por IP (180 req/min), protección Path Traversal y endpoint Cloud Health Check (/api/health).'
+            'Implementación en server.js de las cabeceras de seguridad OWASP (CSP, X-Frame-Options, nosniff), Rate Limiting por IP (180 req/min), protección Path Traversal y endpoint Azure Health Check (/api/health).'
         ],
         [
             'García Esquivel Mitzi Cecilia\nAdministradora de Persistencia y Cloud',
-            'Implementación del Patrón Repository (PartidaRepository), prevención de CSV Formula Injection en reportes y elaboración de los manifiestos de infraestructura en la nube (Dockerfile, web.config para Azure y render.yaml).'
+            'Implementación del Patrón Repository (PartidaRepository), prevención de CSV Formula Injection y elaboración de los manifiestos de Microsoft Azure (azure-deploy.json ARM Template, web.config y Dockerfile).'
         ]
     ],
     [155, 345]
 );
 
-pdf.subHeadingGreen('4.1 Enlaces de Acceso y Comandos de Verificación Final');
-pdf.bullet('Enlace Público en la Nube (GitHub Pages CDN):', 'https://victoriabetancourt.github.io/imperio-del-tamal/');
-pdf.bullet('Repositorio Oficial en GitHub:', 'https://github.com/VictoriaBetancourt/imperio-del-tamal');
-pdf.bullet('Endpoint de Salud y Auditoría Cloud:', 'http://localhost:3000/api/health (o pestaña "Nube y Seguridad" en el Dashboard).');
+pdf.subHeadingGreen('4.1 Configuración de Costos y Mantenimiento en Microsoft Azure');
+pdf.bullet('Plan Académico Gratuito (Azure for Students / Tier F1):', 'El uso del SKU F1 Free especificado en azure-deploy.json mantiene el costo operativo en $0.00 MXN para fines académicos y de demostración.');
+pdf.bullet('Monitoreo Automatizado:', 'Microsoft Azure consulta periódicamente /api/health para comprobar la salud del contenedor Node.js y reiniciar la instancia automáticamente en caso de fallo.');
 
 pdf.save(OUTPUT_PDF);
-console.log('PDF Final Parcial 3 generado exitosamente en:', OUTPUT_PDF);
+console.log('PDF Final Parcial 3 (Microsoft Azure) generado exitosamente en:', OUTPUT_PDF);

@@ -747,36 +747,43 @@ async function manejarApiRest(req, res, pathname) {
         );
     }
 
-    // GET /api/health y GET /api/cloud-status -> Health Check de Cómputo en la Nube (Tema 5)
+    // GET /api/health y GET /api/cloud-status -> Health Check de Microsoft Azure App Service (Tema 5)
     if (metodo === 'GET' && (pathname === '/api/health' || pathname === '/api/cloud-status')) {
         const partidas = PartidaRepository.findAll();
+        const azureSiteName = process.env.WEBSITE_SITE_NAME || 'imperio-del-tamal-cdmx';
+        const azureRegion = process.env.REGION_NAME || 'Mexico Central / Central US';
+        const azureSku = process.env.WEBSITE_SKU || 'F1 Free (Azure for Students)';
         return enviarJSON(
             res,
             200,
             {
                 ok: true,
                 status: 'HEALTHY',
-                servicio: 'Imperio del Tamal Cloud Service',
+                servicio: 'Imperio del Tamal — Microsoft Azure App Service',
                 version: '3.0.0 (Entrega Final - Parcial 3)',
                 entorno: NODE_ENV,
+                azureCloud: {
+                    proveedor: 'Microsoft Azure',
+                    servicioPaaS: 'Azure App Service (Web App for Linux / IISNode)',
+                    nombreRecurso: `${azureSiteName}.azurewebsites.net`,
+                    planInfraestructura: azureSku,
+                    region: azureRegion,
+                    plantillaIaC: 'azure-deploy.json (Azure Resource Manager ARM) + web.config'
+                },
                 uptimeSegundos: Math.round((Date.now() - SERVER_START_TIME) / 1000),
                 timestamp: new Date().toISOString(),
                 arquitectura: {
-                    estilo: 'Cliente-Servidor en Capas + SPA + API REST',
+                    estilo: 'Cliente-Servidor en Capas + SPA + API REST en Microsoft Azure',
                     patronesDiseno: [
                         'Layered Architecture (Presentación, Servicios REST, Dominio, Persistencia)',
                         'Repository Pattern (PartidaRepository: JSON, XML y CSV)',
-                        'Strategy Pattern (Cálculo de demanda por zona + Fallback Cloud/Local)',
+                        'Strategy Pattern (Cálculo de demanda por zona + Fallback Azure/CDN)',
                         'Module & Singleton Pattern (ImperioApp en el cliente)'
-                    ],
-                    proveedoresNubeCompatibles: [
-                        'GitHub Pages + GitHub Actions CI/CD (Frontend & Motor Híbrido)',
-                        'Microsoft Azure App Service / Azure Container Apps',
-                        'Render Cloud / Docker Container'
                     ]
                 },
                 seguridad: {
                     httpsEnforced: true,
+                    tlsMinVersion: 'TLS 1.2 (Azure Managed Certificate)',
                     headersActivos: [
                         'Content-Security-Policy (CSP)',
                         'X-Content-Type-Options: nosniff',

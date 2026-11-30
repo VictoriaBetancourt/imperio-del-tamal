@@ -1,0 +1,100 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "metadata": {
+    "project": "Imperio del Tamal - Simulador de Negocio Multisucursal en CDMX",
+    "team": "Equipo 09 - TESE (Programación Web AEB-1055)",
+    "description": "Plantilla ARM (Infrastructure as Code) para desplegar Imperio del Tamal en Microsoft Azure App Service (Plan Gratuito F1 / Azure for Students)."
+  },
+  "parameters": {
+    "webAppName": {
+      "type": "string",
+      "defaultValue": "imperio-del-tamal-cdmx",
+      "metadata": {
+        "description": "Nombre global del sitio en Azure App Service (.azurewebsites.net)"
+      }
+    },
+    "location": {
+      "type": "string",
+      "defaultValue": "[resourceGroup().location]",
+      "metadata": {
+        "description": "Región de Microsoft Azure (ej. Central US / Mexico Central)"
+      }
+    },
+    "sku": {
+      "type": "string",
+      "defaultValue": "F1",
+      "allowedValues": ["F1", "B1", "S1"],
+      "metadata": {
+        "description": "Plan de App Service (F1 = Capa Gratuita para uso académico en Azure for Students)"
+      }
+    }
+  },
+  "variables": {
+    "appServicePlanName": "[concat('ASP-', parameters('webAppName'))]"
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Web/serverfarms",
+      "apiVersion": "2022-09-01",
+      "name": "[variables('appServicePlanName')]",
+      "location": "[parameters('location')]",
+      "sku": {
+        "name": "[parameters('sku')]",
+        "Tier": "Free"
+      },
+      "kind": "linux",
+      "properties": {
+        "reserved": true
+      }
+    },
+    {
+      "type": "Microsoft.Web/sites",
+      "apiVersion": "2022-09-01",
+      "name": "[parameters('webAppName')]",
+      "location": "[parameters('location')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Web/serverfarms', variables('appServicePlanName'))]"
+      ],
+      "kind": "app,linux",
+      "properties": {
+        "serverFarmId": "[resourceId('Microsoft.Web/serverfarms', variables('appServicePlanName'))]",
+        "httpsOnly": true,
+        "clientAffinityEnabled": false,
+        "siteConfig": {
+          "linuxFxVersion": "NODE|20-lts",
+          "appCommandLine": "node server.js",
+          "alwaysOn": false,
+          "ftpsState": "Disabled",
+          "minTlsVersion": "1.2",
+          "http20Enabled": true,
+          "healthCheckPath": "/api/health",
+          "appSettings": [
+            {
+              "name": "NODE_ENV",
+              "value": "production"
+            },
+            {
+              "name": "SCM_DO_BUILD_DURING_DEPLOYMENT",
+              "value": "true"
+            },
+            {
+              "name": "AZURE_CLOUD_PROVIDER",
+              "value": "Microsoft Azure App Service (Plan F1 Free)"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "azureWebAppUrl": {
+      "type": "string",
+      "value": "[concat('https://', parameters('webAppName'), '.azurewebsites.net')]"
+    },
+    "azureHealthCheckUrl": {
+      "type": "string",
+      "value": "[concat('https://', parameters('webAppName'), '.azurewebsites.net/api/health')]"
+    }
+  }
+}
