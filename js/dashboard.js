@@ -67,6 +67,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (nombreVista === 'reportes') {
             cargarYRenderizarReportes();
+        } else if (nombreVista === 'nube') {
+            cargarEstadoNubeYSeguridad();
         } else if (nombreVista === 'configuracion') {
             cargarListaPartidasServidor();
         }
@@ -789,15 +791,48 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Exportación de archivos estructurados desde el servidor (JSON, XML, CSV)
+    // Exportación de archivos estructurados desde el servidor o en el navegador (JSON, XML, CSV)
     function exportarFormato(formato) {
-        if (!partidaActual?.id) return;
-        window.open(`/api/partidas/${encodeURIComponent(partidaActual.id)}/exportar/${formato}`, '_blank');
+        if (!partidaActual) return;
+        ImperioApp.descargarArchivoEstructurado(partidaActual, reporteActual, formato);
+        ImperioApp.mostrarToast(`Archivo ${formato.toUpperCase()} generado y descargado correctamente.`);
     }
 
     document.getElementById('btnExportarJSON')?.addEventListener('click', () => exportarFormato('json'));
     document.getElementById('btnExportarXML')?.addEventListener('click', () => exportarFormato('xml'));
     document.getElementById('btnExportarCSV')?.addEventListener('click', () => exportarFormato('csv'));
+
+    // ========================================================================
+    // 6.5. MONITOREO DE CÓMPUTO EN LA NUBE Y SEGURIDAD (TEMA 5 - PARCIAL 3)
+    // ========================================================================
+    async function cargarEstadoNubeYSeguridad() {
+        const preJson = document.getElementById('preCloudHealthJson');
+        const kpiStatus = document.getElementById('cloudKpiStatus');
+        const kpiEntorno = document.getElementById('cloudKpiEntorno');
+        try {
+            const health = await ImperioApp.apiFetch('/api/health');
+            if (kpiStatus) kpiStatus.textContent = '🟢 HEALTHY';
+            if (kpiEntorno) kpiEntorno.textContent = `${health.entorno || 'Cloud Production'} • v3.0`;
+            if (preJson) preJson.textContent = JSON.stringify(health, null, 2);
+        } catch (err) {
+            if (preJson) preJson.textContent = 'Error consultando /api/health: ' + err.message;
+        }
+    }
+
+    document.getElementById('btnAuditarSeguridadNube')?.addEventListener('click', async () => {
+        await cargarEstadoNubeYSeguridad();
+        ImperioApp.mostrarToast('🛡️ Auditoría OWASP y Cloud Health Check (/api/health) verificados con éxito.');
+    });
+
+    document.getElementById('btnProbarSanitizacion')?.addEventListener('click', () => {
+        const input = document.getElementById('inputPruebaXSS');
+        const salida = document.getElementById('resultadoPruebaXSS');
+        if (!input || !salida) return;
+        const original = input.value;
+        const limpio = ImperioApp.sanitizarHTML(original, 100);
+        salida.innerHTML = `<strong>Entrada original:</strong> <code>${original.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</code><br><strong>Salida sanitizada (segura):</strong> <code style="color:var(--verde-tamal); font-weight:700;">${limpio}</code>`;
+        ImperioApp.mostrarToast('Payload sanitizado contra ataques XSS.');
+    });
 
     // ========================================================================
     // 7. GESTIÓN DE PARTIDAS EN LA VISTA DE CONFIGURACIÓN

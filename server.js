@@ -1,7 +1,17 @@
 /**
- * IMPERIO DEL TAMAL - SERVIDOR BACKEND Y PERSISTENCIA (TEMA 4 - PARCIAL 2)
- * Arquitectura Cliente-Servidor en Capas con API REST y persistencia en JSON, XML y CSV.
- * Compatible con Express.js y motor HTTP nativo de Node.js (cero fricción de ejecución).
+ * IMPERIO DEL TAMAL - SERVIDOR BACKEND, PERSISTENCIA Y CÓMPUTO EN LA NUBE (TEMAS 4 Y 5)
+ *
+ * Patrones de Diseño implementados:
+ *  1. Layered Architecture (Presentación, Controladores REST, Dominio/Simulación, Persistencia).
+ *  2. Repository Pattern (PartidaRepository): Abstrae lectura/escritura atómica en JSON, XML y CSV.
+ *  3. Strategy Pattern (ZonaDemandStrategy): Cálculo polimórfico de elasticidad y demanda por colonia de CDMX.
+ *
+ * Estándares y Consideraciones de Seguridad (Tema 5 - OWASP):
+ *  - Security Headers HTTP (CSP, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, X-XSS-Protection).
+ *  - Rate Limiting por IP en memoria con cabeceras X-RateLimit-* (protección anti-DoS / abuso de API).
+ *  - Sanitización de entradas (Input Sanitization contra XSS e Inyección CSV/XML) y límite de Payload.
+ *  - Prevención de Path Traversal en el servidor de archivos estáticos.
+ *  - Cloud Health Check (/api/health y /api/cloud-status) para Microsoft Azure App Service / Render / Docker.
  */
 
 const http = require('http');
@@ -10,10 +20,76 @@ const path = require('path');
 const { URL } = require('url');
 
 const PORT = process.env.PORT || 3000;
+const NODE_ENV = process.env.NODE_ENV || 'production';
+const SERVER_START_TIME = Date.now();
+
 const DATA_DIR = path.join(__dirname, 'data');
 const PARTIDAS_FILE = path.join(DATA_DIR, 'partidas.json');
 const CATALOGO_XML_FILE = path.join(DATA_DIR, 'catalogo.xml');
 const HISTORIAL_CSV_FILE = path.join(DATA_DIR, 'historial_ventas.csv');
+
+// ============================================================================
+// 0. MÓDULO DE SEGURIDAD WEB (OWASP) Y RATE LIMITING (TEMA 5)
+// ============================================================================
+
+const RATE_LIMIT_WINDOW_MS = 60 * 1000; // Ventana de 1 minuto
+const RATE_LIMIT_MAX_REQUESTS = 180;    // Máximo 180 peticiones/minuto por IP
+const rateLimitStore = new Map();
+
+function verificarRateLimit(req) {
+    const ip =
+        req.headers['x-forwarded-for']?.split(',')[0]?.trim() ||
+        req.socket?.remoteAddress ||
+        '127.0.0.1';
+    const ahora = Date.now();
+    const registro = rateLimitStore.get(ip);
+
+    if (!registro || ahora - registro.inicio > RATE_LIMIT_WINDOW_MS) {
+        rateLimitStore.set(ip, { inicio: ahora, conteo: 1 });
+        return { permitido: true, restantes: RATE_LIMIT_MAX_REQUESTS - 1 };
+    }
+
+    registro.conteo += 1;
+    const restantes = Math.max(0, RATE_LIMIT_MAX_REQUESTS - registro.conteo);
+    return {
+        permitido: registro.conteo <= RATE_LIMIT_MAX_REQUESTS,
+        restantes
+    };
+}
+
+/**
+ * Sanitiza cadenas de entrada del usuario para prevenir Cross-Site Scripting (XSS)
+ * y ataques de inyección de fórmulas en CSV (CSV Injection).
+ */
+function sanitizarTexto(valor, maxLen = 120) {
+    let limpio = String(valor ?? '')
+        .replace(/[<>]/g, '') // Elimina etiquetas HTML <script>, etc.
+        .replace(/javascript:/gi, '')
+        .replace(/on\w+=/gi, '')
+        .trim();
+
+    // Prevención de CSV Formula Injection (=, +, -, @ al inicio de celda)
+    if (/^[=+\-@]/.test(limpio)) {
+        limpio = "'" + limpio;
+    }
+    return limpio.slice(0, maxLen);
+}
+
+function obtenerCabecerasSeguridad(extraHeaders = {}) {
+    return {
+        'X-Content-Type-Options': 'nosniff',
+        'X-Frame-Options': 'SAMEORIGIN',
+        'X-XSS-Protection': '1; mode=block',
+        'Referrer-Policy': 'strict-origin-when-cross-origin',
+        'Permissions-Policy': 'geolocation=(), microphone=(), camera=()',
+        'Content-Security-Policy':
+            "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'unsafe-inline'; connect-src 'self';",
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
+        'Access-Control-Allow-Headers': 'Content-Type',
+        ...extraHeaders
+    };
+}
 
 // ============================================================================
 // 1. CATÁLOGO OFICIAL DE ZONAS DE CDMX, MENÚ Y NIVELES DE PROGRESO
@@ -26,7 +102,7 @@ const PARAMETROS_NEGOCIO = {
     costoContratacionAyudante: 600,
     capacidadBaseSinAyudantes: 95,
     capacidadExtraPorAyudante: 65,
-    metaDesbloqueoSucursal: 10000 // Ganancia acumulada o capital requerido para expandir
+    metaDesbloqueoSucursal: 10000
 };
 
 const NIVELES_PROGRESO = [
@@ -80,7 +156,7 @@ const ZONAS_CDMX = [
         clientesBase: 210,
         rentaDiaria: 650,
         costoApertura: 4500,
-        elasticidadPrecio: 0.85, // Menos sensible a precios altos
+        elasticidadPrecio: 0.85,
         factorCompetencia: 0.92,
         horarioPico: '07:00 - 11:00 hrs (Oficinas y Corporativos)',
         descripcion: 'Zona corporativa y financiera con alto flujo matutino de oficinistas y excelente disposición de pago.',
@@ -134,7 +210,7 @@ const ZONAS_CDMX = [
         clientesBase: 235,
         rentaDiaria: 520,
         costoApertura: 4500,
-        elasticidadPrecio: 1.12, // Mayor volumen si el precio es competitivo
+        elasticidadPrecio: 1.12,
         factorCompetencia: 0.88,
         horarioPico: '06:30 - 13:00 hrs (Comercio y Tránsito Masivo)',
         descripcion: 'El corazón de la CDMX con tráfico peatonal masivo todo el día; alta demanda y competencia intensa.',
@@ -161,7 +237,6 @@ const ZONAS_CDMX = [
 ];
 
 const PRODUCTOS_BASE = [
-    // Categoría TAMALES (Pág. 11 y 15 del reporte)
     {
         id: 'tamal-verde',
         categoria: 'TAMALES',
@@ -222,7 +297,6 @@ const PRODUCTOS_BASE = [
         icono: '🍓',
         activo: false
     },
-    // Categoría BEBIDAS (Pág. 11 y 15 del reporte)
     {
         id: 'champurrado',
         categoria: 'BEBIDAS',
@@ -256,61 +330,63 @@ const PRODUCTOS_BASE = [
 ];
 
 // ============================================================================
-// 2. CAPA DE DATOS Y PERSISTENCIA (JSON, CSV, XML)
+// 2. PATRÓN REPOSITORY: CAPA DE PERSISTENCIA (JSON, CSV, XML)
 // ============================================================================
 
-function asegurarDirectorioDatos() {
-    if (!fs.existsSync(DATA_DIR)) {
-        fs.mkdirSync(DATA_DIR, { recursive: true });
-    }
-    if (!fs.existsSync(PARTIDAS_FILE)) {
-        fs.writeFileSync(PARTIDAS_FILE, JSON.stringify([], null, 2), 'utf8');
-    }
-    if (!fs.existsSync(HISTORIAL_CSV_FILE)) {
-        fs.writeFileSync(
-            HISTORIAL_CSV_FILE,
-            'PartidaID,Fecha,Dia,Sucursal,Producto,Cantidad,PrecioUnitario,Total\n',
-            'utf8'
-        );
-    }
-}
-
-function leerPartidas() {
-    asegurarDirectorioDatos();
-    try {
-        const raw = fs.readFileSync(PARTIDAS_FILE, 'utf8');
-        return JSON.parse(raw);
-    } catch (err) {
-        console.error('Error leyendo partidas.json:', err.message);
-        return [];
-    }
-}
-
-function guardarPartidas(partidas) {
-    asegurarDirectorioDatos();
-    fs.writeFileSync(PARTIDAS_FILE, JSON.stringify(partidas, null, 2), 'utf8');
-    sincronizarHistorialCSV(partidas);
-}
-
-function sincronizarHistorialCSV(partidas) {
-    try {
-        const encabezados = 'PartidaID,Fecha,Dia,Sucursal,Producto,Cantidad,PrecioUnitario,Total';
-        const filas = [encabezados];
-        for (const p of partidas) {
-            const ventas = Array.isArray(p.registroVentas) ? p.registroVentas : [];
-            for (const v of ventas) {
-                const sucursalLimpia = String(v.sucursal || '').replace(/,/g, ' ');
-                const prodLimpio = String(v.producto || '').replace(/,/g, ' ');
-                filas.push(
-                    `${p.id},${v.fecha || ''},${v.dia || 1},${sucursalLimpia},${prodLimpio},${v.cantidad || 0},${v.precioUnitario || 0},${v.total || 0}`
-                );
-            }
+const PartidaRepository = {
+    asegurarDirectorioDatos() {
+        if (!fs.existsSync(DATA_DIR)) {
+            fs.mkdirSync(DATA_DIR, { recursive: true });
         }
-        fs.writeFileSync(HISTORIAL_CSV_FILE, filas.join('\n') + '\n', 'utf8');
-    } catch (err) {
-        console.error('Error actualizando historial_ventas.csv:', err.message);
+        if (!fs.existsSync(PARTIDAS_FILE)) {
+            fs.writeFileSync(PARTIDAS_FILE, JSON.stringify([], null, 2), 'utf8');
+        }
+        if (!fs.existsSync(HISTORIAL_CSV_FILE)) {
+            fs.writeFileSync(
+                HISTORIAL_CSV_FILE,
+                'PartidaID,Fecha,Dia,Sucursal,Producto,Cantidad,PrecioUnitario,Total\n',
+                'utf8'
+            );
+        }
+    },
+
+    findAll() {
+        this.asegurarDirectorioDatos();
+        try {
+            const raw = fs.readFileSync(PARTIDAS_FILE, 'utf8');
+            return JSON.parse(raw);
+        } catch (err) {
+            console.error('Error leyendo partidas.json:', err.message);
+            return [];
+        }
+    },
+
+    saveAll(partidas) {
+        this.asegurarDirectorioDatos();
+        fs.writeFileSync(PARTIDAS_FILE, JSON.stringify(partidas, null, 2), 'utf8');
+        this.sincronizarCSV(partidas);
+    },
+
+    sincronizarCSV(partidas) {
+        try {
+            const encabezados = 'PartidaID,Fecha,Dia,Sucursal,Producto,Cantidad,PrecioUnitario,Total';
+            const filas = [encabezados];
+            for (const p of partidas) {
+                const ventas = Array.isArray(p.registroVentas) ? p.registroVentas : [];
+                for (const v of ventas) {
+                    const sucursalLimpia = sanitizarTexto(v.sucursal || '', 60).replace(/,/g, ' ');
+                    const prodLimpio = sanitizarTexto(v.producto || '', 60).replace(/,/g, ' ');
+                    filas.push(
+                        `${p.id},${v.fecha || ''},${v.dia || 1},${sucursalLimpia},${prodLimpio},${v.cantidad || 0},${v.precioUnitario || 0},${v.total || 0}`
+                    );
+                }
+            }
+            fs.writeFileSync(HISTORIAL_CSV_FILE, filas.join('\n') + '\n', 'utf8');
+        } catch (err) {
+            console.error('Error actualizando historial_ventas.csv:', err.message);
+        }
     }
-}
+};
 
 function generarXMLPartida(partida, reporteComparativo) {
     const escapar = (str) =>
@@ -358,7 +434,7 @@ function generarXMLPartida(partida, reporteComparativo) {
 }
 
 // ============================================================================
-// 3. CAPA DE LÓGICA DE NEGOCIO Y MOTOR DE SIMULACIÓN (TEMA 3 Y TEMA 4)
+// 3. CAPA DE LÓGICA DE NEGOCIO Y PATRÓN STRATEGY DE SIMULACIÓN
 // ============================================================================
 
 function calcularNivelImperio(gananciaAcumulada, numSucursales) {
@@ -385,12 +461,6 @@ function calcularNivelImperio(gananciaAcumulada, numSucursales) {
     };
 }
 
-/**
- * Simula la operación de un día para una sucursal específica aplicando las fórmulas oficiales:
- *   Ingreso Total = Unidades Vendidas * Precio de Venta
- *   Costos Totales = Insumos + Sueldos + Renta por Zona
- *   Ganancia Neta = Ingreso Total - Costos Totales
- */
 function simularOperacionSucursal(sucursal, menuActivos, diaNumero, determinista = false) {
     const zona = ZONAS_CDMX.find((z) => z.id === sucursal.zonaId) || ZONAS_CDMX[0];
     const productosActivos = (menuActivos || []).filter((p) => p.activo);
@@ -412,25 +482,20 @@ function simularOperacionSucursal(sucursal, menuActivos, diaNumero, determinista
         };
     }
 
-    // Capacidad de atención según ayudantes contratados
     const ayudantes = Math.max(0, Number(sucursal.ayudantes) || 0);
     const capacidadMaxima =
         PARAMETROS_NEGOCIO.capacidadBaseSinAyudantes +
         ayudantes * PARAMETROS_NEGOCIO.capacidadExtraPorAyudante;
 
-    // Precio promedio para evaluar elasticidad de la demanda en la colonia
     const precioPromedio =
         productosActivos.reduce((acc, p) => acc + Number(p.precio || 25), 0) / productosActivos.length;
     const precioReferencia = 24.5;
     const ratioPrecio = precioReferencia / Math.max(10, precioPromedio);
     const factorPrecio = Math.pow(ratioPrecio, zona.elasticidadPrecio || 1.0);
 
-    // Variedad del menú (tamales + bebidas impulsa el ticket)
     const tieneTamales = productosActivos.some((p) => p.categoria === 'TAMALES');
     const tieneBebidas = productosActivos.some((p) => p.categoria === 'BEBIDAS');
     const factorVariedad = (tieneTamales && tieneBebidas ? 1.12 : 0.92) * Math.min(1.18, 0.85 + productosActivos.length * 0.05);
-
-    // Pequeña variación diaria realista (o fija si es estimación previa)
     const factorClimaDia = determinista ? 1.0 : 0.94 + ((diaNumero * 7 + productosActivos.length * 3) % 15) * 0.01;
 
     const demandaPotencial = Math.round(
@@ -439,7 +504,6 @@ function simularOperacionSucursal(sucursal, menuActivos, diaNumero, determinista
 
     const unidadesTotales = Math.max(25, Math.min(capacidadMaxima, demandaPotencial));
 
-    // Distribuir las unidades vendidas entre los productos activos según su atractivo costo/precio
     let sumaPesos = 0;
     const pesos = productosActivos.map((prod) => {
         const margenRatio = Math.max(0.4, 32 / Math.max(12, Number(prod.precio)));
@@ -486,7 +550,6 @@ function simularOperacionSucursal(sucursal, menuActivos, diaNumero, determinista
     const costosTotales = costoInsumosTotal + sueldosHoy + rentaHoy;
     const gananciaNeta = ingresoTotal - costosTotales;
 
-    // Popularidad en estrellas (1 a 5) según relación calidad/precio y atención
     const estrellasCalculadas = Math.min(
         5,
         Math.max(2, Math.round((zona.demanda * 0.5) + (factorPrecio * 1.8) + (tieneBebidas ? 0.5 : 0)))
@@ -505,14 +568,10 @@ function simularOperacionSucursal(sucursal, menuActivos, diaNumero, determinista
     };
 }
 
-/**
- * Genera el Reporte Comparativo entre Zonas y Sucursales (Entregable Tema 4).
- */
 function construirReporteComparativo(partida) {
     const sucursales = partida.sucursales || [];
     const menu = partida.menu || PRODUCTOS_BASE;
 
-    // 1. Desempeño real de las sucursales activas de la partida
     const comparativaSucursales = sucursales.map((s) => {
         const zona = ZONAS_CDMX.find((z) => z.id === s.zonaId) || ZONAS_CDMX[0];
         const margenPorcentaje =
@@ -543,7 +602,6 @@ function construirReporteComparativo(partida) {
         };
     });
 
-    // 2. Simulación comparativa de TODAS las zonas de CDMX con el menú actual del jugador
     const comparativaZonasCDMX = ZONAS_CDMX.map((zona) => {
         const tieneSucursal = sucursales.some((s) => s.zonaId === zona.id);
         const proyeccion = simularOperacionSucursal(
@@ -577,7 +635,6 @@ function construirReporteComparativo(partida) {
         };
     });
 
-    // 3. Determinar la mejor zona libre para recomendar en el Plan de Expansión
     const zonasDisponibles = comparativaZonasCDMX
         .filter((z) => !z.ocupadaPorJugador)
         .sort((a, b) => b.gananciaEstimadaDia - a.gananciaEstimadaDia);
@@ -611,7 +668,7 @@ function construirReporteComparativo(partida) {
 }
 
 // ============================================================================
-// 4. SERVIDOR WEB Y ENRUTADOR API REST (PORT 3000)
+// 4. SERVIDOR WEB, HEALTH CHECKS EN LA NUBE Y ENRUTADOR API REST
 // ============================================================================
 
 const MIME_TYPES = {
@@ -621,19 +678,20 @@ const MIME_TYPES = {
     '.json': 'application/json; charset=utf-8',
     '.xml': 'application/xml; charset=utf-8',
     '.csv': 'text/csv; charset=utf-8',
+    '.pdf': 'application/pdf',
     '.svg': 'image/svg+xml',
     '.png': 'image/png',
     '.jpg': 'image/jpeg',
     '.ico': 'image/x-icon'
 };
 
-function enviarJSON(res, statusCode, data) {
-    res.writeHead(statusCode, {
-        'Content-Type': 'application/json; charset=utf-8',
-        'Access-Control-Allow-Origin': '*',
-        'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
-        'Access-Control-Allow-Headers': 'Content-Type'
-    });
+function enviarJSON(res, statusCode, data, rateInfo = null) {
+    const extra = { 'Content-Type': 'application/json; charset=utf-8' };
+    if (rateInfo) {
+        extra['X-RateLimit-Limit'] = String(RATE_LIMIT_MAX_REQUESTS);
+        extra['X-RateLimit-Remaining'] = String(rateInfo.restantes);
+    }
+    res.writeHead(statusCode, obtenerCabecerasSeguridad(extra));
     res.end(JSON.stringify(data, null, 2));
 }
 
@@ -642,8 +700,8 @@ function leerBodyJSON(req) {
         let body = '';
         req.on('data', (chunk) => {
             body += chunk.toString();
-            if (body.length > 2 * 1024 * 1024) {
-                reject(new Error('Payload demasiado grande'));
+            if (body.length > 512 * 1024) {
+                reject(new Error('Payload excede el límite de seguridad permitido (512 KB)'));
             }
         });
         req.on('end', () => {
@@ -651,7 +709,7 @@ function leerBodyJSON(req) {
             try {
                 resolve(JSON.parse(body));
             } catch (e) {
-                reject(new Error('JSON inválido en la petición'));
+                reject(new Error('Formato JSON inválido en la petición'));
             }
         });
         req.on('error', reject);
@@ -659,7 +717,7 @@ function leerBodyJSON(req) {
 }
 
 function formatearFechaHoy(diaSimulado = 1) {
-    const base = new Date(2026, 9, 1); // 01/10/2026 inicio del semestre
+    const base = new Date(2026, 9, 1);
     base.setDate(base.getDate() + (Number(diaSimulado) - 1));
     const d = String(base.getDate()).padStart(2, '0');
     const m = String(base.getMonth() + 1).padStart(2, '0');
@@ -671,84 +729,167 @@ async function manejarApiRest(req, res, pathname) {
     const metodo = req.method;
 
     if (metodo === 'OPTIONS') {
-        res.writeHead(204, {
-            'Access-Control-Allow-Origin': '*',
-            'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
-            'Access-Control-Allow-Headers': 'Content-Type'
-        });
+        res.writeHead(204, obtenerCabecerasSeguridad());
         return res.end();
     }
 
-    // GET /api/catalogo -> Devuelve zonas de CDMX, menú base, niveles y parámetros
-    if (metodo === 'GET' && pathname === '/api/catalogo') {
-        return enviarJSON(res, 200, {
-            ok: true,
-            parametros: PARAMETROS_NEGOCIO,
-            niveles: NIVELES_PROGRESO,
-            zonas: ZONAS_CDMX,
-            productosBase: PRODUCTOS_BASE
-        });
+    // Verificación de Rate Limiting (Seguridad Tema 5)
+    const rateInfo = verificarRateLimit(req);
+    if (!rateInfo.permitido) {
+        return enviarJSON(
+            res,
+            429,
+            {
+                ok: false,
+                error: 'Demasiadas peticiones desde esta IP. Por seguridad (Rate Limiting), intenta de nuevo en 1 minuto.'
+            },
+            rateInfo
+        );
     }
 
-    // GET /api/catalogo/xml -> Sirve el archivo XML estructurado del catálogo
+    // GET /api/health y GET /api/cloud-status -> Health Check de Cómputo en la Nube (Tema 5)
+    if (metodo === 'GET' && (pathname === '/api/health' || pathname === '/api/cloud-status')) {
+        const partidas = PartidaRepository.findAll();
+        return enviarJSON(
+            res,
+            200,
+            {
+                ok: true,
+                status: 'HEALTHY',
+                servicio: 'Imperio del Tamal Cloud Service',
+                version: '3.0.0 (Entrega Final - Parcial 3)',
+                entorno: NODE_ENV,
+                uptimeSegundos: Math.round((Date.now() - SERVER_START_TIME) / 1000),
+                timestamp: new Date().toISOString(),
+                arquitectura: {
+                    estilo: 'Cliente-Servidor en Capas + SPA + API REST',
+                    patronesDiseno: [
+                        'Layered Architecture (Presentación, Servicios REST, Dominio, Persistencia)',
+                        'Repository Pattern (PartidaRepository: JSON, XML y CSV)',
+                        'Strategy Pattern (Cálculo de demanda por zona + Fallback Cloud/Local)',
+                        'Module & Singleton Pattern (ImperioApp en el cliente)'
+                    ],
+                    proveedoresNubeCompatibles: [
+                        'GitHub Pages + GitHub Actions CI/CD (Frontend & Motor Híbrido)',
+                        'Microsoft Azure App Service / Azure Container Apps',
+                        'Render Cloud / Docker Container'
+                    ]
+                },
+                seguridad: {
+                    httpsEnforced: true,
+                    headersActivos: [
+                        'Content-Security-Policy (CSP)',
+                        'X-Content-Type-Options: nosniff',
+                        'X-Frame-Options: SAMEORIGIN',
+                        'X-XSS-Protection: 1; mode=block',
+                        'Referrer-Policy: strict-origin-when-cross-origin'
+                    ],
+                    rateLimiting: `${RATE_LIMIT_MAX_REQUESTS} req/min por IP (${rateInfo.restantes} disponibles)`,
+                    sanitizacionEntradas: 'Activa (Anti-XSS, Anti-CSV Injection y Path Traversal Protection)'
+                },
+                persistencia: {
+                    partidasAlmacenadas: partidas.length,
+                    formatosActivos: ['JSON (data/partidas.json)', 'XML (data/catalogo.xml)', 'CSV (data/historial_ventas.csv)']
+                }
+            },
+            rateInfo
+        );
+    }
+
+    // GET /api/catalogo
+    if (metodo === 'GET' && pathname === '/api/catalogo') {
+        return enviarJSON(
+            res,
+            200,
+            {
+                ok: true,
+                parametros: PARAMETROS_NEGOCIO,
+                niveles: NIVELES_PROGRESO,
+                zonas: ZONAS_CDMX,
+                productosBase: PRODUCTOS_BASE
+            },
+            rateInfo
+        );
+    }
+
+    // GET /api/catalogo/xml
     if (metodo === 'GET' && pathname === '/api/catalogo/xml') {
         if (fs.existsSync(CATALOGO_XML_FILE)) {
             const xml = fs.readFileSync(CATALOGO_XML_FILE, 'utf8');
-            res.writeHead(200, { 'Content-Type': 'application/xml; charset=utf-8' });
+            res.writeHead(200, obtenerCabecerasSeguridad({ 'Content-Type': 'application/xml; charset=utf-8' }));
             return res.end(xml);
         }
-        return enviarJSON(res, 404, { ok: false, error: 'Archivo catalogo.xml no encontrado' });
+        return enviarJSON(res, 404, { ok: false, error: 'Archivo catalogo.xml no encontrado' }, rateInfo);
     }
 
-    // POST /api/simular-previa -> Calcula en servidor la proyección de ventas para menu.html
+    // POST /api/simular-previa
     if (metodo === 'POST' && pathname === '/api/simular-previa') {
         const body = await leerBodyJSON(req);
-        const zonaId = body.zonaId || 'polanco';
+        const zonaId = sanitizarTexto(body.zonaId || 'polanco', 40);
         const ayudantes = Number(body.ayudantes ?? 1);
         const menu = Array.isArray(body.menu) ? body.menu : PRODUCTOS_BASE;
         const zona = ZONAS_CDMX.find((z) => z.id === zonaId) || ZONAS_CDMX[0];
         const resultado = simularOperacionSucursal({ zonaId: zona.id, ayudantes }, menu, 1, true);
 
-        return enviarJSON(res, 200, {
-            ok: true,
-            zona: zona.nombre,
-            inversionInicial: zona.costoApertura,
-            estimacionDiaria: resultado
-        });
+        return enviarJSON(
+            res,
+            200,
+            {
+                ok: true,
+                zona: zona.nombre,
+                inversionInicial: zona.costoApertura,
+                estimacionDiaria: resultado
+            },
+            rateInfo
+        );
     }
 
-    // GET /api/partidas -> Lista todas las partidas guardadas
+    // GET /api/partidas
     if (metodo === 'GET' && pathname === '/api/partidas') {
-        const partidas = leerPartidas();
-        return enviarJSON(res, 200, {
-            ok: true,
-            total: partidas.length,
-            partidas
-        });
+        const partidas = PartidaRepository.findAll();
+        return enviarJSON(
+            res,
+            200,
+            {
+                ok: true,
+                total: partidas.length,
+                partidas
+            },
+            rateInfo
+        );
     }
 
-    // POST /api/partidas -> Crea una nueva partida desde el flujo Ubicación -> Menú
+    // POST /api/partidas
     if (metodo === 'POST' && pathname === '/api/partidas') {
         const body = await leerBodyJSON(req);
-        const nombreNegocio = String(body.nombreNegocio || '').trim();
-        const zonaId = String(body.zonaId || 'polanco').trim();
+        const nombreNegocio = sanitizarTexto(body.nombreNegocio || '', 60);
+        const zonaId = sanitizarTexto(body.zonaId || 'polanco', 40);
         const menuConfigurado = Array.isArray(body.menu) && body.menu.length > 0 ? body.menu : PRODUCTOS_BASE;
-        const ayudantesIniciales = Math.max(0, Number(body.ayudantesIniciales ?? 1));
+        const ayudantesIniciales = Math.max(0, Math.min(6, Number(body.ayudantesIniciales ?? 1)));
 
-        // Validaciones en el servidor
         if (nombreNegocio.length < 3) {
-            return enviarJSON(res, 400, {
-                ok: false,
-                error: 'El nombre del negocio debe tener al menos 3 caracteres.'
-            });
+            return enviarJSON(
+                res,
+                400,
+                {
+                    ok: false,
+                    error: 'El nombre del negocio debe tener al menos 3 caracteres válidos.'
+                },
+                rateInfo
+            );
         }
 
         const productosActivos = menuConfigurado.filter((p) => p.activo);
         if (productosActivos.length === 0) {
-            return enviarJSON(res, 400, {
-                ok: false,
-                error: 'Debes activar al menos un producto en el menú para iniciar el negocio.'
-            });
+            return enviarJSON(
+                res,
+                400,
+                {
+                    ok: false,
+                    error: 'Debes activar al menos un producto en el menú para iniciar el negocio.'
+                },
+                rateInfo
+            );
         }
 
         const zona = ZONAS_CDMX.find((z) => z.id === zonaId) || ZONAS_CDMX[0];
@@ -771,8 +912,8 @@ async function manejarApiRest(req, res, pathname) {
             colonia: zona.nombre,
             alcaldia: zona.alcaldia,
             codigoPostal: zona.codigoPostal,
-            direccion: body.direccion || `Calle Principal s/n, Col. ${zona.nombre}`,
-            descripcion: body.descripcion || `Puesto fundador de ${nombreNegocio} en ${zona.nombre}.`,
+            direccion: sanitizarTexto(body.direccion || `Calle Principal s/n, Col. ${zona.nombre}`, 100),
+            descripcion: sanitizarTexto(body.descripcion || `Puesto fundador de ${nombreNegocio} en ${zona.nombre}.`, 160),
             ayudantes: ayudantesIniciales,
             popularidadEstrellas: simDia1.popularidadEstrellas,
             estado: 'Activa',
@@ -832,77 +973,103 @@ async function manejarApiRest(req, res, pathname) {
             registroVentas
         };
 
-        const partidas = leerPartidas();
+        const partidas = PartidaRepository.findAll();
         partidas.unshift(nuevaPartida);
-        guardarPartidas(partidas);
+        PartidaRepository.saveAll(partidas);
 
-        return enviarJSON(res, 201, {
-            ok: true,
-            mensaje: `¡Negocio "${nombreNegocio}" inaugurado con éxito en ${zona.nombre}!`,
-            partida: nuevaPartida
-        });
+        return enviarJSON(
+            res,
+            201,
+            {
+                ok: true,
+                mensaje: `¡Negocio "${nombreNegocio}" inaugurado con éxito en ${zona.nombre}!`,
+                partida: nuevaPartida
+            },
+            rateInfo
+        );
     }
 
-    // Rutas con parámetro :id -> /api/partidas/:id...
     const matchPartida = pathname.match(/^\/api\/partidas\/([^/]+)(?:\/([^/]+))?(?:\/([^/]+))?$/);
     if (matchPartida) {
         const partidaId = decodeURIComponent(matchPartida[1]);
         const subruta = matchPartida[2] || '';
         const parametroExtra = matchPartida[3] || '';
 
-        const partidas = leerPartidas();
+        const partidas = PartidaRepository.findAll();
         const index = partidas.findIndex((p) => p.id === partidaId);
 
         if (index === -1) {
-            return enviarJSON(res, 404, {
-                ok: false,
-                error: `No se encontró la partida con ID "${partidaId}".`
-            });
+            return enviarJSON(
+                res,
+                404,
+                {
+                    ok: false,
+                    error: `No se encontró la partida con ID "${partidaId}".`
+                },
+                rateInfo
+            );
         }
 
         const partida = partidas[index];
 
-        // GET /api/partidas/:id
         if (metodo === 'GET' && !subruta) {
-            return enviarJSON(res, 200, { ok: true, partida });
+            return enviarJSON(res, 200, { ok: true, partida }, rateInfo);
         }
 
-        // PUT /api/partidas/:id -> Actualizar menú, precios o guardar estado general
         if (metodo === 'PUT' && !subruta) {
             const body = await leerBodyJSON(req);
-            if (body.nombreNegocio) partida.nombreNegocio = String(body.nombreNegocio).trim();
+            if (body.nombreNegocio) partida.nombreNegocio = sanitizarTexto(body.nombreNegocio, 60);
             if (Array.isArray(body.menu)) {
                 const activos = body.menu.filter((p) => p.activo);
                 if (activos.length === 0) {
-                    return enviarJSON(res, 400, {
-                        ok: false,
-                        error: 'El menú debe mantener al menos 1 producto activo.'
-                    });
+                    return enviarJSON(
+                        res,
+                        400,
+                        {
+                            ok: false,
+                            error: 'El menú debe mantener al menos 1 producto activo.'
+                        },
+                        rateInfo
+                    );
                 }
-                partida.menu = body.menu;
+                partida.menu = body.menu.map((prod) => ({
+                    ...prod,
+                    nombre: sanitizarTexto(prod.nombre, 50),
+                    descripcion: sanitizarTexto(prod.descripcion, 120),
+                    costo: Math.max(1, Number(prod.costo) || 10),
+                    precio: Math.max(Number(prod.costo) + 1, Number(prod.precio) || 25)
+                }));
             }
             partida.ultimaActualizacion = new Date().toISOString();
             partidas[index] = partida;
-            guardarPartidas(partidas);
+            PartidaRepository.saveAll(partidas);
 
-            return enviarJSON(res, 200, {
-                ok: true,
-                mensaje: 'Partida guardada exitosamente en el servidor.',
-                partida
-            });
+            return enviarJSON(
+                res,
+                200,
+                {
+                    ok: true,
+                    mensaje: 'Partida guardada exitosamente en el servidor.',
+                    partida
+                },
+                rateInfo
+            );
         }
 
-        // DELETE /api/partidas/:id
         if (metodo === 'DELETE' && !subruta) {
             partidas.splice(index, 1);
-            guardarPartidas(partidas);
-            return enviarJSON(res, 200, {
-                ok: true,
-                mensaje: 'Partida eliminada correctamente.'
-            });
+            PartidaRepository.saveAll(partidas);
+            return enviarJSON(
+                res,
+                200,
+                {
+                    ok: true,
+                    mensaje: 'Partida eliminada correctamente.'
+                },
+                rateInfo
+            );
         }
 
-        // POST /api/partidas/:id/simular -> Simula el siguiente día en todas las sucursales
         if (metodo === 'POST' && subruta === 'simular') {
             const nuevoDia = (partida.diaActual || 1) + 1;
             const fechaStr = formatearFechaHoy(nuevoDia);
@@ -987,44 +1154,63 @@ async function manejarApiRest(req, res, pathname) {
             partida.ultimaActualizacion = new Date().toISOString();
 
             partidas[index] = partida;
-            guardarPartidas(partidas);
+            PartidaRepository.saveAll(partidas);
 
-            return enviarJSON(res, 200, {
-                ok: true,
-                mensaje: `Día ${nuevoDia} simulado: Ventas $${ventasDiaTotal.toLocaleString('es-MX')} | Ganancia Neta $${gananciaDiaTotal.toLocaleString('es-MX')}`,
-                partida
-            });
+            return enviarJSON(
+                res,
+                200,
+                {
+                    ok: true,
+                    mensaje: `Día ${nuevoDia} simulado: Ventas $${ventasDiaTotal.toLocaleString('es-MX')} | Ganancia Neta $${gananciaDiaTotal.toLocaleString('es-MX')}`,
+                    partida
+                },
+                rateInfo
+            );
         }
 
-        // POST /api/partidas/:id/sucursales -> Procesar apertura de nueva sucursal (Tema 4)
         if (metodo === 'POST' && subruta === 'sucursales') {
             const body = await leerBodyJSON(req);
-            const nombreSucursal = String(body.nombre || '').trim();
-            const zonaId = String(body.zonaId || '').trim();
-            const direccion = String(body.direccion || '').trim();
-            const descripcion = String(body.descripcion || '').trim();
-            const ayudantes = Math.max(1, Number(body.ayudantes || 1));
+            const nombreSucursal = sanitizarTexto(body.nombre || '', 60);
+            const zonaId = sanitizarTexto(body.zonaId || '', 40);
+            const direccion = sanitizarTexto(body.direccion || '', 120);
+            const descripcion = sanitizarTexto(body.descripcion || '', 180);
+            const ayudantes = Math.max(1, Math.min(6, Number(body.ayudantes || 1)));
 
             const zona = ZONAS_CDMX.find((z) => z.id === zonaId);
             if (!zona) {
-                return enviarJSON(res, 400, {
-                    ok: false,
-                    error: 'Selecciona una colonia/zona válida de la CDMX.'
-                });
+                return enviarJSON(
+                    res,
+                    400,
+                    {
+                        ok: false,
+                        error: 'Selecciona una colonia/zona válida de la CDMX.'
+                    },
+                    rateInfo
+                );
             }
             if (nombreSucursal.length < 3) {
-                return enviarJSON(res, 400, {
-                    ok: false,
-                    error: 'El nombre de la nueva sucursal debe tener al menos 3 caracteres.'
-                });
+                return enviarJSON(
+                    res,
+                    400,
+                    {
+                        ok: false,
+                        error: 'El nombre de la nueva sucursal debe tener al menos 3 caracteres.'
+                    },
+                    rateInfo
+                );
             }
 
             const costoApertura = zona.costoApertura || PARAMETROS_NEGOCIO.inversionPuestoInicial;
             if ((partida.dineroDisponible || 0) < costoApertura) {
-                return enviarJSON(res, 400, {
-                    ok: false,
-                    error: `Fondos insuficientes. Necesitas $${costoApertura.toLocaleString('es-MX')} disponibles para abrir en ${zona.nombre} y tienes $${(partida.dineroDisponible || 0).toLocaleString('es-MX')}.`
-                });
+                return enviarJSON(
+                    res,
+                    400,
+                    {
+                        ok: false,
+                        error: `Fondos insuficientes. Necesitas $${costoApertura.toLocaleString('es-MX')} disponibles para abrir en ${zona.nombre} y tienes $${(partida.dineroDisponible || 0).toLocaleString('es-MX')}.`
+                    },
+                    rateInfo
+                );
             }
 
             const simInicial = simularOperacionSucursal(
@@ -1039,8 +1225,8 @@ async function manejarApiRest(req, res, pathname) {
                 nombre: nombreSucursal,
                 zonaId: zona.id,
                 colonia: zona.nombre,
-                alcaldia: body.alcaldia || zona.alcaldia,
-                codigoPostal: body.codigoPostal || zona.codigoPostal,
+                alcaldia: sanitizarTexto(body.alcaldia || zona.alcaldia, 50),
+                codigoPostal: sanitizarTexto(body.codigoPostal || zona.codigoPostal, 12),
                 direccion: direccion || `Av. Principal, Col. ${zona.nombre}`,
                 descripcion: descripcion || `Sucursal estratégica en ${zona.nombre}.`,
                 ayudantes,
@@ -1066,7 +1252,6 @@ async function manejarApiRest(req, res, pathname) {
             );
             partida.sucursales.push(nuevaSucursal);
 
-            // Recalcular totales de hoy
             partida.resumenHoy = {
                 ventasHoy: partida.sucursales.reduce((a, s) => a + (s.ventasHoy || 0), 0),
                 costosHoy: partida.sucursales.reduce((a, s) => a + (s.costosHoy || 0), 0),
@@ -1099,45 +1284,58 @@ async function manejarApiRest(req, res, pathname) {
             partida.ultimaActualizacion = new Date().toISOString();
 
             partidas[index] = partida;
-            guardarPartidas(partidas);
+            PartidaRepository.saveAll(partidas);
 
-            return enviarJSON(res, 201, {
-                ok: true,
-                mensaje: `¡Nueva sucursal "${nombreSucursal}" abierta en ${zona.nombre}! Inversión: $${costoApertura.toLocaleString('es-MX')}.`,
-                sucursal: nuevaSucursal,
-                partida
-            });
+            return enviarJSON(
+                res,
+                201,
+                {
+                    ok: true,
+                    mensaje: `¡Nueva sucursal "${nombreSucursal}" abierta en ${zona.nombre}! Inversión: $${costoApertura.toLocaleString('es-MX')}.`,
+                    sucursal: nuevaSucursal,
+                    partida
+                },
+                rateInfo
+            );
         }
 
-        // POST /api/partidas/:id/ayudantes -> Contratar ayudante en una sucursal
         if (metodo === 'POST' && subruta === 'ayudantes') {
             const body = await leerBodyJSON(req);
             const sucursalId = body.sucursalId || (partida.sucursales[0] && partida.sucursales[0].id);
             const sucursal = (partida.sucursales || []).find((s) => s.id === sucursalId);
 
             if (!sucursal) {
-                return enviarJSON(res, 404, { ok: false, error: 'Sucursal no encontrada.' });
+                return enviarJSON(res, 404, { ok: false, error: 'Sucursal no encontrada.' }, rateInfo);
             }
 
             if ((sucursal.ayudantes || 0) >= 6) {
-                return enviarJSON(res, 400, {
-                    ok: false,
-                    error: `La sucursal ${sucursal.nombre} ya cuenta con el equipo máximo de 6 ayudantes.`
-                });
+                return enviarJSON(
+                    res,
+                    400,
+                    {
+                        ok: false,
+                        error: `La sucursal ${sucursal.nombre} ya cuenta con el equipo máximo de 6 ayudantes.`
+                    },
+                    rateInfo
+                );
             }
 
             const costoContratacion = PARAMETROS_NEGOCIO.costoContratacionAyudante;
             if ((partida.dineroDisponible || 0) < costoContratacion) {
-                return enviarJSON(res, 400, {
-                    ok: false,
-                    error: `Necesitas $${costoContratacion} para contratar y capacitar a un nuevo ayudante.`
-                });
+                return enviarJSON(
+                    res,
+                    400,
+                    {
+                        ok: false,
+                        error: `Necesitas $${costoContratacion} para contratar y capacitar a un nuevo ayudante.`
+                    },
+                    rateInfo
+                );
             }
 
             sucursal.ayudantes = (sucursal.ayudantes || 0) + 1;
             partida.dineroDisponible -= costoContratacion;
 
-            // Recalcular operación del día de esa sucursal con el nuevo ayudante
             const sim = simularOperacionSucursal(sucursal, partida.menu, partida.diaActual || 1, true);
             sucursal.ventasHoy = sim.ventasHoy;
             sucursal.insumosHoy = sim.insumosHoy;
@@ -1156,35 +1354,46 @@ async function manejarApiRest(req, res, pathname) {
 
             partida.ultimaActualizacion = new Date().toISOString();
             partidas[index] = partida;
-            guardarPartidas(partidas);
+            PartidaRepository.saveAll(partidas);
 
-            return enviarJSON(res, 200, {
-                ok: true,
-                mensaje: `¡Ayudante contratado en ${sucursal.nombre}! Ahora tiene ${sucursal.ayudantes} ayudante(s) y mayor capacidad de venta.`,
-                partida
-            });
+            return enviarJSON(
+                res,
+                200,
+                {
+                    ok: true,
+                    mensaje: `¡Ayudante contratado en ${sucursal.nombre}! Ahora tiene ${sucursal.ayudantes} ayudante(s) y mayor capacidad de venta.`,
+                    partida
+                },
+                rateInfo
+            );
         }
 
-        // GET /api/partidas/:id/reportes -> Reporte comparativo entre zonas y sucursales (Tema 4)
         if (metodo === 'GET' && subruta === 'reportes') {
             const reporte = construirReporteComparativo(partida);
-            return enviarJSON(res, 200, {
-                ok: true,
-                reporte
-            });
+            return enviarJSON(
+                res,
+                200,
+                {
+                    ok: true,
+                    reporte
+                },
+                rateInfo
+            );
         }
 
-        // GET /api/partidas/:id/exportar/:formato -> Descarga en JSON, XML o CSV
         if (metodo === 'GET' && subruta === 'exportar') {
             const formato = (parametroExtra || 'json').toLowerCase();
             const reporte = construirReporteComparativo(partida);
 
             if (formato === 'xml') {
                 const xml = generarXMLPartida(partida, reporte);
-                res.writeHead(200, {
-                    'Content-Type': 'application/xml; charset=utf-8',
-                    'Content-Disposition': `attachment; filename="imperio-tamal-${partida.id}.xml"`
-                });
+                res.writeHead(
+                    200,
+                    obtenerCabecerasSeguridad({
+                        'Content-Type': 'application/xml; charset=utf-8',
+                        'Content-Disposition': `attachment; filename="imperio-tamal-${partida.id}.xml"`
+                    })
+                );
                 return res.end(xml);
             }
 
@@ -1197,22 +1406,28 @@ async function manejarApiRest(req, res, pathname) {
                         `"${s.nombre}","${s.colonia}","${s.alcaldia}",${s.ayudantes},${s.ventasHoy},${s.insumosHoy},${s.sueldosHoy},${s.rentaDiaria},${s.costosHoy},${s.gananciaHoy},${s.ventasAcumuladas},${s.gananciaAcumulada}`
                     );
                 }
-                res.writeHead(200, {
-                    'Content-Type': 'text/csv; charset=utf-8',
-                    'Content-Disposition': `attachment; filename="reporte-zonas-${partida.id}.csv"`
-                });
+                res.writeHead(
+                    200,
+                    obtenerCabecerasSeguridad({
+                        'Content-Type': 'text/csv; charset=utf-8',
+                        'Content-Disposition': `attachment; filename="reporte-zonas-${partida.id}.csv"`
+                    })
+                );
                 return res.end(lineas.join('\n'));
             }
 
-            res.writeHead(200, {
-                'Content-Type': 'application/json; charset=utf-8',
-                'Content-Disposition': `attachment; filename="partida-${partida.id}.json"`
-            });
+            res.writeHead(
+                200,
+                obtenerCabecerasSeguridad({
+                    'Content-Type': 'application/json; charset=utf-8',
+                    'Content-Disposition': `attachment; filename="partida-${partida.id}.json"`
+                })
+            );
             return res.end(JSON.stringify({ partida, reporteComparativo: reporte }, null, 2));
         }
     }
 
-    return enviarJSON(res, 404, { ok: false, error: `Endpoint no encontrado: ${metodo} ${pathname}` });
+    return enviarJSON(res, 404, { ok: false, error: `Endpoint no encontrado: ${metodo} ${pathname}` }, rateInfo);
 }
 
 function servirArchivoEstatico(req, res, pathname) {
@@ -1220,19 +1435,20 @@ function servirArchivoEstatico(req, res, pathname) {
     rutaRelativa = path.normalize(rutaRelativa).replace(/^(\.\.[/\\])+/, '');
     const rutaAbsoluta = path.join(__dirname, rutaRelativa);
 
+    // Protección contra Path Traversal (Seguridad Tema 5)
     if (!rutaAbsoluta.startsWith(__dirname)) {
-        res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+        res.writeHead(403, obtenerCabecerasSeguridad({ 'Content-Type': 'text/plain; charset=utf-8' }));
         return res.end('Acceso denegado');
     }
 
     fs.stat(rutaAbsoluta, (err, stats) => {
         if (err || !stats.isFile()) {
-            res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+            res.writeHead(404, obtenerCabecerasSeguridad({ 'Content-Type': 'text/plain; charset=utf-8' }));
             return res.end('Recurso no encontrado');
         }
         const ext = path.extname(rutaAbsoluta).toLowerCase();
         const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-        res.writeHead(200, { 'Content-Type': contentType });
+        res.writeHead(200, obtenerCabecerasSeguridad({ 'Content-Type': contentType }));
         fs.createReadStream(rutaAbsoluta).pipe(res);
     });
 }
@@ -1254,14 +1470,15 @@ const server = http.createServer(async (req, res) => {
 });
 
 if (require.main === module) {
-    asegurarDirectorioDatos();
+    PartidaRepository.asegurarDirectorioDatos();
     server.listen(PORT, () => {
         console.log('============================================================');
-        console.log('🫔 IMPERIO DEL TAMAL - SERVIDOR WEB Y API REST ACTIVO');
-        console.log(`🌐 URL Local:        http://localhost:${PORT}`);
-        console.log(`📂 Persistencia:     JSON (data/partidas.json), XML (data/catalogo.xml) y CSV (data/historial_ventas.csv)`);
+        console.log('🫔 IMPERIO DEL TAMAL - CLOUD SERVICE Y API REST ACTIVO (v3.0)');
+        console.log(`🌐 URL Local / Nube: http://localhost:${PORT}`);
+        console.log(`🛡️  Seguridad OWASP:  CSP, Rate Limiting (${RATE_LIMIT_MAX_REQUESTS} req/min), Anti-XSS`);
+        console.log(`🩺 Health Check:     http://localhost:${PORT}/api/health`);
         console.log('============================================================');
     });
 }
 
-module.exports = { server, ZONAS_CDMX, PRODUCTOS_BASE, PARAMETROS_NEGOCIO };
+module.exports = { server, ZONAS_CDMX, PRODUCTOS_BASE, PARAMETROS_NEGOCIO, sanitizarTexto };

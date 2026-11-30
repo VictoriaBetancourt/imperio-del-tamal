@@ -1,0 +1,69 @@
+name: CI/CD Cloud Deployment - Imperio del Tamal (Tema 5)
+
+on:
+  push:
+    branches:
+      - main
+      - desarrollo
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-security-audit:
+    name: 1. Auditoría de Sintaxis, Pruebas y Seguridad OWASP
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar entorno Node.js LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validar sintaxis de Cliente (Tema 3) y Servidor (Tema 4)
+        run: |
+          node -c server.js
+          node -c js/app.js
+          node -c js/ubicacion.js
+          node -c js/menu.js
+          node -c js/dashboard.js
+
+      - name: Ejecutar pruebas unitarias de Seguridad (Anti-XSS) y Persistencia
+        run: |
+          node -e '
+            const fs = require("fs");
+            const { ZONAS_CDMX, PRODUCTOS_BASE, sanitizarTexto } = require("./server.js");
+            if (ZONAS_CDMX.length < 5) throw new Error("Catálogo de zonas incompleto");
+            if (PRODUCTOS_BASE.length < 6) throw new Error("Catálogo de productos incompleto");
+            const limpio = sanitizarTexto("<script>alert(1)</script>Tamales =1+1");
+            if (limpio.includes("<") || limpio.includes(">")) throw new Error("Fallo en filtro Anti-XSS");
+            console.log("Auditoría de seguridad y motor financiero aprobada:", limpio);
+          '
+
+      - name: Empaquetar artefacto para despliegue en la nube (GitHub Pages)
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+  deploy-to-cloud:
+    name: 2. Despliegue Continuo en la Nube (GitHub Pages CDN)
+    needs: build-and-security-audit
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar simulador en GitHub Pages Cloud
+        id: deployment
+        uses: actions/deploy-pages@v4

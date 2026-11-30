@@ -1,0 +1,371 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R] /Count 5 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 2021 >>
+stream
+0.80 w 0.150 0.150 0.150 RG 28.0 28.0 556.0 736.0 re S
+1.50 w 1.000 1.000 1.000 rg 0.800 0.100 0.100 RG 486.0 668.0 72.0 78.0 re B
+1.00 w 0.800 0.100 0.100 RG 496.0 678.0 52.0 58.0 re S
+BT /F2 6.5 Tf 0.800 0.100 0.100 rg 498.0 738.0 Td (DE ESTUDIOS) Tj ET
+BT /F2 11 Tf 0.800 0.100 0.100 rg 510.0 704.0 Td (TESE) Tj ET
+BT /F2 6.5 Tf 0.800 0.100 0.100 rg 498.0 670.0 Td (DE ECATEPEC) Tj ET
+BT /F1 19 Tf 0.000 0.000 0.000 rg 147.2 685.0 Td (Tecnol\363gico de Estudios Superiores) Tj ET
+BT /F1 19 Tf 0.000 0.000 0.000 rg 248.9 658.0 Td (de Ecatepec.) Tj ET
+BT /F1 13.5 Tf 0.000 0.000 0.000 rg 140.2 632.0 Td (Divisi\363n de Ingenier\355a en Sistemas Computacionales.) Tj ET
+BT /F1 16 Tf 0.000 0.000 0.000 rg 187.8 575.0 Td (Programaci\363n Web \(AEB-1055\).) Tj ET
+BT /F1 16 Tf 0.000 0.000 0.000 rg 154.1 545.0 Td (Profesora: Alejandra Gonz\341lez S\341nchez.) Tj ET
+BT /F2 16.5 Tf 0.000 0.000 0.000 rg 189.3 485.0 Td (Proyecto: Imperio del Tamal.) Tj ET
+BT /F2 16.5 Tf 0.000 0.000 0.000 rg 121.8 460.0 Td (Simulador de negocio multisucursal en CDMX.) Tj ET
+BT /F2 15 Tf 0.000 0.000 0.000 rg 131.4 432.0 Td (Reporte Final de Entrega \227 Parcial 3 \(Tema 5\):) Tj ET
+BT /F1 13.5 Tf 0.000 0.000 0.000 rg 140.2 410.0 Td (C\363mputo en la Nube y Servicios, Patrones de Dise\361o,) Tj ET
+BT /F1 13.5 Tf 0.000 0.000 0.000 rg 94.5 390.0 Td (Est\341ndares Web, Consideraciones de Seguridad e Integraci\363n Final.) Tj ET
+BT /F2 15.5 Tf 0.000 0.000 0.000 rg 211.4 330.0 Td (Integrantes \(Equipo 09\):) Tj ET
+BT /F1 14 Tf 0.000 0.000 0.000 rg 180.4 298.0 Td (Fern\341ndez Mart\355nez Diego \(202110011\).) Tj ET
+BT /F1 14 Tf 0.000 0.000 0.000 rg 171.3 270.0 Td (Garc\355a Esquivel Mitzi Cecilia \(202121190\).) Tj ET
+BT /F1 14 Tf 0.000 0.000 0.000 rg 150.4 242.0 Td (Montes Betancourt Mar\355a Victoria \(202121271\).) Tj ET
+BT /F1 14 Tf 0.000 0.000 0.000 rg 167.4 214.0 Td (Tejeda Ju\341rez \301ngel Androth \(202210130\).) Tj ET
+BT /F1 14 Tf 0.000 0.000 0.000 rg 150.2 186.0 Td (Zamora Navarro Madelein Laura T \(202120404\).) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 6555 >>
+stream
+0.80 w 0.150 0.150 0.150 RG 28.0 28.0 556.0 736.0 re S
+BT /F2 12.5 Tf 0.120 0.350 0.490 rg 56.0 715.0 Td (PARTE 1: TEMA 5. ARQUITECTURA DE C\323MPUTO EN LA NUBE Y SERVICIOS) Tj ET
+BT /F1 10.5 Tf 0.000 0.000 0.000 rg 56.0 693.5 Td (Para la entrega final del semestre \(Parcial 3 - Tema 5\), el Equipo 09 despleg\363 el simulador Imperio) Tj ET
+BT /F1 10.5 Tf 0.000 0.000 0.000 rg 56.0 678.5 Td (del Tamal en servicios en la nube integrando el trabajo de frontend, backend y persistencia de datos,) Tj ET
+BT /F1 10.5 Tf 0.000 0.000 0.000 rg 56.0 663.5 Td (dejando el juego accesible p\372blicamente a trav\351s de internet para cualquier usuario.) Tj ET
+BT /F2 11.5 Tf 0.118 0.302 0.169 rg 56.0 637.5 Td (1.1 Modelo de Despliegue H\355brido en la Nube \(PaaS + CDN + CI/CD\)) Tj ET
+BT /F1 10.5 Tf 0.000 0.000 0.000 rg 56.0 620.0 Td (La arquitectura en la nube fue dise\361ada bajo un esquema de alta disponibilidad que combina) Tj ET
+BT /F1 10.5 Tf 0.000 0.000 0.000 rg 56.0 605.0 Td (distribuci\363n global por CDN con infraestructura de contenedores y plataforma como servicio) Tj ET
+BT /F1 10.5 Tf 0.000 0.000 0.000 rg 56.0 590.0 Td (\(PaaS\):) Tj ET
+0.70 w 0.080 0.360 0.480 rg 0.550 0.750 0.880 RG 56.0 550.0 135.0 20.0 re B
+BT /F2 9.5 Tf 1.000 1.000 1.000 rg 62.0 556.5 Td (Servicio / Componente Cloud) Tj ET
+0.70 w 0.080 0.360 0.480 rg 0.550 0.750 0.880 RG 191.0 550.0 115.0 20.0 re B
+BT /F2 9.5 Tf 1.000 1.000 1.000 rg 197.0 556.5 Td (Archivo de Configuraci\363n) Tj ET
+0.70 w 0.080 0.360 0.480 rg 0.550 0.750 0.880 RG 306.0 550.0 250.0 20.0 re B
+BT /F2 9.5 Tf 1.000 1.000 1.000 rg 312.0 556.5 Td (Funci\363n dentro de la Arquitectura en la Nube) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 56.0 490.0 135.0 60.0 re B
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 538.0 Td (GitHub Pages CDN +) Tj ET
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 525.5 Td (GitHub Actions CI/CD) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 191.0 490.0 115.0 60.0 re B
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 197.0 538.0 Td (.github/workflows/) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 197.0 525.5 Td (deploy-cloud.yml) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 306.0 490.0 250.0 60.0 re B
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 312.0 538.0 Td (Pipeline automatizado que en cada git push valida la) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 312.0 525.5 Td (sintaxis de Node.js, ejecuta pruebas de seguridad) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 312.0 513.0 Td (Anti-XSS y publica el simulador en) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 312.0 500.5 Td (https://victoriabetancourt.github.io/imperio-del-tamal/.) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 56.0 430.0 135.0 60.0 re B
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 478.0 Td (Microsoft Azure App) Tj ET
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 465.5 Td (Service \(PaaS Cloud\)) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 191.0 430.0 115.0 60.0 re B
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 197.0 478.0 Td (web.config y) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 197.0 465.5 Td (package.json) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 306.0 430.0 250.0 60.0 re B
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 312.0 478.0 Td (Configuraci\363n de servidor IISNode para alojar la API) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 312.0 465.5 Td (REST de Node.js en Microsoft Azure \(conforme a la) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 312.0 453.0 Td (arquitectura planeada en el Tema 1\), ocultando) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 312.0 440.5 Td (cabeceras internas X-Powered-By.) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 56.0 370.0 135.0 60.0 re B
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 418.0 Td (Contenedor Docker Cloud) Tj ET
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 405.5 Td (\(Azure / Render\)) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 191.0 370.0 115.0 60.0 re B
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 197.0 418.0 Td (Dockerfile,) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 197.0 405.5 Td (.dockerignore y) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 197.0 393.0 Td (render.yaml) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 306.0 370.0 250.0 60.0 re B
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 312.0 418.0 Td (Imagen ligera basada en node:20-alpine que empaqueta) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 312.0 405.5 Td (el servidor y la capa de datos \(JSON, XML, CSV\),) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 312.0 393.0 Td (ejecut\341ndose con usuario sin privilegios root y) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 312.0 380.5 Td (monitoreo HEALTHCHECK.) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 56.0 310.0 135.0 60.0 re B
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 358.0 Td (Cloud Health Check) Tj ET
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 345.5 Td (Service \(Telemetr\355a) Tj ET
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 333.0 Td (REST\)) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 191.0 310.0 115.0 60.0 re B
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 197.0 358.0 Td (server.js \(GET) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 197.0 345.5 Td (/api/health\)) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 306.0 310.0 250.0 60.0 re B
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 312.0 358.0 Td (Endpoint est\341ndar de monitoreo en la nube que reporta) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 312.0 345.5 Td (en tiempo real el estado HEALTHY del servicio, tiempo) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 312.0 333.0 Td (de actividad \(uptime\), cabeceras OWASP activas y) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 312.0 320.5 Td (estado de la persistencia.) Tj ET
+BT /F2 11.5 Tf 0.118 0.302 0.169 rg 56.0 292.0 Td (1.2 Flujo del Pipeline de Integraci\363n y Despliegue Continuo \(CI/CD\)) Tj ET
+0.80 w 0.950 0.970 1.000 rg 0.120 0.350 0.490 RG 71.0 236.5 470.0 44.0 re B
+BT /F2 10.2 Tf 0.120 0.350 0.490 rg 74.9 264.5 Td (1. Push a GitHub \(main\)  -->  2. GitHub Actions CI: Auditoria de Sintaxis y Seguridad OWASP) Tj ET
+BT /F2 10.2 Tf 0.120 0.350 0.490 rg 59.1 249.5 Td (3. Pruebas Unitarias del Motor Financiero  -->  4. Despliegue Automatico en la Nube \(CDN / PaaS\)) Tj ET
+BT /F1 10.5 Tf 0.000 0.000 0.000 rg 56.0 220.5 Td (Adem\341s, se integr\363 dentro de la Pantalla 4 \(dashboard.html\) la nueva vista interactiva "Nube y) Tj ET
+BT /F1 10.5 Tf 0.000 0.000 0.000 rg 56.0 205.5 Td (Seguridad", desde la cual cualquier usuario o evaluador puede ejecutar en vivo el Health Check) Tj ET
+BT /F1 10.5 Tf 0.000 0.000 0.000 rg 56.0 190.5 Td (\(/api/health\) y auditar la telemetr\355a del servicio desplegado.) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 6470 >>
+stream
+0.80 w 0.150 0.150 0.150 RG 28.0 28.0 556.0 736.0 re S
+BT /F2 12.5 Tf 0.120 0.350 0.490 rg 56.0 715.0 Td (PARTE 2: PATRONES DE DISE\321O Y EST\301NDARES DE INGENIER\315A WEB) Tj ET
+BT /F1 10.5 Tf 0.000 0.000 0.000 rg 56.0 693.5 Td (Con el fin de garantizar que el c\363digo fuente integrado por los cinco miembros del equipo sea) Tj ET
+BT /F1 10.5 Tf 0.000 0.000 0.000 rg 56.0 678.5 Td (mantenible, escalable y tolerante a fallos en entornos de nube, se aplicaron cuatro patrones de dise\361o) Tj ET
+BT /F1 10.5 Tf 0.000 0.000 0.000 rg 56.0 663.5 Td (de software:) Tj ET
+0.70 w 0.080 0.360 0.480 rg 0.550 0.750 0.880 RG 56.0 623.5 135.0 20.0 re B
+BT /F2 9.5 Tf 1.000 1.000 1.000 rg 62.0 630.0 Td (Patr\363n de Dise\361o) Tj ET
+0.70 w 0.080 0.360 0.480 rg 0.550 0.750 0.880 RG 191.0 623.5 120.0 20.0 re B
+BT /F2 9.5 Tf 1.000 1.000 1.000 rg 197.0 630.0 Td (M\363dulo donde se Aplica) Tj ET
+0.70 w 0.080 0.360 0.480 rg 0.550 0.750 0.880 RG 311.0 623.5 245.0 20.0 re B
+BT /F2 9.5 Tf 1.000 1.000 1.000 rg 317.0 630.0 Td (Justificaci\363n T\351cnica y Beneficio en la Nube) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 56.0 563.5 135.0 60.0 re B
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 611.5 Td (1. Arquitectura en Capas) Tj ET
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 599.0 Td (\(Layered Architecture\)) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 191.0 563.5 120.0 60.0 re B
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 197.0 611.5 Td (Estructura global:) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 197.0 599.0 Td (Presentaci\363n, API) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 197.0 586.5 Td (REST, Dominio y Datos) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 311.0 563.5 245.0 60.0 re B
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 317.0 611.5 Td (Separa la interfaz de usuario \(HTML5/CSS3\), los) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 317.0 599.0 Td (controladores HTTP, el motor matem\341tico de) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 317.0 586.5 Td (simulaci\363n y el acceso a datos. Permite escalar o) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 317.0 574.0 Td (sustituir cualquier capa sin romper las dem\341s.) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 56.0 503.5 135.0 60.0 re B
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 551.5 Td (2. Patr\363n Repository) Tj ET
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 539.0 Td (\(PartidaRepository\)) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 191.0 503.5 120.0 60.0 re B
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 197.0 551.5 Td (server.js \(Capa de) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 197.0 539.0 Td (Persistencia\)) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 311.0 503.5 245.0 60.0 re B
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 317.0 551.5 Td (Encapsula las operaciones de lectura, escritura y) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 317.0 539.0 Td (sincronizaci\363n at\363mica sobre los archivos) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 317.0 526.5 Td (estructurados data/partidas.json, data/catalogo.xml) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 317.0 514.0 Td (y data/historial_ventas.csv.) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 56.0 443.5 135.0 60.0 re B
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 491.5 Td (3. Patr\363n Strategy &) Tj ET
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 479.0 Td (Circuit Breaker) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 191.0 443.5 120.0 60.0 re B
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 197.0 491.5 Td (js/app.js y server.js) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 197.0 479.0 Td (\(Motor H\355brido\)) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 311.0 443.5 245.0 60.0 re B
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 317.0 491.5 Td (Por un lado calcula polim\363rficamente la demanda) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 317.0 479.0 Td (seg\372n la elasticidad de cada colonia de CDMX; por) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 317.0 466.5 Td (otro, conmuta autom\341ticamente al motor local si el) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 317.0 454.0 Td (usuario accede desde un CDN est\341tico.) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 56.0 383.5 135.0 60.0 re B
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 431.5 Td (4. Patr\363n Module /) Tj ET
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 419.0 Td (Singleton \(ImperioApp\)) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 191.0 383.5 120.0 60.0 re B
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 197.0 431.5 Td (js/app.js \(Estado del) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 197.0 419.0 Td (Cliente\)) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 311.0 383.5 245.0 60.0 re B
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 317.0 431.5 Td (Utiliza una expresi\363n de funci\363n ejecutada) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 317.0 419.0 Td (inmediatamente \(IIFE\) para mantener una \372nica) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 317.0 406.5 Td (instancia segura del estado del negocio y evitar) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 317.0 394.0 Td (variables globales expuestas.) Tj ET
+BT /F2 11.5 Tf 0.118 0.302 0.169 rg 56.0 365.5 Td (2.1 Est\341ndares Web Cumplidos) Tj ET
+BT /F2 10.2 Tf 0.000 0.000 0.000 rg 70.0 348.0 Td (\225 Est\341ndar RESTful y C\363digos de Estado HTTP:) Tj ET
+BT /F1 10.2 Tf 0.000 0.000 0.000 rg 313.7 348.0 Td (Uso sem\341ntico de verbos GET, POST, PUT y) Tj ET
+BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 333.3 Td (DELETE con respuestas estandarizadas JSON \(200 OK, 201 Created, 400 Bad Request, 403) Tj ET
+BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 318.6 Td (Forbidden, 404 Not Found, 429 Too Many Requests\).) Tj ET
+BT /F2 10.2 Tf 0.000 0.000 0.000 rg 70.0 298.9 Td (\225 Interoperabilidad de Datos Multi-formato:) Tj ET
+BT /F1 10.2 Tf 0.000 0.000 0.000 rg 295.4 298.9 Td (Cumplimiento simult\341neo de los est\341ndares RFC 8259) Tj ET
+BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 284.2 Td (\(JSON\), W3C XML 1.0 \(catalogo.xml y exportaci\363n XML\) y RFC 4180 \(archivos CSV compatibles con) Tj ET
+BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 269.5 Td (Excel\).) Tj ET
+BT /F2 10.2 Tf 0.000 0.000 0.000 rg 70.0 249.8 Td (\225 HTML5 Sem\341ntico y Dise\361o Responsivo:) Tj ET
+BT /F1 10.2 Tf 0.000 0.000 0.000 rg 280.5 249.8 Td (Uso de etiquetas sem\341nticas \(<header>, <aside>, <main>,) Tj ET
+BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 235.1 Td (<section>, <article>\), atributos ARIA para accesibilidad y adaptabilidad m\363vil mediante CSS Grid y) Tj ET
+BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 220.4 Td (Flexbox.) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 7212 >>
+stream
+0.80 w 0.150 0.150 0.150 RG 28.0 28.0 556.0 736.0 re S
+BT /F2 12.5 Tf 0.120 0.350 0.490 rg 56.0 715.0 Td (PARTE 3: CONSIDERACIONES Y CONTROLES DE SEGURIDAD EN LA NUBE) Tj ET
+BT /F1 10.5 Tf 0.000 0.000 0.000 rg 56.0 693.5 Td (Al exponer una aplicaci\363n web en internet mediante servicios en la nube, es indispensable proteger) Tj ET
+BT /F1 10.5 Tf 0.000 0.000 0.000 rg 56.0 678.5 Td (tanto al servidor como a los usuarios finales. Se implementaron seis mecanismos de defensa) Tj ET
+BT /F1 10.5 Tf 0.000 0.000 0.000 rg 56.0 663.5 Td (alineados con las buenas pr\341cticas de OWASP:) Tj ET
+0.70 w 0.080 0.360 0.480 rg 0.550 0.750 0.880 RG 56.0 623.5 130.0 20.0 re B
+BT /F2 9.5 Tf 1.000 1.000 1.000 rg 62.0 630.0 Td (Amenaza / Riesgo Web) Tj ET
+0.70 w 0.080 0.360 0.480 rg 0.550 0.750 0.880 RG 186.0 623.5 250.0 20.0 re B
+BT /F2 9.5 Tf 1.000 1.000 1.000 rg 192.0 630.0 Td (Mecanismo de Seguridad Implementado) Tj ET
+0.70 w 0.080 0.360 0.480 rg 0.550 0.750 0.880 RG 436.0 623.5 120.0 20.0 re B
+BT /F2 9.5 Tf 1.000 1.000 1.000 rg 442.0 630.0 Td (Ubicaci\363n en el Proyecto) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 56.0 551.0 130.0 72.5 re B
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 611.5 Td (1. Cross-Site Scripting) Tj ET
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 599.0 Td (\(XSS Reflejado y DOM\)) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 186.0 551.0 250.0 72.5 re B
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 192.0 611.5 Td (Sanitizaci\363n estricta de entradas en cliente y servidor) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 192.0 599.0 Td (\(sanitizarTexto y sanitizarHTML\) que elimina) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 192.0 586.5 Td (etiquetas <script>, eventos inline \(onload, onclick\) y) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 192.0 574.0 Td (esquemas javascript:, complementada con) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 192.0 561.5 Td (Content-Security-Policy \(CSP\).) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 436.0 551.0 120.0 72.5 re B
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 442.0 611.5 Td (server.js, js/app.js y) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 442.0 599.0 Td (simulador interactivo en) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 442.0 586.5 Td (dashboard.html) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 56.0 478.5 130.0 72.5 re B
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 539.0 Td (2. Denegaci\363n de Servicio) Tj ET
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 526.5 Td (\(DoS\) y Fuerza Bruta) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 186.0 478.5 250.0 72.5 re B
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 192.0 539.0 Td (Rate Limiting en memoria por direcci\363n IP) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 192.0 526.5 Td (\(verificarRateLimit\) que restringe el tr\341fico a 180) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 192.0 514.0 Td (peticiones por minuto, exponiendo cabeceras) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 192.0 501.5 Td (X-RateLimit-Remaining y bloqueando excesos con) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 192.0 489.0 Td (HTTP 429.) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 436.0 478.5 120.0 72.5 re B
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 442.0 539.0 Td (server.js \(Middleware) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 442.0 526.5 Td (API REST\)) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 56.0 418.5 130.0 60.0 re B
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 466.5 Td (3. Inyecci\363n de F\363rmulas) Tj ET
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 454.0 Td (en Reportes \(CSV) Tj ET
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 441.5 Td (Injection\)) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 186.0 418.5 250.0 60.0 re B
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 192.0 466.5 Td (Prefijado y neutralizaci\363n autom\341tica de celdas que) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 192.0 454.0 Td (inicien con caracteres ejecutables \(=, +, -, @\) antes) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 192.0 441.5 Td (de escribir en data/historial_ventas.csv o exportar) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 192.0 429.0 Td (reportes a hojas de c\341lculo.) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 436.0 418.5 120.0 60.0 re B
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 442.0 466.5 Td (server.js) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 442.0 454.0 Td (\(PartidaRepository\)) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 56.0 346.0 130.0 72.5 re B
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 406.5 Td (4. Clickjacking y) Tj ET
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 394.0 Td (MIME-Sniffing) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 186.0 346.0 250.0 72.5 re B
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 192.0 406.5 Td (Inyecci\363n obligatoria de cabeceras de seguridad HTTP:) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 192.0 394.0 Td (X-Frame-Options: SAMEORIGIN,) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 192.0 381.5 Td (X-Content-Type-Options: nosniff, Referrer-Policy:) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 192.0 369.0 Td (strict-origin-when-cross-origin y) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 192.0 356.5 Td (Permissions-Policy.) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 436.0 346.0 120.0 72.5 re B
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 442.0 406.5 Td (server.js) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 442.0 394.0 Td (\(obtenerCabecerasSeguridad\)) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 56.0 286.0 130.0 60.0 re B
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 334.0 Td (5. Acceso a Archivos del) Tj ET
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 321.5 Td (Sistema \(Path) Tj ET
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 309.0 Td (Traversal\)) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 186.0 286.0 250.0 60.0 re B
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 192.0 334.0 Td (Normalizaci\363n de rutas con path.normalize\(\) y) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 192.0 321.5 Td (verificaci\363n estricta de prefijo del directorio ra\355z,) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 192.0 309.0 Td (rechazando con HTTP 403 cualquier intento de escalar) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 192.0 296.5 Td (directorios \(../\).) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 436.0 286.0 120.0 60.0 re B
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 442.0 334.0 Td (server.js) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 442.0 321.5 Td (\(servirArchivoEstatico\)) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 56.0 238.5 130.0 47.5 re B
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 274.0 Td (6. Ejecuci\363n con) Tj ET
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 261.5 Td (Privilegios Elevados en) Tj ET
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 249.0 Td (Contenedor) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 186.0 238.5 250.0 47.5 re B
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 192.0 274.0 Td (Configuraci\363n del contenedor Docker sobre Linux) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 192.0 261.5 Td (Alpine utilizando el usuario sin privilegios "USER node") Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 192.0 249.0 Td (y l\355mite m\341ximo de payload JSON de 512 KB.) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 436.0 238.5 120.0 47.5 re B
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 442.0 274.0 Td (Dockerfile y server.js) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 5535 >>
+stream
+0.80 w 0.150 0.150 0.150 RG 28.0 28.0 556.0 736.0 re S
+BT /F2 12.5 Tf 0.120 0.350 0.490 rg 56.0 715.0 Td (PARTE 4: INTEGRACI\323N DEL TRABAJO EN EQUIPO Y PRESENTACI\323N FINAL) Tj ET
+BT /F1 10.5 Tf 0.000 0.000 0.000 rg 56.0 693.5 Td (El proyecto Imperio del Tamal consolida el trabajo colaborativo de los cinco integrantes del Equipo 09) Tj ET
+BT /F1 10.5 Tf 0.000 0.000 0.000 rg 56.0 678.5 Td (a trav\351s de todos los temas del programa de Programaci\363n Web \(Temas 1 al 5\):) Tj ET
+0.70 w 0.080 0.360 0.480 rg 0.550 0.750 0.880 RG 56.0 638.5 155.0 20.0 re B
+BT /F2 9.5 Tf 1.000 1.000 1.000 rg 62.0 645.0 Td (Integrante y Rol) Tj ET
+0.70 w 0.080 0.360 0.480 rg 0.550 0.750 0.880 RG 211.0 638.5 345.0 20.0 re B
+BT /F2 9.5 Tf 1.000 1.000 1.000 rg 217.0 645.0 Td (Integraci\363n Final en Tema 5 \(Nube, Patrones y Seguridad\)) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 56.0 591.0 155.0 47.5 re B
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 626.5 Td (Montes Betancourt Mar\355a) Tj ET
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 614.0 Td (Victoria L\355der de Proyecto y) Tj ET
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 601.5 Td (Fullstack) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 211.0 591.0 345.0 47.5 re B
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 217.0 626.5 Td (Configuraci\363n del pipeline de Integraci\363n y Despliegue Continuo en GitHub) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 217.0 614.0 Td (Actions \(.github/workflows/deploy-cloud.yml\), coordinaci\363n de ramas en) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 217.0 601.5 Td (Git/GitHub y verificaci\363n integral del simulador en la nube.) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 56.0 543.5 155.0 47.5 re B
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 579.0 Td (Zamora Navarro Madelein) Tj ET
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 566.5 Td (Laura Dise\361adora UI/UX) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 211.0 543.5 345.0 47.5 re B
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 217.0 579.0 Td (Dise\361o visual de la vista "Nube y Seguridad" dentro del Dashboard Principal,) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 217.0 566.5 Td (indicadores gr\341ficos de telemetr\355a Cloud y validaci\363n de consistencia visual) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 217.0 554.0 Td (y responsiva en dispositivos m\363viles y escritorio.) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 56.0 496.0 155.0 47.5 re B
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 531.5 Td (Tejeda Ju\341rez \301ngel Androth) Tj ET
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 519.0 Td (Desarrollador Frontend) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 211.0 496.0 345.0 47.5 re B
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 217.0 531.5 Td (Implementaci\363n del Patr\363n Module/Singleton y Strategy con Circuit Breaker) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 217.0 519.0 Td (en js/app.js, sanitizaci\363n preventiva contra DOM-XSS en formularios y) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 217.0 506.5 Td (m\363dulo interactivo de prueba de sanitizaci\363n en vivo.) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 56.0 448.5 155.0 47.5 re B
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 484.0 Td (Fern\341ndez Mart\355nez Diego) Tj ET
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 471.5 Td (Desarrollador Backend) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 211.0 448.5 345.0 47.5 re B
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 217.0 484.0 Td (Implementaci\363n en server.js de las cabeceras de seguridad OWASP \(CSP,) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 217.0 471.5 Td (X-Frame-Options, nosniff\), Rate Limiting por IP \(180 req/min\), protecci\363n) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 217.0 459.0 Td (Path Traversal y endpoint Cloud Health Check \(/api/health\).) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 56.0 388.5 155.0 60.0 re B
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 436.5 Td (Garc\355a Esquivel Mitzi Cecilia) Tj ET
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 424.0 Td (Administradora de) Tj ET
+BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 411.5 Td (Persistencia y Cloud) Tj ET
+0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 211.0 388.5 345.0 60.0 re B
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 217.0 436.5 Td (Implementaci\363n del Patr\363n Repository \(PartidaRepository\), prevenci\363n de) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 217.0 424.0 Td (CSV Formula Injection en reportes y elaboraci\363n de los manifiestos de) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 217.0 411.5 Td (infraestructura en la nube \(Dockerfile, web.config para Azure y) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 217.0 399.0 Td (render.yaml\).) Tj ET
+BT /F2 11.5 Tf 0.118 0.302 0.169 rg 56.0 370.5 Td (4.1 Enlaces de Acceso y Comandos de Verificaci\363n Final) Tj ET
+BT /F2 10.2 Tf 0.000 0.000 0.000 rg 70.0 353.0 Td (\225 Enlace P\372blico en la Nube \(GitHub Pages CDN\):) Tj ET
+BT /F1 10.2 Tf 0.000 0.000 0.000 rg 316.8 353.0 Td () Tj ET
+BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 338.3 Td (https://victoriabetancourt.github.io/imperio-del-tamal/) Tj ET
+BT /F2 10.2 Tf 0.000 0.000 0.000 rg 70.0 318.6 Td (\225 Repositorio Oficial en GitHub:) Tj ET
+BT /F1 10.2 Tf 0.000 0.000 0.000 rg 231.6 318.6 Td (https://github.com/VictoriaBetancourt/imperio-del-tamal) Tj ET
+BT /F2 10.2 Tf 0.000 0.000 0.000 rg 70.0 298.9 Td (\225 Endpoint de Salud y Auditor\355a Cloud:) Tj ET
+BT /F1 10.2 Tf 0.000 0.000 0.000 rg 265.7 298.9 Td (http://localhost:3000/api/health \(o pesta\361a "Nube y) Tj ET
+BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 284.2 Td (Seguridad" en el Dashboard\).) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 13 0 R >>
+endobj
+xref
+0 15
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000142 00000 n 
+0000000239 00000 n 
+0000000341 00000 n 
+0000002414 00000 n 
+0000002550 00000 n 
+0000009157 00000 n 
+0000009293 00000 n 
+0000015815 00000 n 
+0000015952 00000 n 
+0000023217 00000 n 
+0000023355 00000 n 
+0000028943 00000 n 
+trailer
+<< /Size 15 /Root 1 0 R >>
+startxref
+29081
+%%EOF

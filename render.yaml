@@ -1,0 +1,12 @@
+# Blueprint de Infraestructura como Código (IaC) para Render Cloud (Tema 5)
+services:
+  - type: web
+    name: imperio-del-tamal-cdmx
+    runtime: node
+    plan: free
+    buildCommand: echo "Build listo - Cero dependencias externas"
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production

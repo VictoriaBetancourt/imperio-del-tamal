@@ -35,6 +35,9 @@
                 <button type="button" class="nav-item" data-vista="reportes">
                     <span>📈</span> <span>Reportes</span>
                 </button>
+                <button type="button" class="nav-item" data-vista="nube">
+                    <span>☁️</span> <span>Nube y Seguridad</span>
+                </button>
                 <button type="button" class="nav-item" data-vista="configuracion">
                     <span>⚙️</span> <span>Configuración</span>
                 </button>
@@ -42,7 +45,7 @@
 
             <div class="sidebar-footer">
                 <div><strong>Equipo 09 • TESE</strong></div>
-                <div>Programación Web • Parcial 2</div>
+                <div>Entrega Final • Tema 5 Cloud</div>
             </div>
         </aside>
 
@@ -401,6 +404,155 @@
                                 <tbody id="tablaReporteZonasCDMX"></tbody>
                             </table>
                         </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     VISTA 6.5: CÓMPUTO EN LA NUBE, PATRONES Y SEGURIDAD (Tema 5 - Parcial 3)
+                     ========================================================= -->
+                <section class="vista-seccion" id="vista-nube">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+                        <div>
+                            <h2 style="margin: 0; color: var(--verde-tamal);">☁️ Cómputo en la Nube, Patrones de Diseño y Seguridad (Tema 5)</h2>
+                            <p style="margin: 4px 0 0; color: var(--texto-secundario);">
+                                Monitoreo en vivo de la arquitectura Cloud, estándares OWASP, cabeceras de seguridad HTTP y patrones de diseño del simulador.
+                            </p>
+                        </div>
+                        <button type="button" class="btn btn-primary" id="btnAuditarSeguridadNube">
+                            🛡️ Ejecutar Health Check y Auditoría
+                        </button>
+                    </div>
+
+                    <!-- KPIs de Estado en la Nube -->
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-label">ESTADO DEL SERVICIO CLOUD</div>
+                            <div class="kpi-value positivo" id="cloudKpiStatus" style="font-size: 1.35rem;">🟢 HEALTHY</div>
+                            <div class="kpi-sub" id="cloudKpiEntorno">Endpoint /api/health activo</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-label">PATRONES DE DISEÑO</div>
+                            <div class="kpi-value" style="font-size: 1.35rem;">4 Activos</div>
+                            <div class="kpi-sub">Capas, Repository, Strategy, Module</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-label">PROTECCIÓN API (RATE LIMIT)</div>
+                            <div class="kpi-value positivo" id="cloudKpiRateLimit" style="font-size: 1.35rem;">180 req/min</div>
+                            <div class="kpi-sub">Mitigación DoS / Fuerza Bruta</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-label">SEGURIDAD OWASP</div>
+                            <div class="kpi-value acento" style="font-size: 1.35rem;">CSP + Anti-XSS</div>
+                            <div class="kpi-sub">Sanitización Cliente y Servidor</div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-middle-grid">
+                        <!-- Columna 1: Arquitectura Cloud y Patrones de Diseño -->
+                        <div class="card">
+                            <h3 style="margin: 0 0 12px; color: var(--verde-tamal);">
+                                🏗️ Patrones de Diseño y Servicios en la Nube
+                            </h3>
+                            <div style="display: grid; gap: 10px; font-size: 0.9rem;">
+                                <div style="background: var(--fondo-claro); padding: 12px; border-radius: 8px; border-left: 4px solid var(--verde-tamal);">
+                                    <strong>1. Patrón Arquitectura en Capas (Layered Architecture)</strong>
+                                    <div style="color: var(--texto-secundario); margin-top: 3px;">
+                                        Separación desacoplada entre Presentación (SPA HTML5/CSS3), Controladores API REST, Dominio (Simulación Financiera) y Persistencia.
+                                    </div>
+                                </div>
+                                <div style="background: var(--fondo-claro); padding: 12px; border-radius: 8px; border-left: 4px solid var(--amarillo-maiz);">
+                                    <strong>2. Patrón Repository (<code>PartidaRepository</code> en <code>server.js</code>)</strong>
+                                    <div style="color: var(--texto-secundario); margin-top: 3px;">
+                                        Centraliza la lectura y escritura transaccional en archivos estructurados <code>partidas.json</code>, <code>catalogo.xml</code> e <code>historial_ventas.csv</code>.
+                                    </div>
+                                </div>
+                                <div style="background: var(--fondo-claro); padding: 12px; border-radius: 8px; border-left: 4px solid var(--naranja-terracota);">
+                                    <strong>3. Patrón Strategy &amp; Circuit Breaker (Motor Híbrido Cloud)</strong>
+                                    <div style="color: var(--texto-secundario); margin-top: 3px;">
+                                        Permite que el juego opere tanto conectado a contenedores Node.js (Microsoft Azure / Render / Docker) como en despliegue estático global (GitHub Pages CI/CD).
+                                    </div>
+                                </div>
+                                <div style="background: var(--fondo-claro); padding: 12px; border-radius: 8px; border-left: 4px solid var(--verde-tamal);">
+                                    <strong>4. Patrón Module / Singleton (<code>ImperioApp</code> en <code>js/app.js</code>)</strong>
+                                    <div style="color: var(--texto-secundario); margin-top: 3px;">
+                                        Encapsula el estado de la sesión, evita variables globales expuestas en <code>window</code> y aplica sanitización antes de renderizar en el DOM.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Columna 2: Estándares y Consideraciones de Seguridad -->
+                        <div class="card">
+                            <h3 style="margin: 0 0 12px; color: var(--verde-tamal);">
+                                🔒 Estándares y Controles de Seguridad Implementados
+                            </h3>
+                            <table class="tabla-moderna">
+                                <thead>
+                                    <tr>
+                                        <th>Control / Estándar</th>
+                                        <th>Implementación</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Content-Security-Policy (CSP)</strong></td>
+                                        <td>Restringe orígenes de scripts y estilos a fuentes confiables (<code>'self'</code>).</td>
+                                        <td><span class="badge-activa">Activo</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Anti-XSS &amp; CSV Injection</strong></td>
+                                        <td>Función <code>sanitizarTexto()</code> en cliente y servidor filtra etiquetas <code>&lt;script&gt;</code> y fórmulas.</td>
+                                        <td><span class="badge-activa">Activo</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Rate Limiting por IP</strong></td>
+                                        <td>Límite de 180 req/min con cabeceras <code>X-RateLimit-Remaining</code> y respuesta <code>HTTP 429</code>.</td>
+                                        <td><span class="badge-activa">Activo</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Anti-Clickjacking &amp; MIME</strong></td>
+                                        <td>Cabeceras <code>X-Frame-Options: SAMEORIGIN</code> y <code>X-Content-Type-Options: nosniff</code>.</td>
+                                        <td><span class="badge-activa">Activo</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Path Traversal Protection</strong></td>
+                                        <td>Normalización de rutas en <code>server.js</code> que bloquea accesos fuera del directorio raíz (<code>HTTP 403</code>).</td>
+                                        <td><span class="badge-activa">Activo</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <!-- Simulador de prueba Anti-XSS en vivo para la presentación -->
+                            <div style="margin-top: 16px; background: var(--verde-claro-bg); padding: 14px; border-radius: 10px;">
+                                <strong style="color: var(--verde-tamal); display: block; margin-bottom: 6px;">
+                                    🧪 Prueba Interactiva de Sanitización Anti-XSS (Demostración en Clase)
+                                </strong>
+                                <div style="display: flex; gap: 8px;">
+                                    <input
+                                        type="text"
+                                        id="inputPruebaXSS"
+                                        class="form-control"
+                                        value="<script>alert('hack')</script>Sucursal Reforma =1+1"
+                                        style="font-size: 0.85rem;"
+                                    >
+                                    <button type="button" class="btn btn-verde btn-sm" id="btnProbarSanitizacion">
+                                        Sanitizar
+                                    </button>
+                                </div>
+                                <div id="resultadoPruebaXSS" style="font-size: 0.84rem; margin-top: 8px; color: var(--texto-oscuro);">
+                                    Haz clic en "Sanitizar" para verificar cómo el filtro neutraliza payloads maliciosos.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Respuesta JSON en vivo del Health Check (/api/health) -->
+                    <div class="card">
+                        <h3 style="margin: 0 0 8px; color: var(--verde-tamal);">
+                            🩺 Telemetría del Endpoint Cloud Health Check (<code>GET /api/health</code>)
+                        </h3>
+                        <pre id="preCloudHealthJson" style="background: #1E293B; color: #E2E8F0; padding: 16px; border-radius: 10px; font-size: 0.82rem; overflow-x: auto; margin: 0;">Consultando estado del servicio en la nube...</pre>
                     </div>
                 </section>
 
