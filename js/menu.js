@@ -30,10 +30,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function crearTarjetaProductoHTML(prod) {
         const margen = (Number(prod.precio) - Number(prod.costo)).toFixed(2);
+        const fotoUrl = ImperioApp.obtenerImagenProducto(prod);
         return `
             <article class="producto-card ${prod.activo ? '' : 'inactivo'}" data-prod-id="${prod.id}">
                 <div class="producto-banner">
-                    <span>${prod.icono || '🫔'}</span>
+                    <img
+                        class="producto-foto"
+                        src="${fotoUrl}"
+                        alt="${ImperioApp.sanitizarHTML(prod.nombre)}"
+                        loading="lazy"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';"
+                    >
+                    <span style="display:none;">${prod.icono || '🫔'}</span>
                     <label class="producto-toggle-badge">
                         <input type="checkbox" data-toggle-id="${prod.id}" ${prod.activo ? 'checked' : ''}>
                         <span>${prod.activo ? 'Activo' : 'Inactivo'}</span>

@@ -14,6 +14,7 @@ COPY server.js ./
 COPY index.html ubicacion.html menu.html dashboard.html ./
 COPY css ./css
 COPY js ./js
+COPY assets ./assets
 COPY data ./data
 COPY docs ./docs
 

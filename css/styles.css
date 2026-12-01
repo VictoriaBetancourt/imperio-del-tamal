@@ -519,19 +519,33 @@ h1 {
 
 .producto-banner {
     background-color: var(--amarillo-maiz);
-    height: 92px;
+    height: 156px;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 2.6rem;
     position: relative;
+    overflow: hidden;
+}
+
+.producto-foto {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.producto-card:hover .producto-foto {
+    transform: scale(1.06);
 }
 
 .producto-toggle-badge {
     position: absolute;
     top: 10px;
     right: 10px;
-    background: var(--blanco);
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.94);
     padding: 4px 10px;
     border-radius: 999px;
     font-size: 0.76rem;
@@ -540,7 +554,7 @@ h1 {
     align-items: center;
     gap: 5px;
     cursor: pointer;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
 }
 
 .producto-body {

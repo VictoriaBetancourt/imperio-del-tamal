@@ -491,17 +491,25 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Vista "Menú" en el Dashboard (Pág. 15 del reporte)
+    // Vista "Menú" en el Dashboard (Pág. 15 del reporte con fotografías reales)
     function renderizarMenuDashboard() {
         if (!gridMenuDashboard) return;
         const menu = partidaActual.menu || [];
 
         gridMenuDashboard.innerHTML = menu
-            .map(
-                (prod) => `
+            .map((prod) => {
+                const fotoUrl = ImperioApp.obtenerImagenProducto(prod);
+                return `
             <article class="producto-card ${prod.activo ? '' : 'inactivo'}">
                 <div class="producto-banner">
-                    <span>${prod.icono || '🫔'}</span>
+                    <img
+                        class="producto-foto"
+                        src="${fotoUrl}"
+                        alt="${ImperioApp.sanitizarHTML(prod.nombre)}"
+                        loading="lazy"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';"
+                    >
+                    <span style="display:none;">${prod.icono || '🫔'}</span>
                     <label class="producto-toggle-badge">
                         <input type="checkbox" data-dash-toggle="${prod.id}" ${prod.activo ? 'checked' : ''}>
                         <span>${prod.activo ? 'Activo' : 'Inactivo'}</span>
@@ -529,8 +537,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                 </div>
             </article>
-        `
-            )
+        `;
+            })
             .join('');
 
         gridMenuDashboard.querySelectorAll('[data-dash-toggle]').forEach((chk) => {

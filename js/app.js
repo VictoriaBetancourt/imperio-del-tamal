@@ -113,6 +113,37 @@ const ImperioApp = (() => {
         }
     ];
 
+    const MAPA_IMAGENES_PRODUCTOS = {
+        'tamal-verde': 'assets/menu/tamal-verde.jpg',
+        'tamal-mole': 'assets/menu/tamal-mole.jpg',
+        'tamal-oaxaqueno': 'assets/menu/tamal-oaxaqueno.jpg',
+        'tamal-rajas': 'assets/menu/tamal-rajas.jpg',
+        'tamal-rojo': 'assets/menu/tamal-rojo.jpg',
+        'tamal-dulce': 'assets/menu/tamal-dulce.jpg',
+        'champurrado': 'assets/menu/champurrado.jpg',
+        'atole-vainilla': 'assets/menu/atole-vainilla.jpg',
+        'cafe-olla': 'assets/menu/cafe-olla.jpg'
+    };
+
+    function obtenerImagenProducto(prod) {
+        if (!prod) return 'assets/menu/tamal-verde.jpg';
+        if (prod.imagen) return prod.imagen;
+        if (prod.id && MAPA_IMAGENES_PRODUCTOS[prod.id]) {
+            return MAPA_IMAGENES_PRODUCTOS[prod.id];
+        }
+        const nom = String(prod.nombre || '').toLowerCase();
+        if (nom.includes('verde')) return 'assets/menu/tamal-verde.jpg';
+        if (nom.includes('mole')) return 'assets/menu/tamal-mole.jpg';
+        if (nom.includes('oaxaq')) return 'assets/menu/tamal-oaxaqueno.jpg';
+        if (nom.includes('raja') || nom.includes('queso')) return 'assets/menu/tamal-rajas.jpg';
+        if (nom.includes('rojo')) return 'assets/menu/tamal-rojo.jpg';
+        if (nom.includes('choco') || nom.includes('dulce') || nom.includes('piña') || nom.includes('fresa')) return 'assets/menu/tamal-dulce.jpg';
+        if (nom.includes('champurrado')) return 'assets/menu/champurrado.jpg';
+        if (nom.includes('café') || nom.includes('cafe')) return 'assets/menu/cafe-olla.jpg';
+        if (nom.includes('atole') || prod.categoria === 'BEBIDAS') return 'assets/menu/atole-vainilla.jpg';
+        return 'assets/menu/tamal-verde.jpg';
+    }
+
     const PRODUCTOS_BASE = [
         {
             id: 'tamal-verde',
@@ -122,6 +153,7 @@ const ImperioApp = (() => {
             costo: 12.00,
             precio: 25.00,
             icono: '🫔',
+            imagen: 'assets/menu/tamal-verde.jpg',
             activo: true
         },
         {
@@ -132,6 +164,7 @@ const ImperioApp = (() => {
             costo: 13.00,
             precio: 26.00,
             icono: '🍫',
+            imagen: 'assets/menu/tamal-mole.jpg',
             activo: true
         },
         {
@@ -142,6 +175,7 @@ const ImperioApp = (() => {
             costo: 15.00,
             precio: 30.00,
             icono: '🌿',
+            imagen: 'assets/menu/tamal-oaxaqueno.jpg',
             activo: true
         },
         {
@@ -152,6 +186,7 @@ const ImperioApp = (() => {
             costo: 12.00,
             precio: 25.00,
             icono: '🌶️',
+            imagen: 'assets/menu/tamal-rajas.jpg',
             activo: true
         },
         {
@@ -162,6 +197,7 @@ const ImperioApp = (() => {
             costo: 12.00,
             precio: 28.00,
             icono: '🍅',
+            imagen: 'assets/menu/tamal-rojo.jpg',
             activo: false
         },
         {
@@ -172,6 +208,7 @@ const ImperioApp = (() => {
             costo: 13.00,
             precio: 30.00,
             icono: '🍓',
+            imagen: 'assets/menu/tamal-dulce.jpg',
             activo: false
         },
         {
@@ -182,6 +219,7 @@ const ImperioApp = (() => {
             costo: 9.00,
             precio: 22.00,
             icono: '☕',
+            imagen: 'assets/menu/champurrado.jpg',
             activo: true
         },
         {
@@ -192,6 +230,7 @@ const ImperioApp = (() => {
             costo: 8.00,
             precio: 20.00,
             icono: '🥛',
+            imagen: 'assets/menu/atole-vainilla.jpg',
             activo: true
         },
         {
@@ -202,6 +241,7 @@ const ImperioApp = (() => {
             costo: 7.00,
             precio: 20.00,
             icono: '🏺',
+            imagen: 'assets/menu/cafe-olla.jpg',
             activo: true
         }
     ];
@@ -1043,6 +1083,7 @@ const ImperioApp = (() => {
         ZONAS_CDMX,
         PRODUCTOS_BASE,
         POSTULANTES_CDMX,
+        obtenerImagenProducto,
         obtenerPersonalDeSucursal,
         sanitizarHTML,
         formatoMoneda,
