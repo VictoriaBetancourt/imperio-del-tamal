@@ -297,8 +297,8 @@ pdf.table(
     [
         [
             'Microsoft Azure App Service\n(PaaS - Plan F1 Free)',
-            'azure-deploy.json y\nweb.config',
-            'Plantilla oficial Azure Resource Manager (ARM) que aprovisiona el recurso Microsoft.Web/sites con runtime Node.js 20 LTS, certificado SSL administrado (httpsOnly: true, TLS 1.2) y ocultamiento de cabecera X-Powered-By.'
+            'azure-deploy.json,\nweb.config e index.js',
+            'Plantilla oficial Azure Resource Manager (ARM) que aprovisiona el recurso Microsoft.Web/sites con runtime Node.js 24 LTS, certificado SSL administrado (httpsOnly: true, TLS 1.2) y ocultamiento de cabecera X-Powered-By.'
         ],
         [
             'Azure Deployment Center &\nGitHub Actions CI/CD',
@@ -364,10 +364,10 @@ pdf.table(
     [135, 120, 245]
 );
 
-pdf.subHeadingGreen('2.1 Estándares Web, Framework Phaser 3 y Modelo Financiero CASHFLOW');
-pdf.bullet('Animaciones con Framework Phaser 3 (js/eventos-phaser-cashflow.js):', 'Se integró un lienzo interactivo impulsado por Phaser 3 que anima en tiempo real el puesto/triciclo, el local formal, el vapor de la vaporera, el flujo de clientes y los factores externos (patrulla con torreta, lluvia/inundación, alertas sanitarias y pedidos masivos).');
-pdf.bullet('Factores Buenos y Malos del Mercado:', 'Simulación de contingencias reales como Brote de Gripe Aviar (afecta tamales de pollo), Huelga en la Leche (encarece atoles), Patrulla por permiso vencido en triciclo, Inundación del primer local formal, pedidos corporativos de 200 tamales por Día de la Candelaria y encargos para fiestas de cumpleaños.');
-pdf.bullet('Indicador de Decisión inspirado en CASHFLOW:', 'Semáforo financiero basado en el juego CASHFLOW que evalúa Liquidez, Flujo de Efectivo Neto y Días de Reserva para indicar objetivamente cuándo Abandonar/Reestructurar (Reserva < 3 días o Liquidez < $1,800), cuándo Mantenerse (Carrera de la Rata) y cuándo Crecer/Expandirse (Vía Rápida: Liquidez >= $9,000 y Reserva >= 8 días).');
+pdf.subHeadingGreen('2.1 Framework Phaser 3, Factores de Negocio, Modelo CASHFLOW y Catálogo Completo CDMX');
+pdf.bullet('Animaciones con Framework Phaser 3 (js/eventos-phaser-cashflow.js):', 'Lienzo interactivo con Phaser 3 (CanvasTexture y carga asíncrona instantánea) que anima el puesto/triciclo, el local formal, el vapor de la vaporera, los clientes y 7 factores externos buenos y malos: Día de la Candelaria (+200 tamales), Pedido de Cumpleaños, Reseña Viral, Brote de Gripe Aviar (tamales de pollo), Huelga en la Leche (atoles), Patrulla por permiso vencido e Inundación en el local formal.');
+pdf.bullet('Indicador Financiero estilo CASHFLOW:', 'Semáforo empresarial basado en el juego CASHFLOW que calcula Flujo de Efectivo Neto, Gastos Fijos y Días de Reserva para definir cuándo Abandonar/Reestructurar (Liquidez < $1,800 o Reserva < 3 días), cuándo Mantenerse en Carrera de la Rata y cuándo Crecer/Expandirse en Vía Rápida (Liquidez >= $9,000 y Reserva >= 8 días).');
+pdf.bullet('16 Alcaldías (+284 Colonias CDMX), Postulaciones y Fotos Reales:', 'Catálogo completo de las 16 alcaldías con buscador libre (js/colonias-cdmx.js), Bolsa de Trabajo con 7 postulantes reales y contratación personalizada por sucursal, más 9 fotografías gastronómicas reales optimizadas en assets/menu/*.jpg respetando la política CSP (img-src self).');
 
 // ============================================================================
 // PÁGINA 4: CONSIDERACIONES Y CONTROLES DE SEGURIDAD (OWASP + AZURE)

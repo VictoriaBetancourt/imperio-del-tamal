@@ -1,0 +1,246 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 7239 >>
+stream
+0.118 0.302 0.169 rg 0.0 766.0 612.0 26.0 re f
+BT /F2 9.5 Tf 0.957 0.769 0.188 rg 50.0 775.0 Td (IMPERIO DEL TAMAL \227 MANUAL EXPLICATIVO Y GUIA DE ESTUDIO \(EQUIPO 09\)) Tj ET
+BT /F2 15 Tf 0.118 0.302 0.169 rg 50.0 740.0 Td (MANUAL EXPLICATIVO DE LA PAGINA \227 IMPERIO DEL TAMAL) Tj ET
+BT /F1 10 Tf 0.350 0.350 0.350 rg 50.0 722.0 Td (Guia super facil de leer para Madelein, Angel Androth, Diego y Mitzi \(Exposicion Final\)) Tj ET
+0.918 0.953 0.925 rg 50.0 690.0 512.0 20.0 re f
+0.118 0.302 0.169 rg 50.0 690.0 4.0 20.0 re f
+BT /F2 11.5 Tf 0.118 0.302 0.169 rg 60.0 696.0 Td (1. RESUMEN EN 30 SEGUNDOS: QUE HACE NUESTRA PAGINA) Tj ET
+BT /F1 9.8 Tf 0.150 0.150 0.150 rg 50.0 674.0 Td (Imperio del Tamal es un simulador web de negocio donde emprendes con un puesto de tamales en la CDMX y) Tj ET
+BT /F1 9.8 Tf 0.150 0.150 0.150 rg 50.0 660.2 Td (tomas decisiones reales para convertirlo en una cadena multisucursal: eliges cualquier colonia de las 16) Tj ET
+BT /F1 9.8 Tf 0.150 0.150 0.150 rg 50.0 646.4 Td (Alcaldias, armas tu menu con fotos reales y precios, enfrentas factores buenos y malos animados con Phaser) Tj ET
+BT /F1 9.8 Tf 0.150 0.150 0.150 rg 50.0 632.6 Td (3, contratas postulantes de una bolsa de trabajo, decides si expandirte o abandonar con el Semaforo) Tj ET
+BT /F1 9.8 Tf 0.150 0.150 0.150 rg 50.0 618.8 Td (CASHFLOW y todo corre en vivo en Microsoft Azure.) Tj ET
+0.918 0.953 0.925 rg 50.0 587.0 512.0 20.0 re f
+0.118 0.302 0.169 rg 50.0 587.0 4.0 20.0 re f
+BT /F2 11.5 Tf 0.118 0.302 0.169 rg 60.0 593.0 Td (2. QUE HACE CADA PANTALLA Y CADA BOTON \(MANUAL DE USUARIO\)) Tj ET
+BT /F2 10.5 Tf 0.886 0.345 0.133 rg 50.0 567.0 Td (Pantalla 1: Inicio \(index.html\)) Tj ET
+BT /F2 9.6 Tf 0.100 0.100 0.100 rg 60.0 552.0 Td (\225 Crear nueva partida:) Tj ET
+BT /F1 9.6 Tf 0.150 0.150 0.150 rg 169.3 552.0 Td (Te lleva a Pantalla 2 \(ubicacion.html\) para iniciar un puesto desde cero.) Tj ET
+BT /F2 9.6 Tf 0.100 0.100 0.100 rg 60.0 534.4 Td (\225 Cargar partida:) Tj ET
+BT /F1 9.6 Tf 0.150 0.150 0.150 rg 145.1 534.4 Td (Consulta al servidor \(GET /api/partidas\) las partidas guardadas en data/partidas.json para) Tj ET
+BT /F1 9.6 Tf 0.150 0.150 0.150 rg 60.0 520.8 Td (entrar directo al Dashboard.) Tj ET
+BT /F2 10.5 Tf 0.886 0.345 0.133 rg 50.0 499.2 Td (Pantalla 2: Seleccion de Ubicacion \(ubicacion.html\)) Tj ET
+BT /F2 9.6 Tf 0.100 0.100 0.100 rg 60.0 484.2 Td (\225 Mapa + 16 Alcaldias \(+284 Colonias\):) Tj ET
+BT /F1 9.6 Tf 0.150 0.150 0.150 rg 239.0 484.2 Td (Puedes filtrar por cualquiera de las 16 Alcaldias o escribir el nombre de) Tj ET
+BT /F1 9.6 Tf 0.150 0.150 0.150 rg 60.0 470.6 Td (cualquier colonia de la CDMX en el buscador libre. Si la maestra escribe una colonia muy especifica, el sistema) Tj ET
+BT /F1 9.6 Tf 0.150 0.150 0.150 rg 60.0 457.0 Td (la crea al instante, actualiza sus estrellas \(Demanda, Renta, Competencia, Flujo\) y mueve un pin naranja con) Tj ET
+BT /F1 9.6 Tf 0.150 0.150 0.150 rg 60.0 443.4 Td (estrella en el mapa.) Tj ET
+BT /F2 9.6 Tf 0.100 0.100 0.100 rg 60.0 425.8 Td (\225 Validacion de nombre:) Tj ET
+BT /F1 9.6 Tf 0.150 0.150 0.150 rg 172.5 425.8 Td (No deja avanzar si el nombre del negocio tiene menos de 3 letras.) Tj ET
+BT /F2 10.5 Tf 0.886 0.345 0.133 rg 50.0 404.2 Td (Pantalla 3: Configuracion del Menu \(menu.html\)) Tj ET
+BT /F2 9.6 Tf 0.100 0.100 0.100 rg 60.0 389.2 Td (\225 9 Fotografias Gastronomicas Reales:) Tj ET
+BT /F1 9.6 Tf 0.150 0.150 0.150 rg 247.8 389.2 Td (Los 6 tamales y 3 bebidas muestran fotos reales guardadas localmente) Tj ET
+BT /F1 9.6 Tf 0.150 0.150 0.150 rg 60.0 375.6 Td (en assets/menu/*.jpg \(no dependen de APIs externas y cumplen la seguridad CSP\).) Tj ET
+BT /F2 9.6 Tf 0.100 0.100 0.100 rg 60.0 358.0 Td (\225 Validacion de precios:) Tj ET
+BT /F1 9.6 Tf 0.150 0.150 0.150 rg 172.4 358.0 Td (No permite poner un precio igual o menor al costo de produccion, ni dejar 0 productos) Tj ET
+BT /F1 9.6 Tf 0.150 0.150 0.150 rg 60.0 344.4 Td (activos. El panel derecho calcula en vivo la Inversion Inicial \($4,500\) y la Ganancia diaria estimada.) Tj ET
+BT /F2 10.5 Tf 0.886 0.345 0.133 rg 50.0 322.8 Td (Pantalla 4: Dashboard Principal \(dashboard.html \227 8 Vistas SPA\)) Tj ET
+BT /F2 9.6 Tf 0.100 0.100 0.100 rg 60.0 307.8 Td (\225 1\) Dashboard \(KPIs y Niveles\):) Tj ET
+BT /F1 9.6 Tf 0.150 0.150 0.150 rg 214.6 307.8 Td (Muestra Dinero disponible, Popularidad, Sucursales, Nivel 1 a 5 \(Puesto de) Tj ET
+BT /F1 9.6 Tf 0.150 0.150 0.150 rg 60.0 294.2 Td (Barrio hasta Imperio del Tamal\), Ventas/Costos/Ganancia de hoy y grafica de los ultimos 7 dias.) Tj ET
+BT /F2 9.6 Tf 0.100 0.100 0.100 rg 60.0 276.6 Td (\225 2\) Escena Animada con Phaser 3 + 7 Factores:) Tj ET
+BT /F1 9.6 Tf 0.150 0.150 0.150 rg 289.8 276.6 Td (Dibuja en vivo el triciclo con vaporera, el local formal \(al) Tj ET
+BT /F1 9.6 Tf 0.150 0.150 0.150 rg 60.0 263.0 Td (tener 2+ sucursales\) y clientes. Debajo hay 7 botones para probar en vivo los factores de la maestra: Dia de la) Tj ET
+BT /F1 9.6 Tf 0.150 0.150 0.150 rg 60.0 249.4 Td (Candelaria \(+200 tamales\), Pedido Cumpleanos, Resena Viral, Gripe Aviar \(afecta pollo\), Huelga en la Leche) Tj ET
+BT /F1 9.6 Tf 0.150 0.150 0.150 rg 60.0 235.8 Td (\(afecta atoles\), Patrulla \(torreta animada por permiso vencido\) e Inundacion del local \(lluvia y agua\).) Tj ET
+BT /F2 9.6 Tf 0.100 0.100 0.100 rg 60.0 218.2 Td (\225 3\) Indicador Estrategico CASHFLOW:) Tj ET
+BT /F1 9.6 Tf 0.150 0.150 0.150 rg 250.0 218.2 Td (Basado en el juego CASHFLOW de Robert Kiyosaki. Semaforo: ROJO =) Tj ET
+BT /F1 9.6 Tf 0.150 0.150 0.150 rg 60.0 204.6 Td (Abandonar/Reestructurar \(Liquidez < $1,800 o Reserva < 3 dias\); AMARILLO = Carrera de la Rata \(Mantenerse) Tj ET
+BT /F1 9.6 Tf 0.150 0.150 0.150 rg 60.0 191.0 Td (entre $1,800 y $8,999\); VERDE = Via Rapida \(Liquidez >= $9,000, Cashflow >= +$1,200/dia y Reserva >= 8 dias ->) Tj ET
+BT /F1 9.6 Tf 0.150 0.150 0.150 rg 60.0 177.4 Td (momento seguro para abrir sucursal\).) Tj ET
+BT /F2 9.6 Tf 0.100 0.100 0.100 rg 60.0 159.8 Td (\225 4\) Bolsa de Trabajo y Postulaciones:) Tj ET
+BT /F1 9.6 Tf 0.150 0.150 0.150 rg 245.2 159.8 Td (Al dar clic en Contratar ayudante \($600\) se abre un modal con 7) Tj ET
+BT /F1 9.6 Tf 0.150 0.150 0.150 rg 60.0 146.2 Td (candidatos con nombre, colonia y experiencia \(ej. Dona Lupita, Carlos El Rapido\) y un formulario para) Tj ET
+BT /F1 9.6 Tf 0.150 0.150 0.150 rg 60.0 132.6 Td (contratar un nombre personalizado. Cada ayudante cuesta $350/dia y suma +65 a +75 unidades diarias.) Tj ET
+BT /F2 9.6 Tf 0.100 0.100 0.100 rg 60.0 115.0 Td (\225 5\) Sucursales y Crear Sucursal:) Tj ET
+BT /F1 9.6 Tf 0.150 0.150 0.150 rg 223.5 115.0 Td (Muestra tarjetas por sede con la plantilla de empleados contratados) Tj ET
+BT /F1 9.6 Tf 0.150 0.150 0.150 rg 60.0 101.4 Td (\(nombre y sueldo\) y permite abrir nuevas sucursales en cualquiera de las 16 alcaldias.) Tj ET
+BT /F2 9.6 Tf 0.100 0.100 0.100 rg 60.0 83.8 Td (\225 6\) Menu, Ventas y Reportes:) Tj ET
+BT /F1 9.6 Tf 0.150 0.150 0.150 rg 206.1 83.8 Td (Menu con fotos reales y boton para agregar sabores nuevos; Ventas con filtro) Tj ET
+BT /F1 9.6 Tf 0.150 0.150 0.150 rg 60.0 70.2 Td (por sucursal; Reportes comparativos entre sucursales y zonas con ROI y descarga en JSON, XML y CSV.) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 8974 >>
+stream
+0.118 0.302 0.169 rg 0.0 766.0 612.0 26.0 re f
+BT /F2 9.5 Tf 0.957 0.769 0.188 rg 50.0 775.0 Td (IMPERIO DEL TAMAL \227 MANUAL EXPLICATIVO Y GUIA DE ESTUDIO \(EQUIPO 09\)) Tj ET
+BT /F2 9.6 Tf 0.100 0.100 0.100 rg 60.0 740.0 Td (\225 7\) Nube y Seguridad \(Microsoft Azure\):) Tj ET
+BT /F1 9.6 Tf 0.150 0.150 0.150 rg 261.3 740.0 Td (Explica los 4 patrones de diseno, controles OWASP, trae una prueba) Tj ET
+BT /F1 9.6 Tf 0.150 0.150 0.150 rg 60.0 726.4 Td (interactiva Anti-XSS en vivo y el boton Azure Health Check \(/api/health\).) Tj ET
+0.918 0.953 0.925 rg 50.0 694.8 512.0 20.0 re f
+0.118 0.302 0.169 rg 50.0 694.8 4.0 20.0 re f
+BT /F2 11.5 Tf 0.118 0.302 0.169 rg 60.0 700.8 Td (3. ACORDEON DE ARCHIVOS: DONDE ESTA CADA COSA EN EL CODIGO) Tj ET
+0.60 w 0.118 0.302 0.169 rg 0.700 0.800 0.750 RG 50.0 660.8 135.0 18.0 re B
+BT /F2 9.2 Tf 1.000 1.000 1.000 rg 56.0 666.8 Td (Si la maestra pregunta por...) Tj ET
+0.60 w 0.118 0.302 0.169 rg 0.700 0.800 0.750 RG 185.0 660.8 160.0 18.0 re B
+BT /F2 9.2 Tf 1.000 1.000 1.000 rg 191.0 666.8 Td (Archivo exacto) Tj ET
+0.60 w 0.118 0.302 0.169 rg 0.700 0.800 0.750 RG 345.0 660.8 217.0 18.0 re B
+BT /F2 9.2 Tf 1.000 1.000 1.000 rg 351.0 666.8 Td (Que explicar en 1 frase) Tj ET
+0.50 w 0.990 0.980 0.960 rg 0.820 0.780 0.700 RG 50.0 628.8 135.0 32.0 re B
+BT /F2 8.9 Tf 0.120 0.120 0.120 rg 55.0 649.8 Td (16 Alcaldias y +284 colonias) Tj ET
+0.50 w 0.990 0.980 0.960 rg 0.820 0.780 0.700 RG 185.0 628.8 160.0 32.0 re B
+BT /F1 8.9 Tf 0.120 0.120 0.120 rg 190.0 649.8 Td (js/colonias-cdmx.js) Tj ET
+0.50 w 0.990 0.980 0.960 rg 0.820 0.780 0.700 RG 345.0 628.8 217.0 32.0 re B
+BT /F1 8.9 Tf 0.120 0.120 0.120 rg 350.0 649.8 Td (Contiene las 16 alcaldias, 284 colonias y el) Tj ET
+BT /F1 8.9 Tf 0.120 0.120 0.120 rg 350.0 637.8 Td (buscador libre resolverColoniaCDMX.) Tj ET
+0.50 w 0.990 0.980 0.960 rg 0.820 0.780 0.700 RG 50.0 596.8 135.0 32.0 re B
+BT /F2 8.9 Tf 0.120 0.120 0.120 rg 55.0 617.8 Td (Phaser 3, Factores y) Tj ET
+BT /F2 8.9 Tf 0.120 0.120 0.120 rg 55.0 605.8 Td (CASHFLOW) Tj ET
+0.50 w 0.990 0.980 0.960 rg 0.820 0.780 0.700 RG 185.0 596.8 160.0 32.0 re B
+BT /F1 8.9 Tf 0.120 0.120 0.120 rg 190.0 617.8 Td (js/eventos-phaser-cashflow.js) Tj ET
+0.50 w 0.990 0.980 0.960 rg 0.820 0.780 0.700 RG 345.0 596.8 217.0 32.0 re B
+BT /F1 8.9 Tf 0.120 0.120 0.120 rg 350.0 617.8 Td (Tiene los 7 factores, la escena animada Phaser 3) Tj ET
+BT /F1 8.9 Tf 0.120 0.120 0.120 rg 350.0 605.8 Td (\(CanvasTexture\) y el Semaforo CASHFLOW.) Tj ET
+0.50 w 0.990 0.980 0.960 rg 0.820 0.780 0.700 RG 50.0 564.8 135.0 32.0 re B
+BT /F2 8.9 Tf 0.120 0.120 0.120 rg 55.0 585.8 Td (Fotos reales del menu) Tj ET
+0.50 w 0.990 0.980 0.960 rg 0.820 0.780 0.700 RG 185.0 564.8 160.0 32.0 re B
+BT /F1 8.9 Tf 0.120 0.120 0.120 rg 190.0 585.8 Td (assets/menu/*.jpg y js/menu.js) Tj ET
+0.50 w 0.990 0.980 0.960 rg 0.820 0.780 0.700 RG 345.0 564.8 217.0 32.0 re B
+BT /F1 8.9 Tf 0.120 0.120 0.120 rg 350.0 585.8 Td (9 fotos reales locales optimizadas \(~75 KB\) +) Tj ET
+BT /F1 8.9 Tf 0.120 0.120 0.120 rg 350.0 573.8 Td (validacion Precio > Costo.) Tj ET
+0.50 w 0.990 0.980 0.960 rg 0.820 0.780 0.700 RG 50.0 532.8 135.0 32.0 re B
+BT /F2 8.9 Tf 0.120 0.120 0.120 rg 55.0 553.8 Td (Postulaciones y Dashboard) Tj ET
+0.50 w 0.990 0.980 0.960 rg 0.820 0.780 0.700 RG 185.0 532.8 160.0 32.0 re B
+BT /F1 8.9 Tf 0.120 0.120 0.120 rg 190.0 553.8 Td (dashboard.html y js/dashboard.js) Tj ET
+0.50 w 0.990 0.980 0.960 rg 0.820 0.780 0.700 RG 345.0 532.8 217.0 32.0 re B
+BT /F1 8.9 Tf 0.120 0.120 0.120 rg 350.0 553.8 Td (Controla las 8 vistas SPA, modal de candidatos,) Tj ET
+BT /F1 8.9 Tf 0.120 0.120 0.120 rg 350.0 541.8 Td (grafica 7 dias y panel Azure.) Tj ET
+0.50 w 0.990 0.980 0.960 rg 0.820 0.780 0.700 RG 50.0 488.8 135.0 44.0 re B
+BT /F2 8.9 Tf 0.120 0.120 0.120 rg 55.0 521.8 Td (Patrones Cliente y) Tj ET
+BT /F2 8.9 Tf 0.120 0.120 0.120 rg 55.0 509.8 Td (Anti-XSS) Tj ET
+0.50 w 0.990 0.980 0.960 rg 0.820 0.780 0.700 RG 185.0 488.8 160.0 44.0 re B
+BT /F1 8.9 Tf 0.120 0.120 0.120 rg 190.0 521.8 Td (js/app.js) Tj ET
+0.50 w 0.990 0.980 0.960 rg 0.820 0.780 0.700 RG 345.0 488.8 217.0 44.0 re B
+BT /F1 8.9 Tf 0.120 0.120 0.120 rg 350.0 521.8 Td (Patron Module/Singleton \(ImperioApp\),) Tj ET
+BT /F1 8.9 Tf 0.120 0.120 0.120 rg 350.0 509.8 Td (Strategy/Circuit Breaker y filtro) Tj ET
+BT /F1 8.9 Tf 0.120 0.120 0.120 rg 350.0 497.8 Td (sanitizarHTML.) Tj ET
+0.50 w 0.990 0.980 0.960 rg 0.820 0.780 0.700 RG 50.0 456.8 135.0 32.0 re B
+BT /F2 8.9 Tf 0.120 0.120 0.120 rg 55.0 477.8 Td (Servidor, API REST y) Tj ET
+BT /F2 8.9 Tf 0.120 0.120 0.120 rg 55.0 465.8 Td (OWASP) Tj ET
+0.50 w 0.990 0.980 0.960 rg 0.820 0.780 0.700 RG 185.0 456.8 160.0 32.0 re B
+BT /F1 8.9 Tf 0.120 0.120 0.120 rg 190.0 477.8 Td (server.js e index.js) Tj ET
+0.50 w 0.990 0.980 0.960 rg 0.820 0.780 0.700 RG 345.0 456.8 217.0 32.0 re B
+BT /F1 8.9 Tf 0.120 0.120 0.120 rg 350.0 477.8 Td (Servidor Node 24 con Repository Pattern, CSP,) Tj ET
+BT /F1 8.9 Tf 0.120 0.120 0.120 rg 350.0 465.8 Td (Rate Limit \(180/min\) y /api/health.) Tj ET
+0.50 w 0.990 0.980 0.960 rg 0.820 0.780 0.700 RG 50.0 424.8 135.0 32.0 re B
+BT /F2 8.9 Tf 0.120 0.120 0.120 rg 55.0 445.8 Td (Persistencia) Tj ET
+BT /F2 8.9 Tf 0.120 0.120 0.120 rg 55.0 433.8 Td (JSON/XML/CSV) Tj ET
+0.50 w 0.990 0.980 0.960 rg 0.820 0.780 0.700 RG 185.0 424.8 160.0 32.0 re B
+BT /F1 8.9 Tf 0.120 0.120 0.120 rg 190.0 445.8 Td (data/partidas.json, catalogo.xml,) Tj ET
+BT /F1 8.9 Tf 0.120 0.120 0.120 rg 190.0 433.8 Td (historial_ventas.csv) Tj ET
+0.50 w 0.990 0.980 0.960 rg 0.820 0.780 0.700 RG 345.0 424.8 217.0 32.0 re B
+BT /F1 8.9 Tf 0.120 0.120 0.120 rg 350.0 445.8 Td (Guarda partidas, catalogo XML y ventas CSV) Tj ET
+BT /F1 8.9 Tf 0.120 0.120 0.120 rg 350.0 433.8 Td (protegidas contra CSV Injection.) Tj ET
+0.50 w 0.990 0.980 0.960 rg 0.820 0.780 0.700 RG 50.0 380.8 135.0 44.0 re B
+BT /F2 8.9 Tf 0.120 0.120 0.120 rg 55.0 413.8 Td (Microsoft Azure y CI/CD) Tj ET
+0.50 w 0.990 0.980 0.960 rg 0.820 0.780 0.700 RG 185.0 380.8 160.0 44.0 re B
+BT /F1 8.9 Tf 0.120 0.120 0.120 rg 190.0 413.8 Td (azure-deploy.json, web.config,) Tj ET
+BT /F1 8.9 Tf 0.120 0.120 0.120 rg 190.0 401.8 Td (Dockerfile, .github/workflows/) Tj ET
+0.50 w 0.990 0.980 0.960 rg 0.820 0.780 0.700 RG 345.0 380.8 217.0 44.0 re B
+BT /F1 8.9 Tf 0.120 0.120 0.120 rg 350.0 413.8 Td (Plantilla ARM de Azure \(Plan F1 Free,) Tj ET
+BT /F1 8.9 Tf 0.120 0.120 0.120 rg 350.0 401.8 Td (HTTPS/TLS 1.2\) y despliegue automatico en) Tj ET
+BT /F1 8.9 Tf 0.120 0.120 0.120 rg 350.0 389.8 Td (GitHub Actions.) Tj ET
+0.918 0.953 0.925 rg 50.0 356.8 512.0 20.0 re f
+0.118 0.302 0.169 rg 50.0 356.8 4.0 20.0 re f
+BT /F2 11.5 Tf 0.118 0.302 0.169 rg 60.0 362.8 Td (4. PREGUNTAS DIFICILES QUE PUEDE HACER LA MAESTRA Y COMO CONTESTAR) Tj ET
+0.60 w 1.000 0.985 0.955 rg 0.850 0.800 0.700 RG 50.0 268.6 512.0 78.2 re B
+BT /F2 9.6 Tf 0.118 0.302 0.169 rg 58.0 332.8 Td (P: \277En que momento decide el empresario abandonar o expandirse? \277Cual es el indicador?) Tj ET
+BT /F1 9.4 Tf 0.150 0.150 0.150 rg 58.0 319.8 Td (R: Usamos un semaforo basado en el juego CASHFLOW: mide Liquidez, Flujo de Efectivo Diario y Dias de) Tj ET
+BT /F1 9.4 Tf 0.150 0.150 0.150 rg 58.0 307.0 Td (Reserva \(Dinero / Gastos Fijos\). En ROJO \(< $1,800 o < 3 dias de reserva\) debe reestructurar o abandonar; en) Tj ET
+BT /F1 9.4 Tf 0.150 0.150 0.150 rg 58.0 294.2 Td (AMARILLO consolidar en la Carrera de la Rata; y en VERDE \(>= $9,000, Cashflow >= +$1,200/dia y >= 8 dias de) Tj ET
+BT /F1 9.4 Tf 0.150 0.150 0.150 rg 58.0 281.4 Td (reserva\) es momento seguro de abrir otra sucursal.) Tj ET
+0.60 w 1.000 0.985 0.955 rg 0.850 0.800 0.700 RG 50.0 183.4 512.0 78.2 re B
+BT /F2 9.6 Tf 0.118 0.302 0.169 rg 58.0 247.6 Td (P: \277Por que usaron Phaser 3 y que anima exactamente?) Tj ET
+BT /F1 9.4 Tf 0.150 0.150 0.150 rg 58.0 234.6 Td (R: Integramos Phaser 3 \(js/eventos-phaser-cashflow.js\) con carga asincrona y CanvasTexture fija de 220px) Tj ET
+BT /F1 9.4 Tf 0.150 0.150 0.150 rg 58.0 221.8 Td (para no frenar la pagina. Anima el puesto en triciclo, el local formal, el vapor, los clientes y los 7 factores) Tj ET
+BT /F1 9.4 Tf 0.150 0.150 0.150 rg 58.0 209.0 Td (buenos y malos \(patrulla con torreta, lluvia de inundacion, gripe aviar, huelga de leche, Dia de la Candelaria y) Tj ET
+BT /F1 9.4 Tf 0.150 0.150 0.150 rg 58.0 196.2 Td (cumpleanos\).) Tj ET
+0.60 w 1.000 0.985 0.955 rg 0.850 0.800 0.700 RG 50.0 111.0 512.0 65.4 re B
+BT /F2 9.6 Tf 0.118 0.302 0.169 rg 58.0 162.4 Td (P: \277Donde puedo ver a quien contrate como ayudante?) Tj ET
+BT /F1 9.4 Tf 0.150 0.150 0.150 rg 58.0 149.4 Td (R: Al pulsar Contratar ayudante se abre la Bolsa de Trabajo \(CDMX\) con 7 candidatos con nombre, colonia y) Tj ET
+BT /F1 9.4 Tf 0.150 0.150 0.150 rg 58.0 136.6 Td (experiencia, mas un formulario para contratar a alguien nuevo. En la pestana Sucursales aparece la plantilla) Tj ET
+BT /F1 9.4 Tf 0.150 0.150 0.150 rg 58.0 123.8 Td (contratada con nombre, puesto y sueldo \($350/dia\) en cada sucursal.) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 3884 >>
+stream
+0.118 0.302 0.169 rg 0.0 766.0 612.0 26.0 re f
+BT /F2 9.5 Tf 0.957 0.769 0.188 rg 50.0 775.0 Td (IMPERIO DEL TAMAL \227 MANUAL EXPLICATIVO Y GUIA DE ESTUDIO \(EQUIPO 09\)) Tj ET
+0.60 w 1.000 0.985 0.955 rg 0.850 0.800 0.700 RG 50.0 693.4 512.0 52.6 re B
+BT /F2 9.6 Tf 0.118 0.302 0.169 rg 58.0 732.0 Td (P: \277Que pasa si quiero abrir un puesto en una colonia que no sale en el mapa?) Tj ET
+BT /F1 9.4 Tf 0.150 0.150 0.150 rg 58.0 719.0 Td (R: Tanto en Ubicacion como en Crear Sucursal incluimos las 16 Alcaldias \(+284 colonias\) y un buscador libre. Si) Tj ET
+BT /F1 9.4 Tf 0.150 0.150 0.150 rg 58.0 706.2 Td (escribe cualquier colonia, el motor la crea al instante, calcula sus estrellas y coloca un pin naranja en el mapa.) Tj ET
+0.60 w 1.000 0.985 0.955 rg 0.850 0.800 0.700 RG 50.0 608.2 512.0 78.2 re B
+BT /F2 9.6 Tf 0.118 0.302 0.169 rg 58.0 672.4 Td (P: \277Que patrones de diseno y seguridad OWASP implementaron?) Tj ET
+BT /F1 9.4 Tf 0.150 0.150 0.150 rg 58.0 659.4 Td (R: Aplicamos 4 patrones: Arquitectura en Capas, Repository \(PartidaRepository\), Strategy/Circuit Breaker y) Tj ET
+BT /F1 9.4 Tf 0.150 0.150 0.150 rg 58.0 646.6 Td (Module/Singleton \(ImperioApp\). En seguridad OWASP: cabeceras CSP, X-Frame-Options, nosniff, Rate) Tj ET
+BT /F1 9.4 Tf 0.150 0.150 0.150 rg 58.0 633.8 Td (Limiting de 180 req/min \(HTTP 429\), sanitizacion Anti-XSS, anti CSV-Injection, anti Path Traversal \(HTTP) Tj ET
+BT /F1 9.4 Tf 0.150 0.150 0.150 rg 58.0 621.0 Td (403\) y HTTPS/TLS 1.2 en Azure.) Tj ET
+0.60 w 1.000 0.985 0.955 rg 0.850 0.800 0.700 RG 50.0 535.8 512.0 65.4 re B
+BT /F2 9.6 Tf 0.118 0.302 0.169 rg 58.0 587.2 Td (P: \277Por que Microsoft Azure y como se actualiza automaticamente?) Tj ET
+BT /F1 9.4 Tf 0.150 0.150 0.150 rg 58.0 574.2 Td (R: Lo elegimos desde el Parcial 1 usando Azure App Service \(Plan F1 Free de Azure for Students con Node 24) Tj ET
+BT /F1 9.4 Tf 0.150 0.150 0.150 rg 58.0 561.4 Td (LTS, costo $0\). Se actualiza con CI/CD en GitHub Actions: cada git push valida sintaxis, la plantilla ARM) Tj ET
+BT /F1 9.4 Tf 0.150 0.150 0.150 rg 58.0 548.6 Td (azure-deploy.json y el filtro Anti-XSS antes de publicar en Azure.) Tj ET
+0.918 0.953 0.925 rg 50.0 508.8 512.0 20.0 re f
+0.118 0.302 0.169 rg 50.0 508.8 4.0 20.0 re f
+BT /F2 11.5 Tf 0.118 0.302 0.169 rg 60.0 514.8 Td (5. CHECKLIST DE 2 MINUTOS ANTES DE PASAR A EXPONER) Tj ET
+BT /F2 9.6 Tf 0.100 0.100 0.100 rg 60.0 492.8 Td (\225 Paso 1 \(Madelein\):) Tj ET
+BT /F1 9.6 Tf 0.150 0.150 0.150 rg 156.5 492.8 Td (Abrir https://imperio-del-tamal-cdmx.azurewebsites.net 2 minutos antes \(para) Tj ET
+BT /F1 9.6 Tf 0.150 0.150 0.150 rg 60.0 479.2 Td (despertar el plan F1 Free\). Mostrar Inicio -> Ubicacion \(buscar colonia en las 16 Alcaldias\) -> Menu \(mostrar) Tj ET
+BT /F1 9.6 Tf 0.150 0.150 0.150 rg 60.0 465.6 Td (las 9 fotos reales\).) Tj ET
+BT /F2 9.6 Tf 0.100 0.100 0.100 rg 60.0 448.0 Td (\225 Paso 2 \(Angel\):) Tj ET
+BT /F1 9.6 Tf 0.150 0.150 0.150 rg 144.1 448.0 Td (Mostrar validacion de precios -> entrar al Dashboard -> disparar Candelaria, Gripe Aviar,) Tj ET
+BT /F1 9.6 Tf 0.150 0.150 0.150 rg 60.0 434.4 Td (Patrulla e Inundacion en el recuadro de Phaser 3 -> mostrar prueba Anti-XSS.) Tj ET
+BT /F2 9.6 Tf 0.100 0.100 0.100 rg 60.0 416.8 Td (\225 Paso 3 \(Diego\):) Tj ET
+BT /F1 9.6 Tf 0.150 0.150 0.150 rg 144.1 416.8 Td (Explicar Semaforo CASHFLOW -> abrir Bolsa de Trabajo y contratar un postulante ->) Tj ET
+BT /F1 9.6 Tf 0.150 0.150 0.150 rg 60.0 403.2 Td (ense\361ar plantilla en Sucursales -> ejecutar Azure Health Check \(/api/health\).) Tj ET
+BT /F2 9.6 Tf 0.100 0.100 0.100 rg 60.0 385.6 Td (\225 Paso 4 \(Mitzi\):) Tj ET
+BT /F1 9.6 Tf 0.150 0.150 0.150 rg 143.0 385.6 Td (Mostrar Ventas -> Reportes Comparativos \(descargar CSV o XML\) -> ense\361ar) Tj ET
+BT /F1 9.6 Tf 0.150 0.150 0.150 rg 60.0 372.0 Td (azure-deploy.json y GitHub Actions con palomitas verdes.) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000128 00000 n 
+0000000225 00000 n 
+0000000327 00000 n 
+0000007618 00000 n 
+0000007754 00000 n 
+0000016780 00000 n 
+0000016916 00000 n 
+0000020852 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R >>
+startxref
+20989
+%%EOF

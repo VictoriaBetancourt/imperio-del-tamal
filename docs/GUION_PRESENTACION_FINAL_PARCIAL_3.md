@@ -1,118 +1,129 @@
-# 🎬 Guion de Presentación Final — Parcial 3 (Tema 5: Cómputo en la Nube con Microsoft Azure)
+# 🎬 Guion Oficial de Presentación Final — Parcial 3 (Equipo 09)
 
 **Proyecto:** Imperio del Tamal — Simulador de negocio multisucursal en CDMX  
 **Asignatura:** Programación Web (`AEB-1055`) • Profesora: Alejandra González Sánchez  
-**Equipo 09:** María Victoria Montes Betancourt, Madelein Laura Zamora Navarro, Ángel Androth Tejeda Juárez, Diego Fernández Martínez, Mitzi Cecilia García Esquivel.
+**Despliegue en Producción:** Microsoft Azure App Service (`https://imperio-del-tamal-cdmx.azurewebsites.net`)  
+
+> **📌 Nota Importante para el Equipo:** Este guion está diseñado específicamente para que **Madelein, Ángel Androth, Diego y Mitzi** realicen la exposición completa **sin necesidad de la líder (María Victoria)**, cubriendo de forma natural y fluida el 100% de la aplicación, los archivos, Microsoft Azure, Phaser 3, CASHFLOW, las 16 alcaldías, las postulaciones y las fotos reales.
 
 ---
 
-## 📋 Estructura de la Presentación Final por Rol (Enfoque Microsoft Azure)
+## 📋 Reparto Exacto de la Exposición (4 Integrantes — Duración: ~7 a 8 minutos)
 
-| Orden | Integrante | Rol en el Equipo | Qué muestra en pantalla durante la presentación final |
+| Orden | Integrante | Rol | Qué muestra en pantalla y qué explica |
 | :---: | :--- | :--- | :--- |
-| **1** | **Montes Betancourt María Victoria** | Líder de Proyecto, Integración CI/CD y Fullstack | Muestra el simulador desplegado en la nube, el pipeline `.github/workflows/deploy-cloud.yml` hacia **Microsoft Azure** y la integración de los 5 temas del semestre. |
-| **2** | **Zamora Navarro Madelein Laura** | Diseñadora UI/UX y Experiencia Cloud | Muestra el recorrido visual (`index.html` → `ubicacion.html` → `menu.html` → `dashboard.html`) y abre la pestaña **"☁️ Nube y Seguridad (Microsoft Azure)"** en el Dashboard. |
-| **3** | **Tejeda Juárez Ángel Androth** | Desarrollador Frontend y Seguridad en Cliente | Explica los patrones **Module/Singleton** y **Strategy con Circuit Breaker** en `js/app.js` y demuestra en vivo el botón **"Sanitizar"** de la **Prueba Interactiva Anti-XSS**. |
-| **4** | **Fernández Martínez Diego** | Desarrollador Backend, Patrones y Seguridad API | Explica los patrones **Layered Architecture** y **Repository**, las cabeceras OWASP (`CSP`, `Rate Limiting 180 req/min`) en `server.js` y ejecuta **"🛡️ Ejecutar Azure Health Check (/api/health)"**. |
-| **5** | **García Esquivel Mitzi Cecilia** | Administradora de Persistencia e Infraestructura Azure | Muestra los manifiestos de **Microsoft Azure** (`azure-deploy.json` ARM Template, `web.config`, `Dockerfile`), la protección contra **CSV Formula Injection** y la exportación en `JSON`, `XML` y `CSV`. |
+| **1** | **Zamora Navarro Madelein Laura** | Diseñadora UI/UX y Experiencia Visual | **Bienvenida del equipo**, pantalla de inicio (`index.html`), identidad visual mexicana, **Pantalla 2 (`ubicacion.html`)** con el mapa de CDMX, las **16 Alcaldías (+284 colonias)** y el buscador libre, y **Pantalla 3 (`menu.html`)** con las **9 fotografías reales** de tamales y bebidas. |
+| **2** | **Tejeda Juárez Ángel Androth** | Desarrollador Frontend y Animaciones Phaser 3 | Validaciones en el cliente (`menu.html`), patrones de diseño Frontend (**Module/Singleton** y **Strategy**), **escena animada con el framework Phaser 3** (`dashboard.html`) disparando en vivo los **7 factores buenos y malos** (Candelaria, Cumpleaños, Gripe Aviar, Huelga de Leche, Patrulla, Inundación) y la **prueba interactiva Anti-XSS**. |
+| **3** | **Fernández Martínez Diego** | Desarrollador Backend, CASHFLOW y Seguridad API | Motor financiero en `server.js` (Node 24 LTS), **Indicador Estratégico CASHFLOW** (Semáforo Verde/Amarillo/Rojo: cuándo abandonar vs. expandirse), **Bolsa de Trabajo y Postulaciones** (contratar candidatos con nombre y puesto), **Crear Sucursal** en cualquier colonia, seguridad OWASP (**CSP, Rate Limiting 180 req/min**) y botón **Azure Health Check (`/api/health`)**. |
+| **4** | **García Esquivel Mitzi Cecilia** | Administradora de Persistencia y Microsoft Azure | **Despliegue en Microsoft Azure App Service** (Plan Gratuito F1 Free, `azure-deploy.json`, `web.config`, `index.js`, `Dockerfile` y CI/CD en GitHub Actions), persistencia en `JSON`, `XML` y `CSV` con protección anti **CSV Injection**, vista de **Ventas**, **Reportes Comparativos entre Zonas** con descarga y **cierre final**. |
 
 ---
 
-## 🎙️ Diálogos Listos para la Presentación Final (Parcial 3)
+## 🎙️ Diálogos Paso a Paso (Listos para Leer o Practicar)
 
 ---
 
-### 👤 PARTE 1: María Victoria Montes Betancourt
-*(Rol: Líder de Proyecto, Integración CI/CD y Desarrolladora Fullstack)*
+### 👤 PARTE 1: Madelein Laura Zamora Navarro (Aprox. 2 minutos)
+*(Rol: Diseñadora UI/UX — Da la bienvenida y muestra Pantallas 1, 2 y 3)*
 
-**🖥️ Qué mostrar en pantalla:**  
-Abre el simulador en el navegador en `index.html` y muestra en VS Code el archivo `.github/workflows/deploy-cloud.yml`.
+**🖥️ Qué hacer en pantalla mientras hablas:**
+1. Empieza en el link de **Microsoft Azure** en `index.html` (Inicio).
+2. Da clic en **"🚀 Crear nueva partida"** para pasar a `ubicacion.html`.
+3. En el mapa de la CDMX, haz clic en un pin (ej. *Polanco / Reforma*), luego abre el desplegable de **Alcaldías** para que la maestra vea las **16 Alcaldías**, y escribe una colonia en el buscador (ej. *"Roma Norte"* o *"Lindavista"*) para que vea cómo se mueve el pin naranja `★` y cambian las estrellas.
+4. Escribe un nombre de negocio y da clic en **"Continuar ⟶"** para abrir `menu.html` y enseñar las **9 fotos reales** de tamales y bebidas.
 
-**🗣️ Diálogo de María Victoria:**
-> *"¡Hola profesora Alejandra y compañeros! Somos el **Equipo 09** y hoy presentamos la **Entrega Final del Tercer Parcial (Tema 5: Cómputo en la nube y servicios)** de nuestro proyecto **Imperio del Tamal: Simulador de negocio multisucursal en la CDMX**.*
+**🗣️ Diálogo de Madelein:**
+> *"¡Buenos días profesora Alejandra y compañeros! Nosotros somos el **Equipo 09** y hoy le presentamos la entrega final de **Imperio del Tamal**, un simulador web de negocio multisucursal en la Ciudad de México, ya desplegado y funcionando en vivo en **Microsoft Azure App Service**.*
 >
-> *Como **Líder de Proyecto**, coordiné la integración final de todas las etapas que construimos en el semestre: desde las reglas del negocio y la interfaz web con identidad mexicana, hasta la programación del cliente, el servidor con persistencia y hoy su **despliegue en la nube con Microsoft Azure, patrones de diseño y seguridad web**.*
+> *Soy **Madelein Zamora**, encargada del **Diseño UI/UX**. Desde el inicio nuestro objetivo fue que la aplicación se sintiera como un verdadero simulador gastronómico y no como un formulario tradicional. Por eso en `css/styles.css` aplicamos una identidad visual mexicana: **Verde hoja de tamal (`#1E4D2B`)**, **Amarillo maíz (`#F4C430`)**, **Naranja terracota (`#E25822`)** y fondo crema (`#FFF9F0`), con tipografías **Montserrat** y **Roboto**.*
 >
-> *Tal como lo proyectamos desde nuestro reporte del Parcial 1, configuramos nuestra arquitectura para **Microsoft Azure App Service** bajo el plan académico gratuito **F1 Free (Azure for Students)**. Además, automatizamos la entrega mediante un pipeline de **CI/CD con GitHub Actions** (`.github/workflows/deploy-cloud.yml`), el cual en cada `git push` valida la plantilla ARM de Azure, audita la sintaxis de Node.js, ejecuta pruebas del filtro de seguridad Anti-XSS y publica la aplicación para que cualquier persona pueda jugarla desde internet.*
+> *Aquí en la **Pantalla 1 (`index.html`)** recibimos al emprendedor con la ilustración del puesto con vapor animado y dos opciones: crear una nueva partida o cargar una guardada desde el servidor.*
 >
-> *A continuación, mi compañera **Madelein** mostrará la experiencia de usuario y el nuevo panel de monitoreo de Microsoft Azure."*
+> *Al entrar a la **Pantalla 2 (`ubicacion.html`)**, implementamos un **mapa interactivo de la CDMX** junto con el catálogo completo de las **16 Alcaldías y más de 280 colonias reales** (`js/colonias-cdmx.js`). Además, agregamos un **buscador libre con autocompletado**: si usted o cualquier jugador escribe cualquier colonia de la ciudad, el sistema la ubica con un pin dinámico en el mapa y actualiza sus estrellas de **Demanda, Renta, Competencia y Flujo de clientes**, así como su renta diaria.*
+>
+> *Al avanzar a la **Pantalla 3 (`menu.html`)**, integramos **fotografías reales optimizadas** en `assets/menu/` para todos nuestros tamales —Verde, Mole, Oaxaqueño, Rajas, Rojo y Chocolate— y bebidas —Champurrado, Atole de Vainilla y Café de Olla—, almacenadas localmente para cargar rápido en Azure y respetar nuestra seguridad CSP.*
+>
+> *Ahora mi compañero **Ángel Androth** explicará las validaciones del cliente, las animaciones con el framework **Phaser 3** y los factores del negocio."*
 
 ---
 
-### 👤 PARTE 2: Madelein Laura Zamora Navarro
-*(Rol: Diseñadora UI/UX y Experiencia Visual)*
+### 👤 PARTE 2: Ángel Androth Tejeda Juárez (Aprox. 2 minutos)
+*(Rol: Desarrollador Frontend — Muestra Menú, Animaciones Phaser 3, Factores y Anti-XSS)*
 
-**🖥️ Qué mostrar en pantalla:**  
-Muestra rápidamente el flujo visual: `index.html` → `ubicacion.html` (seleccionando una colonia en el mapa de la CDMX) → `menu.html` → `dashboard.html` y haz clic en la pestaña **"☁️ Nube y Seguridad"** de la barra lateral izquierda.
-
-**🗣️ Diálogo de Madelein Laura:**
-> *"¡Gracias Victoria! Hola profesora, soy **Madelein Zamora**, encargada del **Diseño UI/UX**.*
->
-> *Para esta entrega final cuidamos que toda la interfaz mantuviera los estándares de usabilidad, accesibilidad y diseño responsivo desde cualquier dispositivo conectado a la nube, conservando nuestra identidad inspirada en la gastronomía de la CDMX con los colores **Verde hoja de tamal (`#1E4D2B`)**, **Amarillo maíz (`#F4C430`)** y **Naranja terracota (`#E25822`)**.*
->
-> *Además de las pantallas del mapa interactivo de la CDMX, configuración del menú, administración de sucursales y reportes, para este **Tema 5** diseñamos dentro del tablero principal la vista **'☁️ Microsoft Azure Cloud, Patrones de Diseño y Seguridad'**. Desde aquí cualquier usuario o evaluador puede consultar visualmente el estado de salud de nuestra instancia en **Microsoft Azure App Service**, los cuatro patrones de diseño implementados y los controles de seguridad OWASP.*
->
-> *Le cedo la palabra a mi compañero **Ángel Androth** para explicar los patrones de diseño en el cliente y la demostración en vivo contra ataques XSS."*
-
----
-
-### 👤 PARTE 3: Ángel Androth Tejeda Juárez
-*(Rol: Desarrollador Frontend y Seguridad del Lado del Cliente)*
-
-**🖥️ Qué mostrar en pantalla:**  
-Dentro de `dashboard.html`, en la pestaña **"☁️ Nube y Seguridad"**, señala las tarjetas de **Patrones de Diseño** y haz clic en el botón **"Sanitizar"** dentro del recuadro **"🧪 Prueba Interactiva de Sanitización Anti-XSS"** para que se vea cómo limpia el `<script>alert('hack')</script>`.
+**🖥️ Qué hacer en pantalla mientras hablas:**
+1. En `menu.html`, mueve el precio de un tamal con `+` / `-` para que se vea cómo se actualiza en vivo la **Ganancia estimada/día** y da clic en **"🚀 Iniciar negocio"** para entrar al Dashboard (`dashboard.html`). *(O abre directamente una partida guardada en `dashboard.html` para que ya haya 2 sucursales y se vea también el Local Formal en Phaser)*.
+2. Señala el recuadro de **🎮 Simulación Animada (Framework Phaser 3)** donde se ven el puesto, el vapor, los clientes y el local formal.
+3. Haz clic en **2 factores buenos y 2 malos** de los botones de abajo para que la maestra vea las animaciones en vivo:
+   - Clic en **🕯️ Día Candelaria (+200 tamales)** → muestra confeti y monedas `+$5,400`.
+   - Clic en **🦠 Gripe Aviar (Pollo)** → muestra alerta sanitaria y cómo afecta el costo/venta.
+   - Clic en **🚓 Patrulla (Sin Permiso)** → muestra la patrulla entrando animada con su torreta roja y azul.
+   - Clic en **🌊 Inundación del Local** → muestra el cielo nublado, la lluvia y el agua subiendo.
+4. *(Opcional rápido)* Entra a **"☁️ Nube y Seguridad"** en el menú izquierdo y haz clic en **"Sanitizar"** en la prueba Anti-XSS.
 
 **🗣️ Diálogo de Ángel Androth:**
 > *"¡Gracias Madelein! Qué tal profesora, soy **Ángel Androth Tejeda**, **Desarrollador Frontend**.*
 >
-> *En la capa del cliente implementamos dos patrones de diseño clave para aplicaciones desplegadas en la nube:*
-> 1. *El **Patrón Module y Singleton (`ImperioApp` en `js/app.js`)**, que encapsula el estado del negocio en una clausura segura y evita exponer variables globales en el navegador.*
-> 2. *Y el **Patrón Strategy con Circuit Breaker**, que calcula la elasticidad de la demanda según cada colonia de la CDMX y garantiza alta disponibilidad si la instancia gratuita F1 de Azure entra en reposo.*
+> *Aquí en `menu.html` aplicamos la lógica del cliente (`js/menu.js`) que valida que ningún precio sea igual o menor a su costo de producción y que al menos un producto esté activo, recalculando al instante la inversión inicial de `$4,500` y la ganancia diaria estimada antes de inaugurar el puesto.*
 >
-> *En cuanto a la **seguridad en el cliente y las animaciones con Phaser 3**, integramos el framework **Phaser 3 (`js/eventos-phaser-cashflow.js`)** en el Dashboard para animar en vivo nuestro puesto de tamales, el local formal, los clientes caminando y los **factores externos buenos y malos** que afectan al empresario: desde un pedido corporativo de **200 tamales por el Día de la Candelaria** o un **encargo de cumpleaños**, hasta crisis como un brote de **Gripe Aviar** que afecta los tamales de pollo, un alza por **Huelga en la Leche** que encarece los atoles, un operativo de **Patrulla por permiso vencido** en el triciclo o una **Inundación en el primer local formal**.*
-
-*Además, programamos sanitización preventiva contra ataques de **Cross-Site Scripting (DOM-XSS)** en todas las entradas del usuario.*
+> *Ya dentro del **Dashboard Principal (`dashboard.html`)**, atendimos su observación integrando el **framework Phaser 3** (`js/eventos-phaser-cashflow.js`). Lo configuramos con carga asíncrona para que la página abra en cero milisegundos sin bloquearse y renderizando sobre una **CanvasTexture nativa de Phaser** dentro de un lienzo de altura fija de 220 píxeles.*
 >
-> *Ahora mi compañero **Diego** explicará los patrones y controles de seguridad del servidor en Azure."*
+> *En esta escena animada se ven el puesto en triciclo con su vaporera, el primer local formal cuando el negocio crece y el flujo de clientes. Y aquí debajo integramos **7 factores reales buenos y malos** que afectan al empresario:*
+> - *Factores positivos como el **Día de la Candelaria** donde una empresa nos encarga **200 tamales** de golpe, un **pedido de cumpleaños** o una **reseña viral**.*
+> - *Y factores negativos como un brote de **Gripe Aviar** que afecta los tamales de pollo, la **Huelga en la Leche** que encarece los atoles, el operativo de la **Patrulla** por permiso vencido en el triciclo —donde vemos entrar la patrulla con torreta animada— y una **Inundación en el local formal** con lluvia y agua subiendo.*
+>
+> *En arquitectura cliente aplicamos los patrones **Module/Singleton (`ImperioApp`)** y **Strategy con Circuit Breaker**, además de **sanitización preventiva Anti-XSS** para limpiar etiquetas `<script>` en cualquier campo de texto.*
+>
+> *Ahora mi compañero **Diego** explicará el indicador financiero **CASHFLOW**, las **postulaciones de empleados**, las sucursales y la seguridad del servidor."*
 
 ---
 
-### 👤 PARTE 4: Diego Fernández Martínez
-*(Rol: Desarrollador Backend, Patrones de Diseño y Seguridad API)*
+### 👤 PARTE 3: Diego Fernández Martínez (Aprox. 2 minutos)
+*(Rol: Desarrollador Backend — Muestra CASHFLOW, Bolsa de Trabajo, Sucursales y Seguridad OWASP)*
 
-**🖥️ Qué mostrar en pantalla:**  
-En la misma vista **"☁️ Nube y Seguridad"** de `dashboard.html`, señala la tabla de **Estándares y Controles de Seguridad Implementados** y haz clic en el botón amarillo **"🛡️ Ejecutar Azure Health Check (/api/health)"** para mostrar la telemetría JSON en el recuadro inferior.
+**🖥️ Qué hacer en pantalla mientras hablas:**
+1. En el Dashboard (`dashboard.html`), señala la tarjeta derecha **"🧭 Indicador Estratégico CASHFLOW"** y explica los 3 colores del semáforo (Rojo, Amarillo, Verde).
+2. Haz clic en **"👨‍🍳 Contratar ayudante ($600)"** para abrir el modal de **Bolsa de Trabajo y Postulaciones (CDMX)**: muestra los 7 candidatos con su nombre, colonia y experiencia, contrata uno (ej. *Doña Lupita* o *Carlos "El Rápido"*) y señala el formulario inferior para contratar a alguien con nombre personalizado.
+3. Entra en el menú izquierdo a **"🏪 Sucursales"** para mostrar que ya aparecen los **nombres y sueldos de cada empleado** en la tarjeta de la sucursal, y luego a **"➕ Crear sucursal"** mostrando las 16 Alcaldías y colonias.
+4. Finalmente entra a **"☁️ Nube y Seguridad"** y haz clic en **"🛡️ Ejecutar Azure Health Check (`/api/health`)"** para mostrar la respuesta JSON en vivo del servidor.
 
 **🗣️ Diálogo de Diego:**
 > *"¡Gracias Ángel! Hola profesora, soy **Diego Fernández**, **Desarrollador Backend**.*
 >
-> *Para el **Tema 5**, blindamos el servidor (`server.js`) aplicando estándares **OWASP Top 10** y patrones de arquitectura en la nube:*
-> - *Aplicamos el **Patrón Arquitectura en Capas** y el **Patrón Repository (`PartidaRepository`)**, desacoplando el motor financiero de la lectura y escritura de archivos.*
-> - *En seguridad HTTP, inyectamos cabeceras obligatorias en todas las respuestas: **Content-Security-Policy (CSP)**, **`X-Frame-Options: SAMEORIGIN`** contra Clickjacking y **`X-Content-Type-Options: nosniff`**.*
-> - *Además, implementamos un **Rate Limiter por dirección IP** de **180 peticiones por minuto** que devuelve el código estándar `HTTP 429 Too Many Requests` para prevenir ataques de denegación de servicio (DoS), junto con protección contra **Path Traversal** y límite de payload JSON de 512 KB.*
+> *Para responder a la pregunta de **en qué momento el empresario decide abandonar o seguir expandiéndose**, investigamos el juego **CASHFLOW** de Robert Kiyosaki y programamos este **Indicador Estratégico CASHFLOW** en el tablero.*
 >
-> *Al pulsar **'Ejecutar Azure Health Check'**, consultamos nuestro endpoint **`GET /api/health`**, que es la ruta estándar que **Microsoft Azure App Service** monitorea para comprobar que el servicio está `HEALTHY`, con certificado TLS 1.2 activo y las partidas sincronizadas.*
-
-*También programamos en el Dashboard el **Indicador Estratégico basado en el juego CASHFLOW de Robert Kiyosaki**: un semáforo financiero que calcula el Flujo de Efectivo Neto, los Gastos Fijos y los Días de Reserva de Supervivencia para indicarle objetivamente al empresario en qué momento debe **Abandonar o Declarar Quiebra** (cuando su liquidez cae debajo de `$1,800` o menos de 3 días de reserva), cuándo mantenerse en la **Carrera de la Rata** consolidando efectivo, y cuándo entrar a la **Vía Rápida (Fast Track)** para crecer y abrir una nueva sucursal (`Liquidez >= $9,000` y `+8 días de reserva`).*
+> *Nuestro indicador calcula cuatro métricas en tiempo real: el **Flujo de Efectivo Diario (Cashflow)**, los **Gastos Fijos Diarios (renta + sueldos)**, la **Reserva de Supervivencia** —es decir, cuántos días aguanta el negocio sin ventas— y el **Índice de Libertad Financiera**. Con base en esto opera un semáforo objetivo:*
+> - *En **🔴 ROJO** (`Liquidez menor a $1,800` o `menos de 3 días de reserva`): indica alerta de quiebra y recomienda reestructurar costos o **abandonar/reiniciar**.*
+> - *En **🟡 AMARILLO** (`Liquidez entre $1,800 y $8,999`): estamos en la **Carrera de la Rata**, donde conviene consolidar efectivo antes de asumir más rentas.*
+> - *Y en **🟢 VERDE** (`Liquidez mayor o igual a $9,000`, `Cashflow de al menos +$1,200/día` y `8+ días de reserva`): entramos a la **Vía Rápida (Fast Track)**, momento óptimo para pagar los `$4,500` de una nueva sucursal conservando colchón contra crisis.*
 >
-> *Para cerrar, mi compañera **Mitzi** explicará las plantillas de infraestructura de Microsoft Azure y la persistencia segura."*
+> *Además, para las contrataciones creamos la **Bolsa de Trabajo y Postulaciones (CDMX)**: al pulsar **Contratar ayudante** vemos a los candidatos postulados con su nombre, colonia, especialidad y sueldo de `$350/día`, e incluso podemos registrar un postulante nuevo al momento. Luego, en la pestaña **Sucursales**, podemos consultar la plantilla exacta de empleados contratados en cada sede.*
+>
+> *En el servidor (`server.js`, corriendo en **Node.js 24 LTS**), aplicamos los patrones **Arquitectura en Capas** y **Repository (`PartidaRepository`)**, junto con seguridad **OWASP**: cabeceras **CSP**, **X-Frame-Options**, **nosniff**, un **Rate Limiter de 180 peticiones por minuto por IP (`HTTP 429`)**, bloqueo de **Path Traversal (`HTTP 403`)** y el endpoint **`GET /api/health`** que acabamos de ejecutar en vivo.*
+>
+> *Para cerrar, mi compañera **Mitzi** explicará el despliegue en **Microsoft Azure**, la persistencia y los reportes comparativos."*
 
 ---
 
-### 👤 PARTE 5: Mitzi Cecilia García Esquivel
-*(Rol: Administradora de Persistencia e Infraestructura en Microsoft Azure)*
+### 👤 PARTE 4: Mitzi Cecilia García Esquivel (Aprox. 1.5 a 2 minutos)
+*(Rol: Administradora de Persistencia y Cloud — Muestra Reportes, Ventas y Microsoft Azure)*
 
-**🖥️ Qué mostrar en pantalla:**  
-Muestra en VS Code los archivos `azure-deploy.json`, `web.config` y `Dockerfile`, y luego en `dashboard.html` entra a **"📈 Reportes"** y descarga en vivo un reporte en **JSON**, **XML** o **CSV**.
+**🖥️ Qué hacer en pantalla mientras hablas:**
+1. En el menú izquierdo de `dashboard.html`, entra a **"🧾 Ventas"** y filtra por una sucursal para enseñar el historial detallado.
+2. Entra a **"📈 Reportes"** y muestra las dos tablas comparativas (**Sucursales Activas** desglosando Insumos + Sueldos + Renta, y **Comparativa de Zonas de la CDMX** con ROI y recomendación de expansión) y haz clic en **"📊 Descargar CSV"** o **"🗂️ Descargar XML"**.
+3. Muestra brevemente en VS Code o GitHub los archivos de infraestructura en la nube: `azure-deploy.json`, `web.config`, `Dockerfile` y la pestaña **GitHub Actions** con los checks verdes ✅ hacia **Microsoft Azure**.
 
 **🗣️ Diálogo de Mitzi Cecilia:**
 > *"¡Gracias Diego! Hola profesora, mi nombre es **Mitzi Cecilia García**, responsable de **Persistencia de Datos e Infraestructura en Microsoft Azure**.*
 >
-> *Para estructurar nuestro despliegue en **Microsoft Azure** aplicando Infraestructura como Código (IaC), creamos tres manifiestos oficiales en la raíz del proyecto:*
-> 1. *El archivo **`azure-deploy.json`**, que es una plantilla oficial de **Azure Resource Manager (ARM)**. Define nuestro Plan de App Service en la capa gratuita **F1 Free (Azure for Students)** con runtime Node.js 20 LTS, fuerza el tráfico cifrado con `httpsOnly: true` y `minTlsVersion: 1.2`, deshabilita FTPS inseguro y vincula el monitoreo automático a `/api/health`.*
-> 2. *El archivo **`web.config`** para **Azure App Service (IISNode)**, donde configuramos las reglas de enrutamiento hacia `server.js` y eliminamos la cabecera `X-Powered-By` para no exponer información interna del servidor.*
-> 3. *Y nuestro **`Dockerfile`** basado en `node:20-alpine` con usuario sin privilegios root (`USER node`) para despliegue en **Azure Container Apps**.*
+> *Para la persistencia de datos del Tema 4 y Tema 5 manejamos tres formatos estructurados sincronizados por nuestro repositorio en el servidor:*
+> - **`data/catalogo.xml`**: *estructura en XML los parámetros iniciales, los 5 niveles de crecimiento, las zonas y los productos.*
+> - **`data/partidas.json`**: *guarda las partidas activas, sucursales, empleados contratados, historial de 7 días y bitácora de factores.*
+> - **`data/historial_ventas.csv`**: *registra cada venta realizada y aplica protección contra **CSV Formula Injection**, neutralizando caracteres como `=`, `+`, `-` o `@` antes de exportar.*
 >
-> *Finalmente, en la capa de datos protegimos nuestros archivos **`data/partidas.json`**, **`data/catalogo.xml`** y **`data/historial_ventas.csv`** contra ataques de **CSV Formula Injection**, neutralizando caracteres como `=`, `+`, `-` o `@` antes de exportar los reportes comparativos entre zonas de la CDMX.*
+> *Aquí en la sección de **Reportes Comparativos** el servidor analiza los costos reales de cada sede (Insumos, Sueldos y Renta), proyecta el Retorno de Inversión en días y recomienda la mejor colonia para expandirnos, permitiendo descargar el reporte en **JSON, XML y CSV**.*
 >
-> *Con esto el **Equipo 09** concluye la entrega final de **Imperio del Tamal** desplegado en la nube. ¡Muchas gracias profesora por su guía durante el semestre!"*
+> *Por último, para cumplir con el **Tema 5 (Cómputo en la Nube)**, tal como propusimos desde el Parcial 1, desplegamos toda la aplicación en **Microsoft Azure App Service** utilizando la cuenta académica gratuita (**Azure for Students — Plan F1 Free** con runtime **Node.js 24 LTS**).*
+>
+> *Incluimos Infraestructura como Código con la plantilla ARM **`azure-deploy.json`** —donde forzamos tráfico cifrado **`httpsOnly: true`** y **`TLS 1.2`**—, **`web.config`** sin cabecera `X-Powered-By`, un **`Dockerfile`** seguro con usuario sin privilegios root (`USER node`) y **CI/CD automatizado con GitHub Actions** que audita el código y publica automáticamente cada cambio en Microsoft Azure.*
+>
+> *Con esto el **Equipo 09** concluye la presentación final de **Imperio del Tamal**. ¡Muchas gracias profesora por su atención y quedamos atentos a sus preguntas!"*

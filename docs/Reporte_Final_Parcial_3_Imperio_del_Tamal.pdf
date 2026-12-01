@@ -42,7 +42,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
 endobj
 7 0 obj
-<< /Length 6667 >>
+<< /Length 6677 >>
 stream
 0.80 w 0.150 0.150 0.150 RG 28.0 28.0 556.0 736.0 re S
 BT /F2 12.5 Tf 0.120 0.350 0.490 rg 56.0 715.0 Td (PARTE 1: TEMA 5. ARQUITECTURA DE C\323MPUTO EN LA NUBE EN MICROSOFT) Tj ET
@@ -64,12 +64,12 @@ BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 540.5 Td (Microsoft Azure App) Tj ET
 BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 528.0 Td (Service \(PaaS - Plan F1) Tj ET
 BT /F2 9.2 Tf 0.050 0.050 0.050 rg 62.0 515.5 Td (Free\)) Tj ET
 0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 191.0 480.0 115.0 72.5 re B
-BT /F1 9.2 Tf 0.050 0.050 0.050 rg 197.0 540.5 Td (azure-deploy.json y) Tj ET
-BT /F1 9.2 Tf 0.050 0.050 0.050 rg 197.0 528.0 Td (web.config) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 197.0 540.5 Td (azure-deploy.json,) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 197.0 528.0 Td (web.config e index.js) Tj ET
 0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 306.0 480.0 250.0 72.5 re B
 BT /F1 9.2 Tf 0.050 0.050 0.050 rg 312.0 540.5 Td (Plantilla oficial Azure Resource Manager \(ARM\) que) Tj ET
 BT /F1 9.2 Tf 0.050 0.050 0.050 rg 312.0 528.0 Td (aprovisiona el recurso Microsoft.Web/sites con) Tj ET
-BT /F1 9.2 Tf 0.050 0.050 0.050 rg 312.0 515.5 Td (runtime Node.js 20 LTS, certificado SSL) Tj ET
+BT /F1 9.2 Tf 0.050 0.050 0.050 rg 312.0 515.5 Td (runtime Node.js 24 LTS, certificado SSL) Tj ET
 BT /F1 9.2 Tf 0.050 0.050 0.050 rg 312.0 503.0 Td (administrado \(httpsOnly: true, TLS 1.2\) y) Tj ET
 BT /F1 9.2 Tf 0.050 0.050 0.050 rg 312.0 490.5 Td (ocultamiento de cabecera X-Powered-By.) Tj ET
 0.60 w 0.890 0.950 0.980 rg 0.550 0.750 0.880 RG 56.0 420.0 135.0 60.0 re B
@@ -119,7 +119,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
 endobj
 9 0 obj
-<< /Length 7240 >>
+<< /Length 7469 >>
 stream
 0.80 w 0.150 0.150 0.150 RG 28.0 28.0 556.0 736.0 re S
 BT /F2 12.5 Tf 0.120 0.350 0.490 rg 56.0 715.0 Td (PARTE 2: PATRONES DE DISE\321O Y EST\301NDARES DE INGENIER\315A WEB) Tj ET
@@ -178,22 +178,23 @@ BT /F1 9.2 Tf 0.050 0.050 0.050 rg 317.0 419.0 Td (Utiliza una expresi\363n de f
 BT /F1 9.2 Tf 0.050 0.050 0.050 rg 317.0 406.5 Td (inmediatamente \(IIFE\) para mantener una \372nica) Tj ET
 BT /F1 9.2 Tf 0.050 0.050 0.050 rg 317.0 394.0 Td (instancia segura del estado del negocio y evitar) Tj ET
 BT /F1 9.2 Tf 0.050 0.050 0.050 rg 317.0 381.5 Td (variables globales expuestas.) Tj ET
-BT /F2 11.5 Tf 0.118 0.302 0.169 rg 56.0 353.0 Td (2.1 Est\341ndares Web, Framework Phaser 3 y Modelo Financiero CASHFLOW) Tj ET
+BT /F2 11.5 Tf 0.118 0.302 0.169 rg 56.0 353.0 Td (2.1 Framework Phaser 3, Factores de Negocio, Modelo CASHFLOW y Cat\341logo Completo CDMX) Tj ET
 BT /F2 10.2 Tf 0.000 0.000 0.000 rg 70.0 335.5 Td (\225 Animaciones con Framework Phaser 3 \(js/eventos-phaser-cashflow.js\):) Tj ET
-BT /F1 10.2 Tf 0.000 0.000 0.000 rg 452.5 335.5 Td (Se integr\363 un lienzo) Tj ET
-BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 320.8 Td (interactivo impulsado por Phaser 3 que anima en tiempo real el puesto/triciclo, el local formal, el) Tj ET
-BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 306.1 Td (vapor de la vaporera, el flujo de clientes y los factores externos \(patrulla con torreta,) Tj ET
-BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 291.4 Td (lluvia/inundaci\363n, alertas sanitarias y pedidos masivos\).) Tj ET
-BT /F2 10.2 Tf 0.000 0.000 0.000 rg 70.0 271.7 Td (\225 Factores Buenos y Malos del Mercado:) Tj ET
-BT /F1 10.2 Tf 0.000 0.000 0.000 rg 274.0 271.7 Td (Simulaci\363n de contingencias reales como Brote de Gripe) Tj ET
-BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 257.0 Td (Aviar \(afecta tamales de pollo\), Huelga en la Leche \(encarece atoles\), Patrulla por permiso vencido) Tj ET
-BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 242.3 Td (en triciclo, Inundaci\363n del primer local formal, pedidos corporativos de 200 tamales por D\355a de la) Tj ET
-BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 227.6 Td (Candelaria y encargos para fiestas de cumplea\361os.) Tj ET
-BT /F2 10.2 Tf 0.000 0.000 0.000 rg 70.0 207.9 Td (\225 Indicador de Decisi\363n inspirado en CASHFLOW:) Tj ET
-BT /F1 10.2 Tf 0.000 0.000 0.000 rg 315.3 207.9 Td (Sem\341foro financiero basado en el juego CASHFLOW) Tj ET
-BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 193.2 Td (que eval\372a Liquidez, Flujo de Efectivo Neto y D\355as de Reserva para indicar objetivamente cu\341ndo) Tj ET
-BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 178.5 Td (Abandonar/Reestructurar \(Reserva < 3 d\355as o Liquidez < $1,800\), cu\341ndo Mantenerse \(Carrera de la) Tj ET
-BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 163.8 Td (Rata\) y cu\341ndo Crecer/Expandirse \(V\355a R\341pida: Liquidez >= $9,000 y Reserva >= 8 d\355as\).) Tj ET
+BT /F1 10.2 Tf 0.000 0.000 0.000 rg 452.5 335.5 Td (Lienzo interactivo con) Tj ET
+BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 320.8 Td (Phaser 3 \(CanvasTexture y carga as\355ncrona instant\341nea\) que anima el puesto/triciclo, el local) Tj ET
+BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 306.1 Td (formal, el vapor de la vaporera, los clientes y 7 factores externos buenos y malos: D\355a de la) Tj ET
+BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 291.4 Td (Candelaria \(+200 tamales\), Pedido de Cumplea\361os, Rese\361a Viral, Brote de Gripe Aviar \(tamales de) Tj ET
+BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 276.7 Td (pollo\), Huelga en la Leche \(atoles\), Patrulla por permiso vencido e Inundaci\363n en el local formal.) Tj ET
+BT /F2 10.2 Tf 0.000 0.000 0.000 rg 70.0 257.0 Td (\225 Indicador Financiero estilo CASHFLOW:) Tj ET
+BT /F1 10.2 Tf 0.000 0.000 0.000 rg 280.9 257.0 Td (Sem\341foro empresarial basado en el juego CASHFLOW que) Tj ET
+BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 242.3 Td (calcula Flujo de Efectivo Neto, Gastos Fijos y D\355as de Reserva para definir cu\341ndo) Tj ET
+BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 227.6 Td (Abandonar/Reestructurar \(Liquidez < $1,800 o Reserva < 3 d\355as\), cu\341ndo Mantenerse en Carrera de) Tj ET
+BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 212.9 Td (la Rata y cu\341ndo Crecer/Expandirse en V\355a R\341pida \(Liquidez >= $9,000 y Reserva >= 8 d\355as\).) Tj ET
+BT /F2 10.2 Tf 0.000 0.000 0.000 rg 70.0 193.2 Td (\225 16 Alcald\355as \(+284 Colonias CDMX\), Postulaciones y Fotos Reales:) Tj ET
+BT /F1 10.2 Tf 0.000 0.000 0.000 rg 412.7 193.2 Td (Cat\341logo completo de las 16) Tj ET
+BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 178.5 Td (alcald\355as con buscador libre \(js/colonias-cdmx.js\), Bolsa de Trabajo con 7 postulantes reales y) Tj ET
+BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 163.8 Td (contrataci\363n personalizada por sucursal, m\341s 9 fotograf\355as gastron\363micas reales optimizadas en) Tj ET
+BT /F1 10.2 Tf 0.000 0.000 0.000 rg 70.0 149.1 Td (assets/menu/*.jpg respetando la pol\355tica CSP \(img-src self\).) Tj ET
 endstream
 endobj
 10 0 obj
@@ -361,15 +362,15 @@ xref
 0000000341 00000 n 
 0000002422 00000 n 
 0000002558 00000 n 
-0000009277 00000 n 
-0000009413 00000 n 
-0000016705 00000 n 
-0000016842 00000 n 
-0000024128 00000 n 
-0000024266 00000 n 
-0000029771 00000 n 
+0000009287 00000 n 
+0000009423 00000 n 
+0000016944 00000 n 
+0000017081 00000 n 
+0000024367 00000 n 
+0000024505 00000 n 
+0000030010 00000 n 
 trailer
 << /Size 15 /Root 1 0 R >>
 startxref
-29909
+30148
 %%EOF
