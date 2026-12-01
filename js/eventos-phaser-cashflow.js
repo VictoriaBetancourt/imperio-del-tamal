@@ -573,11 +573,89 @@
         ctx.fillText(motorLabel, W - 175, 19);
     }
 
+    let instanciaPhaserGame = null;
+    let rafLoopId = null;
+    let contenedorActivoId = null;
+
+    function montarPhaserReal(contenedorId) {
+        const contenedor = document.getElementById(contenedorId);
+        if (!contenedor || typeof window.Phaser === 'undefined') return false;
+        if (instanciaPhaserGame) return true;
+
+        try {
+            if (rafLoopId) {
+                cancelAnimationFrame(rafLoopId);
+                rafLoopId = null;
+            }
+            contenedor.innerHTML = '';
+
+            const config = {
+                type: window.Phaser.CANVAS,
+                parent: contenedorId,
+                width: 740,
+                height: 210,
+                backgroundColor: '#FFF9F0',
+                banner: false,
+                scale: {
+                    mode: window.Phaser.Scale ? window.Phaser.Scale.NONE : 0
+                },
+                scene: {
+                    create: function () {
+                        // Usar CanvasTexture nativa de Phaser 3 para que Phaser la dibuje en cada frame
+                        // sin que el renderer la borre y sin provocar crecimiento infinito del contenedor
+                        if (this.textures.exists('escenaTamalCDMX')) {
+                            this.textures.remove('escenaTamalCDMX');
+                        }
+                        this.escenaTex = this.textures.createCanvas('escenaTamalCDMX', 740, 210);
+                        this.escenaCtx = this.escenaTex.getContext();
+                        this.add.image(370, 105, 'escenaTamalCDMX');
+
+                        // Fijar estilos CSS del canvas de Phaser para que ocupe exactamente el recuadro de 220px
+                        const phaserCanvas = this.sys.game.canvas;
+                        if (phaserCanvas) {
+                            phaserCanvas.style.width = '100%';
+                            phaserCanvas.style.height = '100%';
+                            phaserCanvas.style.display = 'block';
+                            phaserCanvas.style.objectFit = 'fill';
+                        }
+
+                        // Dibujar el primer frame de inmediato
+                        dibujarEscenaEnCanvas(this.escenaCtx, 740, 210);
+                        this.escenaTex.refresh();
+                    },
+                    update: function () {
+                        actualizarEstadoFrame();
+                        if (this.escenaCtx && this.escenaTex) {
+                            dibujarEscenaEnCanvas(this.escenaCtx, 740, 210);
+                            this.escenaTex.refresh();
+                        }
+                    }
+                }
+            };
+
+            instanciaPhaserGame = new window.Phaser.Game(config);
+            return true;
+        } catch (err) {
+            console.warn('Error inicializando Phaser 3, manteniendo Canvas 2D:', err.message);
+            return false;
+        }
+    }
+
+    function actualizarAPhaserReal() {
+        if (contenedorActivoId && !instanciaPhaserGame && typeof window.Phaser !== 'undefined') {
+            montarPhaserReal(contenedorActivoId);
+        }
+    }
+
     function iniciarMotorVisualPhaser(contenedorId, partidaInicial) {
         const contenedor = document.getElementById(contenedorId);
         if (!contenedor) return;
 
-        inicializarParticulas();
+        contenedorActivoId = contenedorId;
+
+        if (estadoAnimacion.particulasVapor.length === 0) {
+            inicializarParticulas();
+        }
         if (partidaInicial) {
             estadoAnimacion.sucursalesCount = (partidaInicial.sucursales || []).length;
             estadoAnimacion.ayudantesCount = (partidaInicial.sucursales || []).reduce(
@@ -586,47 +664,27 @@
             );
         }
 
-        contenedor.innerHTML = '';
-
-        // Si Phaser 3 está cargado desde el CDN, inicializamos Phaser.Game con Phaser.CANVAS
-        if (typeof window.Phaser !== 'undefined') {
-            try {
-                const config = {
-                    type: window.Phaser.CANVAS,
-                    parent: contenedorId,
-                    width: 740,
-                    height: 210,
-                    backgroundColor: '#FFF9F0',
-                    scale: {
-                        mode: window.Phaser.Scale ? window.Phaser.Scale.FIT : 0,
-                        autoCenter: window.Phaser.Scale ? window.Phaser.Scale.CENTER_BOTH : 0
-                    },
-                    scene: {
-                        create: function () {
-                            this.canvasCtx = this.sys.game.canvas.getContext('2d');
-                        },
-                        update: function () {
-                            actualizarEstadoFrame();
-                            if (this.canvasCtx) {
-                                dibujarEscenaEnCanvas(this.canvasCtx, 740, 210);
-                            }
-                        }
-                    }
-                };
-                new window.Phaser.Game(config);
-                return;
-            } catch (err) {
-                console.warn('Usando motor Canvas 2D compatible con Phaser:', err.message);
-            }
+        // Si Phaser 3 ya está montado, solo actualizamos contadores sin reconstruir el lienzo
+        if (instanciaPhaserGame) {
+            return;
         }
 
-        // Respaldo inmediato en Canvas 2D (por si la red escolar bloquea el CDN externo)
+        // Si Phaser 3 ya terminó de cargar, montamos Phaser de inmediato
+        if (typeof window.Phaser !== 'undefined' && montarPhaserReal(contenedorId)) {
+            return;
+        }
+
+        // Arranque INSTANTÁNEO (0 ms) mientras Phaser 3 descarga en segundo plano (async)
+        if (rafLoopId) {
+            cancelAnimationFrame(rafLoopId);
+            rafLoopId = null;
+        }
+        contenedor.innerHTML = '';
         const canvas = document.createElement('canvas');
         canvas.width = 740;
         canvas.height = 210;
         canvas.style.width = '100%';
-        canvas.style.height = 'auto';
-        canvas.style.borderRadius = '10px';
+        canvas.style.height = '100%';
         canvas.style.display = 'block';
         contenedor.appendChild(canvas);
         const ctx = canvas.getContext('2d');
@@ -634,9 +692,9 @@
         function loop() {
             actualizarEstadoFrame();
             dibujarEscenaEnCanvas(ctx, 740, 210);
-            requestAnimationFrame(loop);
+            rafLoopId = requestAnimationFrame(loop);
         }
-        requestAnimationFrame(loop);
+        rafLoopId = requestAnimationFrame(loop);
     }
 
     const MotorEventosCashflow = {
@@ -645,6 +703,7 @@
         elegirFactorAleatorio,
         evaluarIndicadorCashflow,
         iniciarMotorVisualPhaser,
+        actualizarAPhaserReal,
         dispararAnimacionFactor
     };
 

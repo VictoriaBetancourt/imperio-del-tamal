@@ -136,7 +136,7 @@
                             </div>
 
                             <!-- Lienzo donde Phaser 3 renderiza el puesto, vaporera, clientes, patrulla, lluvia o fiesta -->
-                            <div id="phaserEscenaContainer" style="width: 100%; min-height: 210px; background: #FFF9F0; border: 2px solid var(--borde-suave); border-radius: 10px; overflow: hidden; margin-bottom: 12px;"></div>
+                            <div id="phaserEscenaContainer" style="width: 100%; height: 220px; max-height: 220px; position: relative; background: #FFF9F0; border: 2px solid var(--borde-suave); border-radius: 10px; overflow: hidden; margin-bottom: 12px;"></div>
 
                             <!-- Botones para disparar en vivo los factores de negocio (para demostración con la profesora) -->
                             <div style="margin-bottom: 10px;">
@@ -832,11 +832,11 @@
 
     <div class="toast-container" id="toastContainer"></div>
 
-    <!-- Framework Phaser 3 para animaciones interactivas de factores del negocio -->
-    <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
     <script src="js/colonias-cdmx.js"></script>
     <script src="js/eventos-phaser-cashflow.js"></script>
     <script src="js/app.js"></script>
     <script src="js/dashboard.js"></script>
+    <!-- Framework Phaser 3 cargado de forma asíncrona (no bloquea la carga de la página) -->
+    <script async src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js" onload="window.MotorEventosCashflow && window.MotorEventosCashflow.actualizarAPhaserReal()"></script>
 </body>
 </html>
